@@ -1,0 +1,2828 @@
+<!doctype html>
+<html lang="ru" data-icons="/bitrix/templates/auth/assets/icons/sprite.svg">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+		<meta name="format-detection" content="telephone=no" />
+
+		<title>Энергопотребление — CRM</title>
+
+		<!-- initial-load overlay: critical inline styles so it shows before the bundle
+		     loads and hides the FOUC (sprite injection / style application) -->
+		<style>
+			.app-loader {
+				position: fixed;
+				inset: 0;
+				z-index: 99999;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: #eaeef2;
+				transition:
+					opacity 0.4s ease,
+					visibility 0s linear 0.4s;
+			}
+			.app-loader.is-hidden {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+			}
+			.app-loader__spinner {
+				width: 44px;
+				height: 44px;
+				border-radius: 50%;
+				border: 3px solid #dfe7f1;
+				border-top-color: #0081ff;
+				animation: app-loader-spin 0.7s linear infinite;
+			}
+			@keyframes app-loader-spin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.app-loader__spinner {
+					animation-duration: 1.6s;
+				}
+			}
+			@layer critical,reset,vendor,base,layout,components,utilities;
+			@layer critical {
+				.header__wrapper {
+					display: flex;
+					justify-content: space-between;
+					width: 100%;
+				}
+				.header__inner {
+					display: flex;
+					align-items: center;
+				}
+				.filter-search {
+					display: none;
+				}
+				body[data-header-search] .filter-search {
+					flex: 0 0 auto;
+					align-self: center;
+					width: max(266.6666666667px, 26.0416666667vw);
+					margin-left: max(32px, 3.125vw);
+					margin-right: auto;
+				}
+				@media (min-width: 1024px) {
+					body[data-header-search] .filter-search {
+						display: block;
+					}
+				}
+				@media (min-width: 1024px) {
+					body[data-header-search] .filter-search {
+						flex: 0 1 500px;
+						width: auto;
+						min-width: 200px;
+						margin-left: clamp(20px, 3.125vw, 60px);
+					}
+				}
+				@media (max-width: 1023.98px) {
+					body[data-header-search] .filter-search {
+						display: block;
+						order: 10;
+						flex: 0 0 100%;
+						width: 100%;
+						margin-inline: 0;
+					}
+					body[data-header-search] .header__wrapper {
+						flex-wrap: wrap;
+					}
+				}
+				.filter-search__dropdown {
+					position: absolute;
+					top: calc(100% + 10px);
+					left: 0;
+					z-index: 60;
+				}
+				.filter-search:not(.is-open) .filter-search__dropdown {
+					visibility: hidden;
+					opacity: 0;
+				}
+				.filter-search__control {
+					position: relative;
+				}
+				.filter-search__icon {
+					position: absolute;
+					top: 50%;
+					right: 12px;
+					transform: translateY(-50%);
+					width: 16px;
+					height: 16px;
+				}
+				.profile-dropdown {
+					position: relative;
+				}
+				.profile-dropdown__panel {
+					position: absolute;
+					top: calc(100% + 8px);
+					right: 0;
+				}
+				.profile-dropdown:not(.is-open) .profile-dropdown__panel {
+					opacity: 0;
+					pointer-events: none;
+					visibility: hidden;
+				}
+				@media (max-width: 1023.98px) {
+					.profile-dropdown__panel {
+						position: fixed;
+						inset: 0 auto 0 0;
+					}
+				}
+			}
+		</style>
+		<script>
+			window.addEventListener("load", function () {
+				var l = document.querySelector("[data-app-loader]");
+				if (l) {
+					l.classList.add("is-hidden");
+					setTimeout(function () {
+						l.parentNode && l.remove();
+					}, 500);
+				}
+			});
+		</script>
+
+		<meta name="description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
+
+		<link
+			rel="preload"
+			href="/bitrix/templates/auth/fonts/Inter/Inter-Var-main.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+
+		<link rel="icon" type="image/png" href="/bitrix/templates/auth/favicon/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/bitrix/templates/auth/favicon/favicon.svg" />
+		<link rel="shortcut icon" href="/bitrix/templates/auth/favicon/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/bitrix/templates/auth/favicon/apple-touch-icon.png" />
+		<link rel="manifest" href="/bitrix/templates/auth/favicon/site.webmanifest" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:site_name" content="AG" />
+		<meta property="og:title" content="Энергопотребление — CRM" />
+		<meta property="og:description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Энергопотребление — CRM" />
+		<meta name="twitter:description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
+		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-Bw85oYpT.js"></script>
+		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CB9Ljo82.css" />
+	</head>
+	<body class="bg-light">
+		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
+		<div class="wrapper">
+			<header class="header header--site" data-module="SiteHeader" data-path="layouts">
+				<div class="header__top">
+					<div class="header__brand">
+						<a class="header__logo-link" href="/index.html" aria-label="На главную">
+							<picture class="header__logo">
+								<source
+									media="(min-width: 1280px)"
+									srcset="/bitrix/templates/auth/assets/images/logotype-desktop-N0t1kPYc.svg"
+									width="395"
+									height="40"
+								/>
+								<img src="/bitrix/templates/auth/assets/images/logotype-mobile-COgH8rdA.svg" width="195" height="40" alt="" />
+							</picture>
+						</a>
+					</div>
+
+					<div
+						class="site-search header__search"
+						data-module="SiteSearch"
+						data-path="layouts"
+						data-suggest-url="/__mock/search-suggest"
+						data-filters-url="/__mock/search-filters"
+					>
+						<form
+							class="site-search__form"
+							action="https://acrysense.github.io/ag-site/search.html"
+							method="get"
+							role="search"
+							autocomplete="off"
+						>
+							<div class="site-search__bar">
+								<div class="site-search__field">
+									<label class="visually-hidden" for="header-q">Поиск по сайту</label>
+									<svg class="icon site-search__icon" aria-hidden="true" focusable="false">
+										<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-search"></use>
+									</svg>
+									<input
+										class="site-search__input"
+										id="header-q"
+										type="search"
+										name="q"
+										value=""
+										placeholder="Начать поиск"
+										autocomplete="off"
+										enterkeyhint="search"
+										data-site-search-input
+										data-page-placeholder="Поиск — в фильтрах раздела"
+									/>
+									<button class="site-search__chip" type="button" hidden data-site-search-chip>
+										<span data-site-search-chip-text></span>
+										<svg class="icon site-search__chip-icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+										</svg>
+									</button>
+									<button class="site-search__clear" type="button" aria-label="Очистить запрос" hidden data-site-search-clear>
+										<svg class="icon site-search__clear-icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+										</svg>
+									</button>
+								</div>
+								<button class="site-search__close" type="button" aria-label="Закрыть поиск" data-site-search-close>
+									<svg class="icon site-search__close-icon" aria-hidden="true" focusable="false">
+										<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+									</svg>
+								</button>
+							</div>
+
+							<div class="site-search__panel" id="header-panel" data-site-search-panel>
+								<div class="site-search__sections" role="radiogroup" aria-labelledby="header-sections">
+									<p class="site-search__legend" id="header-sections">Искать в разделе</p>
+									<div class="site-search__section-list">
+										<label class="site-search__section">
+											<input
+												class="site-search__radio"
+												type="radio"
+												name="section"
+												value="directory"
+												checked
+												data-label="Справочник"
+												data-where="в Справочнике"
+											/>
+											<svg class="icon site-search__section-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-profile"></use>
+											</svg>
+
+											<span>Справочник</span>
+										</label>
+										<label class="site-search__section">
+											<input
+												class="site-search__radio"
+												type="radio"
+												name="section"
+												value="units"
+												data-label="Подразделения"
+												data-where="в Подразделениях"
+											/>
+											<svg class="icon site-search__section-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-folder"></use>
+											</svg>
+
+											<span>Подразделения</span>
+										</label>
+										<label class="site-search__section">
+											<input
+												class="site-search__radio"
+												type="radio"
+												name="section"
+												value="news"
+												data-label="Новости"
+												data-where="в Новостях"
+											/>
+											<svg class="icon site-search__section-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-news"></use>
+											</svg>
+
+											<span>Новости</span>
+										</label>
+										<label class="site-search__section">
+											<input
+												class="site-search__radio"
+												type="radio"
+												name="section"
+												value="documents"
+												data-label="Документы"
+												data-where="в Документах"
+											/>
+											<svg class="icon site-search__section-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-directory"></use>
+											</svg>
+
+											<span>Документы</span>
+										</label>
+										<label class="site-search__section">
+											<input
+												class="site-search__radio"
+												type="radio"
+												name="section"
+												value="vacancies"
+												data-label="Вакансии"
+												data-where="в Вакансиях"
+											/>
+											<svg class="icon site-search__section-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-case"></use>
+											</svg>
+
+											<span>Вакансии</span>
+										</label>
+									</div>
+								</div>
+								<div class="site-search__content">
+									<div class="site-search__filters">
+										<div class="site-search__filters-head">
+											<p class="site-search__filters-title">
+												Фильтры ·
+												<span data-site-search-section-label>Справочник</span>
+											</p>
+											<button class="site-search__reset" type="button" data-site-search-reset>Сбросить все</button>
+										</div>
+										<button class="site-search__summary" type="button" aria-expanded="false" data-site-search-summary>
+											<span class="site-search__summary-text" data-site-search-summary-text></span>
+											<svg class="icon site-search__summary-icon" aria-hidden="true" focusable="false">
+												<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+											</svg>
+										</button>
+										<div class="site-search__filter-list" data-site-search-filter-list>
+											<div class="search-filter">
+												<div
+													class="select"
+													data-module="Select"
+													data-path="components"
+													data-select-search
+													data-select-search-placeholder="Найти юр. лицо"
+												>
+													<label class="select__field">
+														<span class="select__value" aria-hidden="true" data-select-value data-placeholder="Юр. лицо">
+															Юр. лицо
+														</span>
+														<select class="select__control" name="company[]" multiple>
+															<option value="1">ООО «Адель Фарм»</option>
+															<option value="2">ООО «Аптека групп»</option>
+															<option value="3">ООО «Добрыя лекі»</option>
+														</select>
+														<svg class="icon select__icon" aria-hidden="true" focusable="false">
+															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+														</svg>
+													</label>
+												</div>
+											</div>
+											<div class="search-filter">
+												<div
+													class="select"
+													data-module="Select"
+													data-path="components"
+													data-select-search
+													data-select-search-placeholder="Найти отдел"
+												>
+													<label class="select__field">
+														<span class="select__value" aria-hidden="true" data-select-value data-placeholder="Отдел">Отдел</span>
+														<select class="select__control" name="department[]" multiple>
+															<option value="1">Отдел маркетинга</option>
+															<option value="2">Отдел продаж</option>
+															<option value="3">Бухгалтерия</option>
+															<option value="4">Отдел кадров</option>
+															<option value="5">IT-отдел</option>
+															<option value="6">Логистика</option>
+															<option value="7">Склад</option>
+														</select>
+														<svg class="icon select__icon" aria-hidden="true" focusable="false">
+															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+														</svg>
+													</label>
+												</div>
+											</div>
+											<div class="search-filter">
+												<div
+													class="select"
+													data-module="Select"
+													data-path="components"
+													data-select-search
+													data-select-search-placeholder="Найти должность"
+												>
+													<label class="select__field">
+														<span class="select__value" aria-hidden="true" data-select-value data-placeholder="Должность">
+															Должность
+														</span>
+														<select class="select__control" name="position[]" multiple>
+															<option value="1">Провизор</option>
+															<option value="2">Фармацевт</option>
+															<option value="3">Менеджер по закупкам</option>
+															<option value="4">Маркетолог</option>
+															<option value="5">Специалист по продажам</option>
+															<option value="6">Руководитель направления</option>
+														</select>
+														<svg class="icon select__icon" aria-hidden="true" focusable="false">
+															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+														</svg>
+													</label>
+												</div>
+											</div>
+											<div class="search-filter">
+												<div
+													class="select"
+													data-module="Select"
+													data-path="components"
+													data-select-search
+													data-select-search-placeholder="Найти город"
+												>
+													<label class="select__field">
+														<span class="select__value" aria-hidden="true" data-select-value data-placeholder="Город">Город</span>
+														<select class="select__control" name="city[]" multiple>
+															<option value="1">Минск</option>
+															<option value="2">Гродно</option>
+															<option value="3">Брест</option>
+															<option value="4">Гомель</option>
+															<option value="5">Витебск</option>
+															<option value="6">Могилёв</option>
+														</select>
+														<svg class="icon select__icon" aria-hidden="true" focusable="false">
+															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+														</svg>
+													</label>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="site-search__results" hidden data-site-search-results>
+										<p class="site-search__info" data-site-search-info></p>
+										<ul
+											class="site-search__list"
+											role="listbox"
+											id="header-list"
+											aria-label="Быстрые результаты"
+											data-site-search-list
+										></ul>
+										<div class="site-search__empty" hidden data-site-search-empty>
+											<span class="site-search__empty-icon">
+												<svg class="icon site-search__empty-glyph" aria-hidden="true" focusable="false">
+													<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-search"></use>
+												</svg>
+											</span>
+											<p class="site-search__empty-title" data-site-search-empty-title></p>
+											<p class="site-search__empty-text">
+												Проверьте раскладку клавиатуры и опечатки, попробуйте сократить запрос, сбросить фильтры или выбрать другой
+												раздел
+												<span class="site-search__where site-search__where--side">слева</span>
+												<span class="site-search__where site-search__where--top">выше</span>
+												.
+											</p>
+											<button class="btn btn--general btn--m site-search__empty-reset" type="button" data-site-search-reset>
+												Сбросить фильтры
+											</button>
+										</div>
+										<div class="site-search__footer" data-site-search-footer>
+											<button class="btn btn--general btn--m site-search__all" type="submit" data-site-search-all>
+												Все результаты
+											</button>
+										</div>
+									</div>
+									<div class="site-search__footer site-search__footer--apply" hidden data-site-search-apply>
+										<button class="btn btn--general btn--m site-search__all" type="submit">Найти</button>
+									</div>
+								</div>
+							</div>
+						</form>
+					</div>
+
+					<div class="header__actions">
+						<ul class="header__quick" role="list">
+							<li>
+								<a class="header__quick-link" href="/index.html" title="Личный кабинет">
+									<span class="visually-hidden">Личный кабинет</span>
+									<svg class="icon header__quick-icon" aria-hidden="true" focusable="false">
+										<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-profile"></use>
+									</svg>
+								</a>
+							</li>
+							<li>
+								<a class="header__quick-link" href="#" title="Учебный портал">
+									<span class="visually-hidden">Учебный портал</span>
+									<svg class="icon header__quick-icon" aria-hidden="true" focusable="false">
+										<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-edu"></use>
+									</svg>
+								</a>
+							</li>
+							<li>
+								<a class="header__quick-link" href="/pharmacies.html" title="CRM">
+									<span class="visually-hidden">CRM</span>
+									<svg class="icon header__quick-icon" aria-hidden="true" focusable="false">
+										<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-crm"></use>
+									</svg>
+								</a>
+							</li>
+						</ul>
+						<div class="header__user-menu" data-user-menu>
+							<a class="header__user header__user--page" href="/index.html">
+								<span class="header__avatar">
+									<span class="header__initials" aria-hidden="true">ВМ</span>
+								</span>
+								<span class="header__user-name">Владислава Митрофановна</span>
+								<svg class="icon header__user-arrow" aria-hidden="true" focusable="false">
+									<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-angle-right"></use>
+								</svg>
+								<span class="visually-hidden">— моя страница</span>
+							</a>
+							<button
+								class="header__user"
+								type="button"
+								aria-expanded="false"
+								aria-controls="header-user-menu"
+								data-user-menu-toggle
+							>
+								<span class="header__avatar">
+									<span class="header__initials" aria-hidden="true">ВМ</span>
+								</span>
+								<span class="header__user-name">Владислава Митрофановна</span>
+								<svg class="icon header__user-arrow" aria-hidden="true" focusable="false">
+									<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-angle-right"></use>
+								</svg>
+								<span class="visually-hidden">— меню профиля</span>
+							</button>
+							<ul class="user-menu" id="header-user-menu" role="list" hidden>
+								<li>
+									<a class="user-menu__link" href="/index.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-profile"></use>
+										</svg>
+
+										<span>Моя страница</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="#">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-edu"></use>
+										</svg>
+
+										<span>Учебный портал</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="/coefficient.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-multiplier"></use>
+										</svg>
+
+										<span>Коэффициент</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="/package.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-box"></use>
+										</svg>
+
+										<span>Пакеты</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="/motivation.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-motivation"></use>
+										</svg>
+
+										<span>Мотивация</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="/contests.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-apple"></use>
+										</svg>
+
+										<span>Конкурсы</span>
+									</a>
+								</li>
+								<li class="user-menu__divider" aria-hidden="true"></li>
+								<li>
+									<a class="user-menu__link" href="/edit.html">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-settings"></use>
+										</svg>
+
+										<span>Настройки</span>
+									</a>
+								</li>
+								<li>
+									<a class="user-menu__link" href="/login.html" data-modal-open="main-menu-logout">
+										<svg class="icon user-menu__icon" aria-hidden="true" focusable="false">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-exit"></use>
+										</svg>
+
+										<span>Выйти</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<button class="header__burger" type="button" aria-expanded="false" aria-controls="main-menu" data-main-menu-open>
+							<span class="visually-hidden">Меню</span>
+							<svg class="icon header__burger-icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-menu"></use>
+							</svg>
+						</button>
+					</div>
+				</div>
+			</header>
+			<main class="wrapper__content">
+				<div class="sidebar" data-module="Sidebar" data-path="layouts">
+					<button
+						type="button"
+						class="sidebar__collapse"
+						data-sidebar-collapse
+						aria-label="Свернуть меню"
+						aria-expanded="true"
+					>
+						<svg aria-hidden="true" focusable="false" width="20" height="20">
+							<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-sidebar-toggle"></use>
+						</svg>
+					</button>
+					<div class="sidebar__wrap">
+						<div class="sidebar__section">
+							<span class="sidebar__label">CRM</span>
+							<ul class="sidebar__list">
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-dashboard"></use>
+										</svg>
+										<span>Дашборд</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/pharmacies" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-pharmacies"></use>
+										</svg>
+										<span>Аптеки</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/managers" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-managers"></use>
+										</svg>
+										<span>Менеджеры</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/employees" class="sidebar__link is--active">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-employees"></use>
+										</svg>
+										<span>Сотрудники</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/visits" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-visits"></use>
+										</svg>
+										<span>Визиты</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/tasks" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-erp-tasks"></use>
+										</svg>
+										<span>Задачи</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/sync" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-sync"></use>
+										</svg>
+										<span>Обмен с 1С</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/help" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-help"></use>
+										</svg>
+										<span>Помощь</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="sidebar__section">
+							<span class="sidebar__label">ЛИЧНЫЙ КАБИНЕТ</span>
+							<ul class="sidebar__list">
+								<li class="sidebar__item">
+									<a href="/" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-user"></use>
+										</svg>
+										<span>Моя страница</span>
+										<span class="sidebar__badge" data-sidebar-badge>12</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-education-portal"></use>
+										</svg>
+										<span>Учебный портал</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/coefficient" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-coefficient"></use>
+										</svg>
+										<span>Коэффициент</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/package" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-package"></use>
+										</svg>
+										<span>Пакеты</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/motivation" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-motivation"></use>
+										</svg>
+										<span>Мотивация</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/contests" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-contests"></use>
+										</svg>
+										<span>Конкурсы</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="/contest" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-fish"></use>
+										</svg>
+										<span>О! МЕГАтур</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="sidebar__section">
+							<span class="sidebar__label">ПОРТАЛ</span>
+							<ul class="sidebar__list">
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-home"></use>
+										</svg>
+										<span>Главная</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-news"></use>
+										</svg>
+										<span>Новости</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-gallery"></use>
+										</svg>
+										<span>Галерея</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-data"></use>
+										</svg>
+										<span>База знаний</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="sidebar__section">
+							<span class="sidebar__label">ХОЛДИНГ</span>
+							<ul class="sidebar__list">
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-directory"></use>
+										</svg>
+										<span>Справочник</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<svg aria-hidden="true" focusable="false" width="20" height="20">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-vacancy"></use>
+										</svg>
+										<span>Вакансии</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="sidebar__section">
+							<span class="sidebar__label">ПРИСОЕДИНЯЙТЕСЬ</span>
+							<ul class="sidebar__list">
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<img src="/bitrix/templates/auth/assets/images/apte4ka-DhfwlFyM.svg" width="20" height="20" alt="Аптечка+" />
+										<span>Гипермаркет Аптечка+</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<img
+											src="data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_4411_3189)'%3e%3cpath%20d='M1.48128%209.5008C0.847844%208.15467%200.50707%206.68558%200.482144%205.19352C0.459017%204.53596%200.563812%203.88023%200.790521%203.26395C1.01723%202.64766%201.36139%202.08296%201.80325%201.60223C2.24511%201.12151%202.77599%200.73422%203.36541%200.462591C3.95483%200.190962%204.5912%200.0403385%205.23801%200.0193611C6.10826%20-0.0642825%206.98287%200.124392%207.74474%200.560122C8.50661%200.995852%209.11937%201.65784%209.50098%202.45745V9.43308L1.48128%209.5008Z'%20fill='%23D3D8DE'/%3e%3cpath%20d='M9.50028%2020C6.614%2017.1479%204.08991%2013.9399%201.98682%2010.4508H9.50028V20Z'%20fill='%23ADB4C1'/%3e%3cpath%20d='M18.0272%2010.4508C15.9154%2013.9338%2013.3922%2017.1407%2010.5137%2020V10.4508H18.0272Z'%20fill='black'/%3e%3cpath%20d='M10.5%202.45859C10.8831%201.66021%2011.4961%200.999327%2012.2576%200.563815C13.0191%200.128302%2013.893%20-0.0612027%2014.763%200.0205003C15.4068%200.0397765%2016.0407%200.187884%2016.6282%200.456357C17.2158%200.724831%2017.7455%201.10841%2018.1872%201.58516C18.6289%202.06191%2018.9738%202.62249%2019.2023%203.23486C19.4308%203.84723%2019.5384%204.49937%2019.5188%205.15402C19.4901%206.63691%2019.1494%208.09636%2018.5197%209.43422H10.5266L10.5%202.45859Z'%20fill='%23737F8C'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_4411_3189'%3e%3crect%20width='20'%20height='20'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e"
+											width="20"
+											height="20"
+											alt="ADEL"
+										/>
+										<span>Аптеки ADEL</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<img
+											src="data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_4411_3198)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9.4621%200.0139718C14.9767%20-0.283389%2019.6881%203.94657%2019.9855%209.4612C20.2825%2014.9758%2016.0525%2019.6872%2010.5379%2019.9842C8.93605%2020.0706%207.40252%2019.7743%206.02474%2019.1764L6.02581%2019.1778C3.91419%2018.2546%201.97072%2019.244%200%2019.9871L2.34667%2016.435C0.995805%2014.8318%200.13629%2012.7916%200.014868%2010.537C-0.282493%205.02238%203.94747%200.310979%209.4621%200.0139718Z'%20fill='%23737F8C'/%3e%3cpath%20d='M9.97384%2017.15L9.9434%2017.1823C9.93313%2017.1932%209.92074%2017.2024%209.90941%2017.2123L10.063%2017.1989C10.0446%2017.1964%2010.0266%2017.1904%209.97384%2017.15ZM10.1045%207.93397C9.87649%207.54032%209.61134%207.16897%209.33699%206.81462C8.7805%206.09494%208.13799%205.41136%207.3776%204.95965C6.59384%204.49379%205.69149%204.33343%204.861%204.7561C4.19194%205.09594%203.60678%205.74023%203.37349%206.51797C2.91966%208.03238%203.67722%209.68061%204.40257%2010.9309C5.30598%2012.4875%206.45578%2013.8702%207.65336%2015.1574C8.12348%2015.6629%208.60598%2016.1553%209.09981%2016.6325C9.34868%2016.8729%209.59612%2017.1253%209.86127%2017.3447C9.8726%2017.3543%209.88357%2017.3649%209.8949%2017.3752C9.94871%2017.4226%2010.0471%2017.4003%2010.096%2017.3575C10.741%2016.7879%2011.3544%2016.1723%2011.9541%2015.5464C13.1599%2014.2879%2014.3153%2012.9417%2015.2697%2011.4396C15.7264%2010.721%2016.1451%209.95921%2016.4337%209.13864C16.6744%208.45329%2016.8298%207.70847%2016.7374%206.9718C16.6461%206.24326%2016.2825%205.61633%2015.7664%205.1586C15.0258%204.50158%2014.0909%204.34263%2013.1995%204.69698C12.3623%205.02975%2011.6539%205.68146%2011.0479%206.38345C10.6411%206.85427%2010.2666%207.36509%209.94057%207.90707C9.97597%207.93645%2010.0099%207.95238%2010.0429%207.95238C10.0634%207.95238%2010.0839%207.94601%2010.1045%207.93397Z'%20fill='%23FEFEFE'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_4411_3198'%3e%3crect%20width='20'%20height='20'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e"
+											width="20"
+											height="20"
+											alt="Добрыя лекi+"
+										/>
+										<span>Аптек Добрыя лекi</span>
+									</a>
+								</li>
+								<li class="sidebar__item">
+									<a href="#" class="sidebar__link">
+										<img
+											src="/bitrix/templates/auth/assets/images/feelingood-BdxIBbCS.svg"
+											width="20"
+											height="20"
+											alt="FeelinGood"
+										/>
+										<span>Клуб FeelinGood</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="sidebar__banr"></div>
+						<div class="sidebar__banr"></div>
+						<button class="sidebar__close" aria-label="Закрыть">
+							<svg aria-hidden="true" focusable="false" width="16" height="16">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-close"></use>
+							</svg>
+						</button>
+					</div>
+				</div>
+				<div class="wrapper__main">
+					<div class="wrapper__wide">
+						<div class="energy-page">
+							<nav class="breadcrumbs" aria-label="Хлебные крошки">
+								<ol class="breadcrumbs__list">
+									<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/pharmacies.html">CRM</a></li>
+									<li class="breadcrumbs__item">
+										<span class="breadcrumbs__current" aria-current="page">Энергопотребление</span>
+									</li>
+								</ol>
+							</nav>
+							<section class="energy-summary" aria-labelledby="energy-summary-title">
+								<div class="energy-summary__head">
+									<h1 class="energy-summary__title" id="energy-summary-title">Энергопотребление</h1>
+									<span class="energy-summary__period">Июнь – август 2026</span>
+								</div>
+								<p class="energy-summary__text">
+									Электроэнергия по 102 аптекам «АГ Центр»: норма по площади и часам работы, факт по приборам учёта, сумма по
+									тарифу и оплаты.
+								</p>
+								<ul class="energy-summary__items" role="list">
+									<li class="energy-summary__item">
+										<span class="energy-summary__label">Норма</span>
+										<span class="energy-summary__value">
+											186 358
+											<span class="energy-summary__unit">кВт·ч</span>
+										</span>
+										<span class="energy-summary__hint">2,5 кВт·ч в час на 100 м² летом</span>
+									</li>
+									<li class="energy-summary__item">
+										<span class="energy-summary__label">Факт</span>
+										<span class="energy-summary__value">
+											210 815
+											<span class="energy-summary__unit">кВт·ч</span>
+										</span>
+										<span class="energy-summary__hint energy-summary__hint--yellow">в 1,13 раза больше нормы</span>
+									</li>
+									<li class="energy-summary__item">
+										<span class="energy-summary__label">Перерасход от 1,3 раза</span>
+										<span class="energy-summary__value">
+											44
+											<span class="energy-summary__unit">из 102 аптек</span>
+										</span>
+										<span class="energy-summary__hint energy-summary__hint--red">из них от 1,8 раза — 17</span>
+									</li>
+									<li class="energy-summary__item">
+										<span class="energy-summary__label">Оплачено</span>
+										<span class="energy-summary__value">
+											131 276
+											<span class="energy-summary__unit">руб.</span>
+										</span>
+										<span class="energy-summary__hint">по тарифу — 146 347 руб.</span>
+									</li>
+								</ul>
+								<p class="energy-summary__note">
+									Концепт на данных из примера заказчика. Оплата сравнивается с суммой по тарифу за тот же месяц; если счёт
+									приходит в следующем месяце, сравнивать нужно со сдвигом — уточнить.
+								</p>
+							</section>
+							<section class="energy-chart" aria-labelledby="energy-chart-title">
+								<div class="energy-chart__head">
+									<h2 class="energy-chart__title" id="energy-chart-title">Норма и факт по месяцам</h2>
+									<p class="energy-chart__text">Сеть целиком. Март – май в примере не заполнены.</p>
+								</div>
+								<div class="chart energy-chart__chart" data-module="Chart" data-path="components" data-chart="bar">
+									<div data-chart-canvas></div>
+									<script type="application/json" data-chart-config>
+										{
+											"unit": "кВт·ч",
+											"height": 320,
+											"categories": ["Дек. 25", "Янв. 26", "Фев. 26", "Июн. 26", "Июл. 26", "Авг. 26"],
+											"series": [
+												{ "name": "Норма", "data": [63773, 62669, 58301, 61535, 63110, 62636] },
+												{ "name": "Факт", "data": [80364, 93839, 87636, 71298, 73678, 67347] }
+											]
+										}
+									</script>
+								</div>
+							</section>
+
+							<section class="data-panel energy-page__table" data-data-table data-module="DataTable" data-path="components">
+								<div class="data-panel__header">
+									<h2 class="data-panel__title">Аптеки</h2>
+									<a href="/" class="data-panel__export">
+										<svg class="data-panel__export-icon" aria-hidden="true" focusable="false" width="16" height="16">
+											<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-download"></use>
+										</svg>
+										<span class="data-panel__export-full">Экспорт в Excel</span>
+										<span class="data-panel__export-short">Excel</span>
+									</a>
+								</div>
+								<script type="application/json" data-table-data>
+									{
+										"pageSize": 20,
+										"pageSizes": [20, 50, 100],
+										"totalRowClass": "energy-table__total",
+										"columns": [
+											{ "key": "name", "label": "Аптека", "sort": "text", "filterKey": "pharmacy" },
+											{ "key": "loc", "label": "Локация", "filterKey": "location" },
+											{ "key": "area", "label": "Площадь, м²", "align": "num", "sort": "number", "card": false },
+											{ "key": "norm", "label": "Норма, кВт·ч", "align": "num", "sort": "number" },
+											{ "key": "fact", "label": "Факт, кВт·ч", "align": "num", "sort": "number" },
+											{ "key": "dev", "label": "Отклонение, кВт·ч", "align": "num", "sort": "number", "card": false },
+											{
+												"key": "ratio",
+												"label": "Факт / норма",
+												"type": "score",
+												"toneKey": "tone",
+												"align": "num",
+												"sort": "number"
+											},
+											{ "key": "calc", "label": "По тарифу, руб.", "align": "num", "sort": "number", "card": false },
+											{ "key": "pay", "label": "Оплачено, руб.", "align": "num", "sort": "number", "card": false }
+										],
+										"rows": [
+											{
+												"name": "Аптека № 30",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "27,9",
+												"norm": "609",
+												"fact": "6 100",
+												"dev": "+5 491",
+												"ratio": "10,01",
+												"tone": "red",
+												"calc": "4 235",
+												"pay": "0"
+											},
+											{
+												"name": "Аптека № 8",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "42",
+												"norm": "1 312",
+												"fact": "4 919",
+												"dev": "+3 607",
+												"ratio": "3,75",
+												"tone": "red",
+												"calc": "3 415",
+												"pay": "3 128"
+											},
+											{
+												"name": "Аптека № 93",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "29,4",
+												"norm": "807",
+												"fact": "2 482",
+												"dev": "+1 675",
+												"ratio": "3,07",
+												"tone": "red",
+												"calc": "1 723",
+												"pay": "1 458"
+											},
+											{
+												"name": "Аптека № 27",
+												"loc": "Административное здание",
+												"brand": "ДЛ",
+												"area": "18,7",
+												"norm": "361",
+												"fact": "917",
+												"dev": "+556",
+												"ratio": "2,54",
+												"tone": "red",
+												"calc": "637",
+												"pay": "344"
+											},
+											{
+												"name": "Аптека № 77",
+												"loc": "ТЦ",
+												"brand": "ADEL",
+												"area": "46,6",
+												"norm": "1 283",
+												"fact": "3 186",
+												"dev": "+1 903",
+												"ratio": "2,48",
+												"tone": "red",
+												"calc": "2 212",
+												"pay": "3 311"
+											},
+											{
+												"name": "Аптека № 48",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "20,7",
+												"norm": "232",
+												"fact": "575",
+												"dev": "+343",
+												"ratio": "2,47",
+												"tone": "red",
+												"calc": "399",
+												"pay": "366"
+											},
+											{
+												"name": "Аптека № 79",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "58,2",
+												"norm": "1 694",
+												"fact": "4 146",
+												"dev": "+2 452",
+												"ratio": "2,45",
+												"tone": "red",
+												"calc": "2 878",
+												"pay": "3 274"
+											},
+											{
+												"name": "Аптека № 72",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "23",
+												"norm": "709",
+												"fact": "1 683",
+												"dev": "+974",
+												"ratio": "2,38",
+												"tone": "red",
+												"calc": "1 168",
+												"pay": "751"
+											},
+											{
+												"name": "Аптека № 13",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "65,2",
+												"norm": "2 202",
+												"fact": "4 962",
+												"dev": "+2 760",
+												"ratio": "2,25",
+												"tone": "red",
+												"calc": "3 445",
+												"pay": "3 181"
+											},
+											{
+												"name": "Аптека № 23",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "29,7",
+												"norm": "816",
+												"fact": "1 810",
+												"dev": "+994",
+												"ratio": "2,22",
+												"tone": "red",
+												"calc": "1 256",
+												"pay": "1 365"
+											},
+											{
+												"name": "Аптека № 44",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "26",
+												"norm": "392",
+												"fact": "848",
+												"dev": "+456",
+												"ratio": "2,16",
+												"tone": "red",
+												"calc": "589",
+												"pay": "749"
+											},
+											{
+												"name": "Аптека № 111",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "48,8",
+												"norm": "1 330",
+												"fact": "2 744",
+												"dev": "+1 414",
+												"ratio": "2,06",
+												"tone": "red",
+												"calc": "1 905",
+												"pay": "1 715"
+											},
+											{
+												"name": "Аптека № 60",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "25,3",
+												"norm": "569",
+												"fact": "1 139",
+												"dev": "+570",
+												"ratio": "2,00",
+												"tone": "red",
+												"calc": "791",
+												"pay": "660"
+											},
+											{
+												"name": "Аптека № 9",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "78,5",
+												"norm": "1 871",
+												"fact": "3 706",
+												"dev": "+1 835",
+												"ratio": "1,98",
+												"tone": "red",
+												"calc": "2 573",
+												"pay": "2 019"
+											},
+											{
+												"name": "Аптека № 105",
+												"loc": "ТЦ",
+												"brand": "ADEL",
+												"area": "45,6",
+												"norm": "1 258",
+												"fact": "2 338",
+												"dev": "+1 080",
+												"ratio": "1,86",
+												"tone": "red",
+												"calc": "1 623",
+												"pay": "1 807"
+											},
+											{
+												"name": "Аптека № 58",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "28,2",
+												"norm": "554",
+												"fact": "1 026",
+												"dev": "+472",
+												"ratio": "1,85",
+												"tone": "red",
+												"calc": "712",
+												"pay": "631"
+											},
+											{
+												"name": "Аптека № 46",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "30,3",
+												"norm": "864",
+												"fact": "1 562",
+												"dev": "+698",
+												"ratio": "1,81",
+												"tone": "red",
+												"calc": "1 084",
+												"pay": "250"
+											},
+											{
+												"name": "Аптека № 76",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "21,6",
+												"norm": "570",
+												"fact": "990",
+												"dev": "+420",
+												"ratio": "1,74",
+												"tone": "yellow",
+												"calc": "687",
+												"pay": "0"
+											},
+											{
+												"name": "Аптека № 75",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "33,5",
+												"norm": "1 020",
+												"fact": "1 679",
+												"dev": "+659",
+												"ratio": "1,65",
+												"tone": "yellow",
+												"calc": "1 166",
+												"pay": "1 173"
+											},
+											{
+												"name": "Аптека № 16",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "59,9",
+												"norm": "1 847",
+												"fact": "2 970",
+												"dev": "+1 123",
+												"ratio": "1,61",
+												"tone": "yellow",
+												"calc": "2 062",
+												"pay": "1 871"
+											},
+											{
+												"name": "Аптека № 15",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "59,6",
+												"norm": "1 738",
+												"fact": "2 777",
+												"dev": "+1 039",
+												"ratio": "1,60",
+												"tone": "yellow",
+												"calc": "1 928",
+												"pay": "1 708"
+											},
+											{
+												"name": "Аптека № 97",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "30",
+												"norm": "905",
+												"fact": "1 426",
+												"dev": "+521",
+												"ratio": "1,58",
+												"tone": "yellow",
+												"calc": "990",
+												"pay": "430"
+											},
+											{
+												"name": "Аптека № 32",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "33,3",
+												"norm": "889",
+												"fact": "1 397",
+												"dev": "+508",
+												"ratio": "1,57",
+												"tone": "yellow",
+												"calc": "970",
+												"pay": "808"
+											},
+											{
+												"name": "Аптека № 86",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "35,9",
+												"norm": "570",
+												"fact": "876",
+												"dev": "+306",
+												"ratio": "1,54",
+												"tone": "yellow",
+												"calc": "608",
+												"pay": "563"
+											},
+											{
+												"name": "Аптека № 20",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "59,9",
+												"norm": "1 459",
+												"fact": "2 193",
+												"dev": "+734",
+												"ratio": "1,50",
+												"tone": "yellow",
+												"calc": "1 522",
+												"pay": "175"
+											},
+											{
+												"name": "Аптека № 81",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "28,4",
+												"norm": "807",
+												"fact": "1 209",
+												"dev": "+402",
+												"ratio": "1,50",
+												"tone": "yellow",
+												"calc": "839",
+												"pay": "693"
+											},
+											{
+												"name": "Аптека № 22",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "74,1",
+												"norm": "2 110",
+												"fact": "3 133",
+												"dev": "+1 023",
+												"ratio": "1,48",
+												"tone": "yellow",
+												"calc": "2 175",
+												"pay": "0"
+											},
+											{
+												"name": "Аптека № 109",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "40,4",
+												"norm": "1 193",
+												"fact": "1 767",
+												"dev": "+574",
+												"ratio": "1,48",
+												"tone": "yellow",
+												"calc": "1 227",
+												"pay": "1 337"
+											},
+											{
+												"name": "Аптека № 5",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "81",
+												"norm": "1 796",
+												"fact": "2 565",
+												"dev": "+769",
+												"ratio": "1,43",
+												"tone": "yellow",
+												"calc": "1 781",
+												"pay": "1 762"
+											},
+											{
+												"name": "Аптека № 61",
+												"loc": "ТЦ",
+												"brand": "ADEL",
+												"area": "154,7",
+												"norm": "5 218",
+												"fact": "7 346",
+												"dev": "+2 128",
+												"ratio": "1,41",
+												"tone": "yellow",
+												"calc": "5 100",
+												"pay": "6 284"
+											},
+											{
+												"name": "Аптека № 4",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "87",
+												"norm": "2 267",
+												"fact": "3 163",
+												"dev": "+896",
+												"ratio": "1,40",
+												"tone": "yellow",
+												"calc": "2 196",
+												"pay": "1 849"
+											},
+											{
+												"name": "Аптека № 101",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "31,8",
+												"norm": "799",
+												"fact": "1 109",
+												"dev": "+310",
+												"ratio": "1,39",
+												"tone": "yellow",
+												"calc": "770",
+												"pay": "643"
+											},
+											{
+												"name": "Аптека № 57",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "49,2",
+												"norm": "1 121",
+												"fact": "1 545",
+												"dev": "+424",
+												"ratio": "1,38",
+												"tone": "yellow",
+												"calc": "1 073",
+												"pay": "1 555"
+											},
+											{
+												"name": "Аптека № 82",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "77,2",
+												"norm": "1 872",
+												"fact": "2 576",
+												"dev": "+704",
+												"ratio": "1,38",
+												"tone": "yellow",
+												"calc": "1 788",
+												"pay": "1 599"
+											},
+											{
+												"name": "Аптека № 78",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "34,8",
+												"norm": "926",
+												"fact": "1 273",
+												"dev": "+347",
+												"ratio": "1,37",
+												"tone": "yellow",
+												"calc": "884",
+												"pay": "540"
+											},
+											{
+												"name": "Аптека № 49",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "71,9",
+												"norm": "2 262",
+												"fact": "3 078",
+												"dev": "+816",
+												"ratio": "1,36",
+												"tone": "yellow",
+												"calc": "2 137",
+												"pay": "1 573"
+											},
+											{
+												"name": "Аптека № 3",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "60",
+												"norm": "1 645",
+												"fact": "2 220",
+												"dev": "+575",
+												"ratio": "1,35",
+												"tone": "yellow",
+												"calc": "1 541",
+												"pay": "2 579"
+											},
+											{
+												"name": "Аптека № 65",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "87,6",
+												"norm": "2 582",
+												"fact": "3 463",
+												"dev": "+881",
+												"ratio": "1,34",
+												"tone": "yellow",
+												"calc": "2 404",
+												"pay": "1 556"
+											},
+											{
+												"name": "Аптека № 94",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "79,7",
+												"norm": "2 176",
+												"fact": "2 871",
+												"dev": "+695",
+												"ratio": "1,32",
+												"tone": "yellow",
+												"calc": "1 993",
+												"pay": "2 012"
+											},
+											{
+												"name": "Аптека № 40",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "35,5",
+												"norm": "529",
+												"fact": "692",
+												"dev": "+163",
+												"ratio": "1,31",
+												"tone": "yellow",
+												"calc": "480",
+												"pay": "415"
+											},
+											{
+												"name": "Аптека № 89",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "32",
+												"norm": "691",
+												"fact": "904",
+												"dev": "+213",
+												"ratio": "1,31",
+												"tone": "yellow",
+												"calc": "628",
+												"pay": "358"
+											},
+											{
+												"name": "Аптека № 43",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "38,6",
+												"norm": "1 190",
+												"fact": "1 548",
+												"dev": "+358",
+												"ratio": "1,30",
+												"tone": "yellow",
+												"calc": "1 075",
+												"pay": "633"
+											},
+											{
+												"name": "Аптека № 69",
+												"loc": "ТЦ",
+												"brand": "ADEL",
+												"area": "54,8",
+												"norm": "1 563",
+												"fact": "2 032",
+												"dev": "+469",
+												"ratio": "1,30",
+												"tone": "yellow",
+												"calc": "1 411",
+												"pay": "1 406"
+											},
+											{
+												"name": "Аптека № 80",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "27,4",
+												"norm": "709",
+												"fact": "923",
+												"dev": "+214",
+												"ratio": "1,30",
+												"tone": "yellow",
+												"calc": "641",
+												"pay": "534"
+											},
+											{
+												"name": "Аптека № 53",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "42,4",
+												"norm": "1 074",
+												"fact": "1 377",
+												"dev": "+303",
+												"ratio": "1,28",
+												"tone": "",
+												"calc": "956",
+												"pay": "810"
+											},
+											{
+												"name": "Аптека № 98",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "51",
+												"norm": "1 523",
+												"fact": "1 915",
+												"dev": "+392",
+												"ratio": "1,26",
+												"tone": "",
+												"calc": "1 329",
+												"pay": "1 220"
+											},
+											{
+												"name": "Аптека № 103",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "27,4",
+												"norm": "592",
+												"fact": "736",
+												"dev": "+144",
+												"ratio": "1,24",
+												"tone": "",
+												"calc": "511",
+												"pay": "408"
+											},
+											{
+												"name": "Аптека № 2",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "52,5",
+												"norm": "1 377",
+												"fact": "1 686",
+												"dev": "+309",
+												"ratio": "1,22",
+												"tone": "",
+												"calc": "1 170",
+												"pay": "668"
+											},
+											{
+												"name": "Аптека № 66",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "64,8",
+												"norm": "1 742",
+												"fact": "2 086",
+												"dev": "+344",
+												"ratio": "1,20",
+												"tone": "",
+												"calc": "1 448",
+												"pay": "1 370"
+											},
+											{
+												"name": "Аптека № 83",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "75,2",
+												"norm": "2 076",
+												"fact": "2 416",
+												"dev": "+340",
+												"ratio": "1,16",
+												"tone": "",
+												"calc": "1 677",
+												"pay": "1 642"
+											},
+											{
+												"name": "Аптека № 52",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "53,9",
+												"norm": "862",
+												"fact": "990",
+												"dev": "+128",
+												"ratio": "1,15",
+												"tone": "",
+												"calc": "687",
+												"pay": "923"
+											},
+											{
+												"name": "Аптека № 64",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "86,7",
+												"norm": "2 308",
+												"fact": "2 631",
+												"dev": "+323",
+												"ratio": "1,14",
+												"tone": "",
+												"calc": "1 826",
+												"pay": "1 751"
+											},
+											{
+												"name": "Аптека № 95",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "48,1",
+												"norm": "1 326",
+												"fact": "1 515",
+												"dev": "+189",
+												"ratio": "1,14",
+												"tone": "",
+												"calc": "1 052",
+												"pay": "826"
+											},
+											{
+												"name": "Аптека № 112",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "65,4",
+												"norm": "1 679",
+												"fact": "1 906",
+												"dev": "+227",
+												"ratio": "1,14",
+												"tone": "",
+												"calc": "1 323",
+												"pay": "1 116"
+											},
+											{
+												"name": "Аптека № 50",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "69,1",
+												"norm": "1 909",
+												"fact": "2 151",
+												"dev": "+242",
+												"ratio": "1,13",
+												"tone": "",
+												"calc": "1 493",
+												"pay": "1 765"
+											},
+											{
+												"name": "Аптека № 96",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "43,5",
+												"norm": "1 275",
+												"fact": "1 439",
+												"dev": "+164",
+												"ratio": "1,13",
+												"tone": "",
+												"calc": "999",
+												"pay": "1 030"
+											},
+											{
+												"name": "Аптека № 51",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "77,4",
+												"norm": "2 039",
+												"fact": "2 291",
+												"dev": "+252",
+												"ratio": "1,12",
+												"tone": "",
+												"calc": "1 590",
+												"pay": "1 440"
+											},
+											{
+												"name": "Аптека № 10",
+												"loc": "Метро",
+												"brand": "ДЛ",
+												"area": "53,9",
+												"norm": "1 373",
+												"fact": "1 520",
+												"dev": "+147",
+												"ratio": "1,11",
+												"tone": "",
+												"calc": "1 055",
+												"pay": "374"
+											},
+											{
+												"name": "Аптека № 91",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "66,2",
+												"norm": "1 740",
+												"fact": "1 930",
+												"dev": "+190",
+												"ratio": "1,11",
+												"tone": "",
+												"calc": "1 340",
+												"pay": "1 139"
+											},
+											{
+												"name": "Аптека № 70",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "36,1",
+												"norm": "910",
+												"fact": "998",
+												"dev": "+88",
+												"ratio": "1,10",
+												"tone": "",
+												"calc": "693",
+												"pay": "610"
+											},
+											{
+												"name": "Аптека № 47",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "68,7",
+												"norm": "2 066",
+												"fact": "2 259",
+												"dev": "+193",
+												"ratio": "1,09",
+												"tone": "",
+												"calc": "1 568",
+												"pay": "870"
+											},
+											{
+												"name": "Аптека № 11",
+												"loc": "Метро",
+												"brand": "ADEL",
+												"area": "194,6",
+												"norm": "7 538",
+												"fact": "8 131",
+												"dev": "+593",
+												"ratio": "1,08",
+												"tone": "",
+												"calc": "5 645",
+												"pay": "4 298"
+											},
+											{
+												"name": "Аптека № 41",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "44,3",
+												"norm": "1 121",
+												"fact": "1 203",
+												"dev": "+82",
+												"ratio": "1,07",
+												"tone": "",
+												"calc": "835",
+												"pay": "710"
+											},
+											{
+												"name": "Аптека № 87",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "61,5",
+												"norm": "1 456",
+												"fact": "1 551",
+												"dev": "+95",
+												"ratio": "1,07",
+												"tone": "",
+												"calc": "1 077",
+												"pay": "857"
+											},
+											{
+												"name": "Аптека № 73",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "40,7",
+												"norm": "824",
+												"fact": "876",
+												"dev": "+52",
+												"ratio": "1,06",
+												"tone": "",
+												"calc": "608",
+												"pay": "508"
+											},
+											{
+												"name": "Аптека № 28",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "71,9",
+												"norm": "1 813",
+												"fact": "1 896",
+												"dev": "+83",
+												"ratio": "1,05",
+												"tone": "",
+												"calc": "1 316",
+												"pay": "0"
+											},
+											{
+												"name": "Аптека № 104",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "28,5",
+												"norm": "778",
+												"fact": "802",
+												"dev": "+24",
+												"ratio": "1,03",
+												"tone": "",
+												"calc": "557",
+												"pay": "486"
+											},
+											{
+												"name": "Аптека № 17",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "122,8",
+												"norm": "3 572",
+												"fact": "3 612",
+												"dev": "+40",
+												"ratio": "1,01",
+												"tone": "",
+												"calc": "2 507",
+												"pay": "2 108"
+											},
+											{
+												"name": "Аптека № 18",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "198,3",
+												"norm": "3 641",
+												"fact": "3 663",
+												"dev": "+22",
+												"ratio": "1,01",
+												"tone": "",
+												"calc": "2 543",
+												"pay": "2 157"
+											},
+											{
+												"name": "Аптека № 31",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "51,1",
+												"norm": "757",
+												"fact": "762",
+												"dev": "+5",
+												"ratio": "1,01",
+												"tone": "",
+												"calc": "529",
+												"pay": "0"
+											},
+											{
+												"name": "Аптека № 99",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "27,7",
+												"norm": "756",
+												"fact": "762",
+												"dev": "+6",
+												"ratio": "1,01",
+												"tone": "",
+												"calc": "529",
+												"pay": "8 172"
+											},
+											{
+												"name": "Аптека № 92",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "61,8",
+												"norm": "1 409",
+												"fact": "1 389",
+												"dev": "−20",
+												"ratio": "0,99",
+												"tone": "green",
+												"calc": "964",
+												"pay": "797"
+											},
+											{
+												"name": "Аптека № 62",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "62,3",
+												"norm": "1 719",
+												"fact": "1 693",
+												"dev": "−26",
+												"ratio": "0,98",
+												"tone": "green",
+												"calc": "1 175",
+												"pay": "1 059"
+											},
+											{
+												"name": "Аптека № 7",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "56,3",
+												"norm": "1 446",
+												"fact": "1 385",
+												"dev": "−61",
+												"ratio": "0,96",
+												"tone": "green",
+												"calc": "961",
+												"pay": "803"
+											},
+											{
+												"name": "Аптека № 24",
+												"loc": "Магазин",
+												"brand": "ДЛ",
+												"area": "47,4",
+												"norm": "1 255",
+												"fact": "1 210",
+												"dev": "−45",
+												"ratio": "0,96",
+												"tone": "green",
+												"calc": "840",
+												"pay": "790"
+											},
+											{
+												"name": "Аптека № 56",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "63,2",
+												"norm": "1 827",
+												"fact": "1 745",
+												"dev": "−82",
+												"ratio": "0,96",
+												"tone": "green",
+												"calc": "1 211",
+												"pay": "1 298"
+											},
+											{
+												"name": "Аптека № 107",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "66,5",
+												"norm": "819",
+												"fact": "789",
+												"dev": "−30",
+												"ratio": "0,96",
+												"tone": "green",
+												"calc": "548",
+												"pay": "498"
+											},
+											{
+												"name": "Аптека № 29",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "143,5",
+												"norm": "3 994",
+												"fact": "3 781",
+												"dev": "−213",
+												"ratio": "0,95",
+												"tone": "green",
+												"calc": "2 625",
+												"pay": "1 523"
+											},
+											{
+												"name": "Аптека № 35",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "84,7",
+												"norm": "2 620",
+												"fact": "2 477",
+												"dev": "−143",
+												"ratio": "0,95",
+												"tone": "green",
+												"calc": "1 720",
+												"pay": "1 430"
+											},
+											{
+												"name": "Аптека № 21",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "43",
+												"norm": "1 127",
+												"fact": "1 062",
+												"dev": "−65",
+												"ratio": "0,94",
+												"tone": "green",
+												"calc": "737",
+												"pay": "629"
+											},
+											{
+												"name": "Аптека № 85",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "82,9",
+												"norm": "2 246",
+												"fact": "2 077",
+												"dev": "−169",
+												"ratio": "0,92",
+												"tone": "green",
+												"calc": "1 442",
+												"pay": "1 115"
+											},
+											{
+												"name": "Аптека № 54",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "62,6",
+												"norm": "1 692",
+												"fact": "1 509",
+												"dev": "−183",
+												"ratio": "0,89",
+												"tone": "green",
+												"calc": "1 048",
+												"pay": "1 520"
+											},
+											{
+												"name": "Аптека № 88",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "65,9",
+												"norm": "2 013",
+												"fact": "1 766",
+												"dev": "−247",
+												"ratio": "0,88",
+												"tone": "green",
+												"calc": "1 226",
+												"pay": "1 297"
+											},
+											{
+												"name": "Аптека № 68",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "34,4",
+												"norm": "981",
+												"fact": "823",
+												"dev": "−158",
+												"ratio": "0,84",
+												"tone": "green",
+												"calc": "571",
+												"pay": "442"
+											},
+											{
+												"name": "Аптека № 113",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "82,4",
+												"norm": "2 194",
+												"fact": "1 804",
+												"dev": "−390",
+												"ratio": "0,82",
+												"tone": "green",
+												"calc": "1 252",
+												"pay": "2 193"
+											},
+											{
+												"name": "Аптека № 71",
+												"loc": "ТЦ",
+												"brand": "ADEL",
+												"area": "35,7",
+												"norm": "967",
+												"fact": "779",
+												"dev": "−188",
+												"ratio": "0,81",
+												"tone": "green",
+												"calc": "541",
+												"pay": "459"
+											},
+											{
+												"name": "Аптека № 74",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "72,4",
+												"norm": "3 971",
+												"fact": "3 197",
+												"dev": "−774",
+												"ratio": "0,81",
+												"tone": "green",
+												"calc": "2 219",
+												"pay": "2 298"
+											},
+											{
+												"name": "Аптека № 19",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "54,7",
+												"norm": "1 215",
+												"fact": "973",
+												"dev": "−242",
+												"ratio": "0,80",
+												"tone": "green",
+												"calc": "675",
+												"pay": "581"
+											},
+											{
+												"name": "Аптека № 90",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "62,5",
+												"norm": "2 019",
+												"fact": "1 578",
+												"dev": "−441",
+												"ratio": "0,78",
+												"tone": "green",
+												"calc": "1 095",
+												"pay": "857"
+											},
+											{
+												"name": "Аптека № 63",
+												"loc": "ТЦ",
+												"brand": "ДЛ",
+												"area": "97,2",
+												"norm": "2 909",
+												"fact": "2 241",
+												"dev": "−668",
+												"ratio": "0,77",
+												"tone": "green",
+												"calc": "1 556",
+												"pay": "1 529"
+											},
+											{
+												"name": "Аптека № 42",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "54",
+												"norm": "2 966",
+												"fact": "2 195",
+												"dev": "−771",
+												"ratio": "0,74",
+												"tone": "green",
+												"calc": "1 524",
+												"pay": "1 462"
+											},
+											{
+												"name": "Аптека № 36",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "147,8",
+												"norm": "4 320",
+												"fact": "3 063",
+												"dev": "−1 257",
+												"ratio": "0,71",
+												"tone": "green",
+												"calc": "2 126",
+												"pay": "1 896"
+											},
+											{
+												"name": "Аптека № 25",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "114,8",
+												"norm": "3 369",
+												"fact": "2 347",
+												"dev": "−1 022",
+												"ratio": "0,70",
+												"tone": "green",
+												"calc": "1 629",
+												"pay": "1 420"
+											},
+											{
+												"name": "Аптека № 55",
+												"loc": "Жилой дом",
+												"brand": "ADEL",
+												"area": "83,1",
+												"norm": "2 345",
+												"fact": "1 630",
+												"dev": "−715",
+												"ratio": "0,70",
+												"tone": "green",
+												"calc": "1 132",
+												"pay": "1 240"
+											},
+											{
+												"name": "Аптека № 84",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "100,5",
+												"norm": "3 104",
+												"fact": "2 183",
+												"dev": "−921",
+												"ratio": "0,70",
+												"tone": "green",
+												"calc": "1 515",
+												"pay": "1 260"
+											},
+											{
+												"name": "Аптека № 33",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "63,5",
+												"norm": "1 657",
+												"fact": "1 140",
+												"dev": "−517",
+												"ratio": "0,69",
+												"tone": "green",
+												"calc": "791",
+												"pay": "260"
+											},
+											{
+												"name": "Аптека № 59",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "59,5",
+												"norm": "1 607",
+												"fact": "929",
+												"dev": "−678",
+												"ratio": "0,58",
+												"tone": "green",
+												"calc": "645",
+												"pay": "350"
+											},
+											{
+												"name": "Аптека № 38",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "100,3",
+												"norm": "2 556",
+												"fact": "1 360",
+												"dev": "−1 196",
+												"ratio": "0,53",
+												"tone": "green",
+												"calc": "944",
+												"pay": "961"
+											},
+											{
+												"name": "Аптека № 14",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "99,9",
+												"norm": "3 258",
+												"fact": "1 411",
+												"dev": "−1 847",
+												"ratio": "0,43",
+												"tone": "green",
+												"calc": "980",
+												"pay": "1 030"
+											},
+											{
+												"name": "Аптека № 6",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "67,7",
+												"norm": "1 620",
+												"fact": "630",
+												"dev": "−990",
+												"ratio": "0,39",
+												"tone": "green",
+												"calc": "437",
+												"pay": "526"
+											},
+											{
+												"name": "Аптека № 39",
+												"loc": "Отдельно стоящее здание",
+												"brand": "ДЛ",
+												"area": "337,2",
+												"norm": "9 401",
+												"fact": "3 682",
+												"dev": "−5 719",
+												"ratio": "0,39",
+												"tone": "green",
+												"calc": "2 556",
+												"pay": "2 133"
+											},
+											{
+												"name": "Аптека № 1",
+												"loc": "Жилой дом",
+												"brand": "ДЛ",
+												"area": "284",
+												"norm": "8 288",
+												"fact": "2 995",
+												"dev": "−5 293",
+												"ratio": "0,36",
+												"tone": "green",
+												"calc": "2 079",
+												"pay": "1 294"
+											}
+										],
+										"totalRow": {
+											"name": "Итого",
+											"norm": "186 358",
+											"fact": "210 815",
+											"dev": "+24 457",
+											"ratio": "1,13",
+											"tone": "",
+											"calc": "146 347",
+											"pay": "131 276"
+										}
+									}
+								</script>
+							</section>
+						</div>
+					</div>
+				</div>
+			</main>
+			<footer class="footer" data-path="layouts">
+				<div class="container">
+					<div class="footer__wrapper">
+						<p class="footer__copyright">© 2014-2026 «Аптека групп». Все права защищены.</p>
+						<ul class="footer__links" role="list">
+							<li><a class="footer__link" href="#">Обработка cookie-файлов</a></li>
+							<li><a class="footer__link" href="#">Согласие на обработку персональных данных</a></li>
+							<li><a class="footer__link" href="#">Политика конфиденциальности</a></li>
+							<li><a class="footer__link" href="#">Пользовательское соглашение</a></li>
+						</ul>
+					</div>
+				</div>
+			</footer>
+
+			<div class="toasts" data-module="Toasts" data-path="components" aria-live="polite" aria-atomic="false"></div>
+		</div>
+		<dialog class="main-menu" id="main-menu" aria-label="Меню" data-module="MainMenu" data-path="layouts">
+			<div class="main-menu__header">
+				<h2 class="main-menu__title">Меню</h2>
+				<button class="main-menu__close" type="button" data-main-menu-close>
+					<span class="visually-hidden">Закрыть меню</span>
+					<svg class="icon main-menu__close-icon" aria-hidden="true" focusable="false">
+						<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+					</svg>
+				</button>
+			</div>
+
+			<div class="main-menu__content">
+				<div class="main-menu__profile">
+					<span class="main-menu__avatar"><span class="main-menu__initials" aria-hidden="true">ВМ</span></span>
+					<div class="main-menu__profile-text">
+						<p class="main-menu__name">Владислава Митрофановна</p>
+						<p class="main-menu__role">Заведующая аптекой</p>
+						<a class="main-menu__profile-link" href="/index.html">Моя страница</a>
+					</div>
+					<div class="main-menu__profile-actions">
+						<a class="main-menu__settings" href="/edit.html">
+							<span class="visually-hidden">Настройки</span>
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-settings"></use>
+							</svg>
+						</a>
+						<button class="main-menu__logout" type="button" data-modal-open="main-menu-logout">
+							<span class="visually-hidden">Выйти из аккаунта</span>
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-exit"></use>
+							</svg>
+						</button>
+					</div>
+				</div>
+
+				<p class="main-menu__label">CRM</p>
+				<ul class="main-menu__card main-menu__list" role="list">
+					<li>
+						<a class="main-menu__row" href="#">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-home"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Дашборд</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/pharmacies.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-pharmacy"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Аптеки</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/managers.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-manager"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Менеджеры</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/employees.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-profile"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Сотрудники</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/visits.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-calendar"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Визиты</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/tasks.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-tasks"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Задачи</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/sync.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-sync"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Обмен с 1С</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/help.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-help"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Помощь</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+				</ul>
+				<p class="main-menu__label">Личный кабинет</p>
+				<ul class="main-menu__card main-menu__list" role="list">
+					<li>
+						<a class="main-menu__row" href="#">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-edu"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Учебный портал</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/coefficient.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-multiplier"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Коэффициент</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/package.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-box"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Пакеты</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/motivation.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-motivation"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Мотивация</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="/contests.html">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-apple"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Конкурсы</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="?api_nocache&#x3D;1">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-refresh"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Сбросить кеш</span>
+						</a>
+					</li>
+				</ul>
+
+				<p class="main-menu__label">Портал</p>
+				<ul class="main-menu__card main-menu__list" role="list">
+					<li>
+						<a class="main-menu__row" href="#">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-home"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Главная</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<button
+							class="main-menu__row main-menu__toggle"
+							type="button"
+							aria-expanded="false"
+							aria-controls="main-menu-sub-p-1"
+							data-main-menu-sub
+						>
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-building"></use>
+							</svg>
+
+							<span class="main-menu__row-text">О холдинге</span>
+							<svg class="icon main-menu__row-arrow main-menu__toggle-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-up"></use>
+							</svg>
+						</button>
+						<ul class="main-menu__list main-menu__sub" id="main-menu-sub-p-1" role="list" hidden>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#"><span class="main-menu__row-text">Структура</span></a>
+							</li>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#"><span class="main-menu__row-text">Справочник</span></a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<button
+							class="main-menu__row main-menu__toggle"
+							type="button"
+							aria-expanded="false"
+							aria-controls="main-menu-sub-p-2"
+							data-main-menu-sub
+						>
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-news"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Новости</span>
+							<svg class="icon main-menu__row-arrow main-menu__toggle-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-up"></use>
+							</svg>
+						</button>
+						<ul class="main-menu__list main-menu__sub" id="main-menu-sub-p-2" role="list" hidden>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#">
+									<span class="main-menu__row-text">Новости холдинга</span>
+								</a>
+							</li>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#"><span class="main-menu__row-text">HR-дайджест</span></a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a class="main-menu__row" href="#">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-case"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Карьера</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<button
+							class="main-menu__row main-menu__toggle"
+							type="button"
+							aria-expanded="false"
+							aria-controls="main-menu-sub-p-4"
+							data-main-menu-sub
+						>
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-wiki"></use>
+							</svg>
+
+							<span class="main-menu__row-text">База знаний</span>
+							<svg class="icon main-menu__row-arrow main-menu__toggle-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-up"></use>
+							</svg>
+						</button>
+						<ul class="main-menu__list main-menu__sub" id="main-menu-sub-p-4" role="list" hidden>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#">
+									<span class="main-menu__row-text">Учебный портал</span>
+								</a>
+							</li>
+							<li>
+								<a class="main-menu__row main-menu__sub-row" href="#">
+									<span class="main-menu__row-text">Нормативные документы</span>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a class="main-menu__row" href="#">
+							<svg class="icon main-menu__icon" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-gallery"></use>
+							</svg>
+
+							<span class="main-menu__row-text">Галерея</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-right"></use>
+							</svg>
+						</a>
+					</li>
+				</ul>
+
+				<p class="main-menu__label">Присоединяйтесь</p>
+				<ul class="main-menu__card main-menu__list" role="list">
+					<li>
+						<a class="main-menu__row" href="#" target="_blank" rel="noopener noreferrer">
+							<img
+								class="main-menu__logo"
+								src="/bitrix/templates/auth/assets/images/apte4ka-DhfwlFyM.svg"
+								width="20"
+								height="20"
+								alt=""
+							/>
+							<span class="main-menu__row-text">
+								Гипермаркет Аптечка+
+								<span class="visually-hidden">(откроется в новой вкладке)</span>
+							</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-external-link"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="#" target="_blank" rel="noopener noreferrer">
+							<img
+								class="main-menu__logo"
+								src="data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_4411_3189)'%3e%3cpath%20d='M1.48128%209.5008C0.847844%208.15467%200.50707%206.68558%200.482144%205.19352C0.459017%204.53596%200.563812%203.88023%200.790521%203.26395C1.01723%202.64766%201.36139%202.08296%201.80325%201.60223C2.24511%201.12151%202.77599%200.73422%203.36541%200.462591C3.95483%200.190962%204.5912%200.0403385%205.23801%200.0193611C6.10826%20-0.0642825%206.98287%200.124392%207.74474%200.560122C8.50661%200.995852%209.11937%201.65784%209.50098%202.45745V9.43308L1.48128%209.5008Z'%20fill='%23D3D8DE'/%3e%3cpath%20d='M9.50028%2020C6.614%2017.1479%204.08991%2013.9399%201.98682%2010.4508H9.50028V20Z'%20fill='%23ADB4C1'/%3e%3cpath%20d='M18.0272%2010.4508C15.9154%2013.9338%2013.3922%2017.1407%2010.5137%2020V10.4508H18.0272Z'%20fill='black'/%3e%3cpath%20d='M10.5%202.45859C10.8831%201.66021%2011.4961%200.999327%2012.2576%200.563815C13.0191%200.128302%2013.893%20-0.0612027%2014.763%200.0205003C15.4068%200.0397765%2016.0407%200.187884%2016.6282%200.456357C17.2158%200.724831%2017.7455%201.10841%2018.1872%201.58516C18.6289%202.06191%2018.9738%202.62249%2019.2023%203.23486C19.4308%203.84723%2019.5384%204.49937%2019.5188%205.15402C19.4901%206.63691%2019.1494%208.09636%2018.5197%209.43422H10.5266L10.5%202.45859Z'%20fill='%23737F8C'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_4411_3189'%3e%3crect%20width='20'%20height='20'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e"
+								width="20"
+								height="20"
+								alt=""
+							/>
+							<span class="main-menu__row-text">
+								Аптеки ADEL
+								<span class="visually-hidden">(откроется в новой вкладке)</span>
+							</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-external-link"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="#" target="_blank" rel="noopener noreferrer">
+							<img
+								class="main-menu__logo"
+								src="data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_4411_3198)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9.4621%200.0139718C14.9767%20-0.283389%2019.6881%203.94657%2019.9855%209.4612C20.2825%2014.9758%2016.0525%2019.6872%2010.5379%2019.9842C8.93605%2020.0706%207.40252%2019.7743%206.02474%2019.1764L6.02581%2019.1778C3.91419%2018.2546%201.97072%2019.244%200%2019.9871L2.34667%2016.435C0.995805%2014.8318%200.13629%2012.7916%200.014868%2010.537C-0.282493%205.02238%203.94747%200.310979%209.4621%200.0139718Z'%20fill='%23737F8C'/%3e%3cpath%20d='M9.97384%2017.15L9.9434%2017.1823C9.93313%2017.1932%209.92074%2017.2024%209.90941%2017.2123L10.063%2017.1989C10.0446%2017.1964%2010.0266%2017.1904%209.97384%2017.15ZM10.1045%207.93397C9.87649%207.54032%209.61134%207.16897%209.33699%206.81462C8.7805%206.09494%208.13799%205.41136%207.3776%204.95965C6.59384%204.49379%205.69149%204.33343%204.861%204.7561C4.19194%205.09594%203.60678%205.74023%203.37349%206.51797C2.91966%208.03238%203.67722%209.68061%204.40257%2010.9309C5.30598%2012.4875%206.45578%2013.8702%207.65336%2015.1574C8.12348%2015.6629%208.60598%2016.1553%209.09981%2016.6325C9.34868%2016.8729%209.59612%2017.1253%209.86127%2017.3447C9.8726%2017.3543%209.88357%2017.3649%209.8949%2017.3752C9.94871%2017.4226%2010.0471%2017.4003%2010.096%2017.3575C10.741%2016.7879%2011.3544%2016.1723%2011.9541%2015.5464C13.1599%2014.2879%2014.3153%2012.9417%2015.2697%2011.4396C15.7264%2010.721%2016.1451%209.95921%2016.4337%209.13864C16.6744%208.45329%2016.8298%207.70847%2016.7374%206.9718C16.6461%206.24326%2016.2825%205.61633%2015.7664%205.1586C15.0258%204.50158%2014.0909%204.34263%2013.1995%204.69698C12.3623%205.02975%2011.6539%205.68146%2011.0479%206.38345C10.6411%206.85427%2010.2666%207.36509%209.94057%207.90707C9.97597%207.93645%2010.0099%207.95238%2010.0429%207.95238C10.0634%207.95238%2010.0839%207.94601%2010.1045%207.93397Z'%20fill='%23FEFEFE'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_4411_3198'%3e%3crect%20width='20'%20height='20'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e"
+								width="20"
+								height="20"
+								alt=""
+							/>
+							<span class="main-menu__row-text">
+								Аптеки Добрыя лекi
+								<span class="visually-hidden">(откроется в новой вкладке)</span>
+							</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-external-link"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a class="main-menu__row" href="#" target="_blank" rel="noopener noreferrer">
+							<img
+								class="main-menu__logo"
+								src="/bitrix/templates/auth/assets/images/feelingood-BdxIBbCS.svg"
+								width="20"
+								height="20"
+								alt=""
+							/>
+							<span class="main-menu__row-text">
+								Клуб FeelinGood
+								<span class="visually-hidden">(откроется в новой вкладке)</span>
+							</span>
+							<svg class="icon main-menu__row-arrow" aria-hidden="true" focusable="false">
+								<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-external-link"></use>
+							</svg>
+						</a>
+					</li>
+				</ul>
+			</div>
+
+			<dialog
+				class="modal modal--s modal--confirm"
+				id="main-menu-logout"
+				aria-labelledby="main-menu-logout-title"
+				aria-describedby="main-menu-logout-text"
+				data-module="Modal"
+				data-path="components"
+			>
+				<div class="modal__panel">
+					<div class="modal__header">
+						<h2 class="modal__title" id="main-menu-logout-title">Выйти из аккаунта?</h2>
+					</div>
+					<div class="modal__body">
+						<div class="modal__content">
+							<p class="modal__text" id="main-menu-logout-text">
+								Чтобы снова открыть портал, понадобится войти по логину и паролю.
+							</p>
+							<div class="modal__actions">
+								<a class="btn btn--error btn--l" href="/login.html"><span class="btn__text">Выйти</span></a>
+								<button class="btn btn--light btn--l" type="button" autofocus="" data-modal-close="">
+									<span class="btn__text">Отмена</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</dialog>
+		</dialog>
+		<nav class="tab-bar" aria-label="Быстрая навигация">
+			<ul class="tab-bar__list" role="list">
+				<li class="tab-bar__cell">
+					<button class="tab-bar__item" type="button" aria-controls="main-menu" aria-expanded="false" data-main-menu-open>
+						<svg class="icon tab-bar__icon" aria-hidden="true" focusable="false">
+							<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-menu"></use>
+						</svg>
+						<span class="tab-bar__label">Меню</span>
+					</button>
+				</li>
+				<li class="tab-bar__cell">
+					<a class="tab-bar__item" href="/index.html">
+						<svg class="icon tab-bar__icon" aria-hidden="true" focusable="false">
+							<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-profile"></use>
+						</svg>
+						<span class="tab-bar__label">Кабинет</span>
+					</a>
+				</li>
+				<li class="tab-bar__cell">
+					<a class="tab-bar__item" href="#">
+						<svg class="icon tab-bar__icon" aria-hidden="true" focusable="false">
+							<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-news"></use>
+						</svg>
+						<span class="tab-bar__label">Новости</span>
+					</a>
+				</li>
+				<li class="tab-bar__cell">
+					<a class="tab-bar__item" href="#">
+						<svg class="icon tab-bar__icon" aria-hidden="true" focusable="false">
+							<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-edu"></use>
+						</svg>
+						<span class="tab-bar__label">Обучение</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</body>
+</html>
