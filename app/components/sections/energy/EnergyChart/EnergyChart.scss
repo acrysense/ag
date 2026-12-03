@@ -1,15 +1,16 @@
 @use "@/assets/styles/site/mixins" as *;
 @use "@/assets/styles/site/vars" as *;
 
-// Блок графика энергопотребления (концепт): белая карточка, поля 20 (до 1024 — 16), заголовок H4,
+// Блок графика энергопотребления (концепт): с 1024 белая карточка, поля 20 (до 1024 — без карточки), заголовок H4,
 // через 4 пояснение S/400 Dark-grey, через 16 график.
 @layer components {
+	// До 1024 без боковых полей: страница белая, блок идёт от её полей, как «Обмен с 1С»
 	.energy-chart {
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
 		min-width: 0;
-		padding: 16px;
+		padding-block: 16px;
 		background: palette("white");
 		border-radius: $radius-content-block;
 

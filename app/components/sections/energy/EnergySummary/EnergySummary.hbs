@@ -1,12 +1,14 @@
 {{!--
 	Энергопотребление — шапка обзора: заголовок, период, описание, итоговые цифры за период и пометка.
-	props: title, period, text, note, items [{ label, value, unit, text, tone — green / yellow / red }].
+	props: title, period, text, note, items [{ label, value, unit, text, tone — green / yellow / red }],
+	action { text, url } — кнопка справа от заголовка («Внести показания»).
 	Концепт: макета нет, собрано из общих частей ЛК и сайта.
 --}}
 <section class="energy-summary" aria-labelledby="energy-summary-title">
     <div class="energy-summary__head">
         <h1 class="energy-summary__title" id="energy-summary-title">{{props.title}}</h1>
         {{#if props.period}}<span class="energy-summary__period">{{props.period}}</span>{{/if}}
+        {{#if props.action}}{{> components/SiteButton/SiteButton props=(obj text=props.action.text href=props.action.url variant="general" size="m" class="energy-summary__action") }}{{/if}}
     </div>
     {{#if props.text}}<p class="energy-summary__text">{{props.text}}</p>{{/if}}
     {{#if props.items.length}}

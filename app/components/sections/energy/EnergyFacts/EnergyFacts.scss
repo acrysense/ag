@@ -4,12 +4,13 @@
 // Сведения об объекте (концепт): белая карточка как у графика, заголовок H4, через 16 строки
 // с чертой между ними: подпись S/400 Dark-grey, под ней значение M/400.
 @layer components {
+	// До 1024 без боковых полей: страница белая, блок идёт от её полей, как «Обмен с 1С»
 	.energy-facts {
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
 		min-width: 0;
-		padding: 16px;
+		padding-block: 16px;
 		background: palette("white");
 		border-radius: $radius-content-block;
 
