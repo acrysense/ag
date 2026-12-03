@@ -661,6 +661,14 @@
                         @include prop-vw(padding-block, 12, sm);
                     }
                 }
+                // a plain-text name (no page to link to yet) — the same 46px title, or
+                // the card would sit flush against the divider above it
+                &:first-child:not(:has(.data-table__link, [data-dt-select])) {
+                    @include prop-vw(font-size, 14, sm);
+                    line-height: 1.57142857143;
+                    @include prop-vw(padding-block, 12, sm);
+                    color: $color-black;
+                }
                 // category → just the bold, colour-coded letter (no chip)
                 .data-table__cat {
                     width: auto;
