@@ -1,0 +1,65 @@
+{{!--
+	Энергопотребление — форма «Снятие показаний прибора учёта» (концепт).
+	Аптека и прибор, период «с — по», ответственный; показания: предыдущее (из прошлого документа),
+	текущее или сразу расход за период — второе считается само (расход = текущее − предыдущее), под
+	расходом — сравнение с лимитом; фото показаний, комментарий. Проверка при отправке; во время отправки кнопка неактивна, на форме
+	aria-busy; итог — уведомление и объявление скринридеру.
+	props: title, text, action (адрес отправки), sessid, pharmacies [{ value, text, selected }],
+	meters [{ value, text, selected }], period { from, to }, previous { value, date }, limit,
+	responsible, cancelUrl.
+--}}
+<section class="energy-reading" aria-labelledby="energy-reading-title">
+    <div class="energy-reading__head">
+        <h1 class="energy-reading__title" id="energy-reading-title">{{props.title}}</h1>
+        {{#if props.text}}<p class="energy-reading__text">{{props.text}}</p>{{/if}}
+    </div>
+
+    <form class="energy-reading__form" action="{{default props.action '#'}}" method="post" enctype="multipart/form-data" novalidate data-module="EnergyReading" data-path="sections/energy" data-previous="{{props.previous.value}}" data-limit="{{props.limit}}">
+        <input type="hidden" name="sessid" value="{{props.sessid}}" />
+
+        <div class="energy-reading__grid">
+            <div class="energy-reading__cell" data-er-field="pharmacy">
+                {{> components/Select/Select props=(obj label="Аптека" name="pharmacy" id="energy-reading-pharmacy" search=true searchPlaceholder="Найти аптеку" sheetTitle="Аптека" options=props.pharmacies) }}
+                <span class="energy-reading__error" id="energy-reading-pharmacy-error" data-er-error hidden></span>
+            </div>
+            <div class="energy-reading__cell" data-er-field="meter">
+                {{> components/Select/Select props=(obj label="Прибор учёта" name="meter" id="energy-reading-meter" sheetTitle="Прибор учёта" options=props.meters) }}
+                <span class="energy-reading__error" id="energy-reading-meter-error" data-er-error hidden></span>
+            </div>
+            <div class="energy-reading__cell" data-er-field="period">
+                <span class="energy-reading__label">Период</span>
+                {{> components/DateRange/DateRange props=(obj nameFrom="dateFrom" nameTo="dateTo" from=props.period.from to=props.period.to placeholder="Период показаний") }}
+                <span class="energy-reading__error" id="energy-reading-period-error" data-er-error hidden></span>
+            </div>
+            {{> components/Field/Field props=(obj label="Ответственный" id="energy-reading-responsible" name="responsible" value=props.responsible autocomplete="name") }}
+        </div>
+
+        <fieldset class="energy-reading__values">
+            <legend class="energy-reading__legend">Показания, кВт·ч</legend>
+            <div class="energy-reading__grid energy-reading__grid--three">
+                {{> components/Field/Field props=(obj label="Предыдущее показание" id="energy-reading-previous" name="previous" value=props.previous.text readonly=true help=props.previous.date) }}
+                {{> components/Field/Field props=(obj label="Текущее показание" id="energy-reading-current" name="current" inputmode="decimal" autocomplete="off" attrs=(obj data-er-current="") ) }}
+                {{> components/Field/Field props=(obj label="Расход за период" id="energy-reading-usage" name="usage" inputmode="decimal" autocomplete="off" placeholder="или введите расход" help=props.limitText class="energy-reading__usage" attrs=(obj data-er-usage="") ) }}
+            </div>
+        </fieldset>
+
+        <div class="energy-reading__cell" data-er-field="photo">
+            <span class="energy-reading__label" id="energy-reading-photo-label">Фото показаний</span>
+            <label class="energy-reading__file">
+                <input class="visually-hidden" type="file" name="photo" accept="image/jpeg,image/png,image/heic" aria-labelledby="energy-reading-photo-label" aria-describedby="energy-reading-photo-name" data-er-photo />
+                <span class="btn btn--light btn--m"><span class="btn__text">Прикрепить фото</span></span>
+                <span class="energy-reading__file-name" id="energy-reading-photo-name" data-er-photo-name>Не выбрано · JPG, PNG, HEIC до 10 МБ</span>
+            </label>
+            <span class="energy-reading__error" id="energy-reading-photo-error" data-er-error hidden></span>
+        </div>
+
+        {{> components/Field/Field props=(obj label="Комментарий" id="energy-reading-comment" name="comment" textarea=true rows=3) }}
+
+        <p class="energy-reading__form-error" data-er-form-error role="alert" hidden></p>
+
+        <div class="energy-reading__actions">
+            {{> components/SiteButton/SiteButton props=(obj text="Сохранить показания" type="submit" variant="general" size="l" class="energy-reading__submit") }}
+            {{#if props.cancelUrl}}{{> components/SiteButton/SiteButton props=(obj text="Отмена" href=props.cancelUrl variant="light" size="l") }}{{/if}}
+        </div>
+    </form>
+</section>

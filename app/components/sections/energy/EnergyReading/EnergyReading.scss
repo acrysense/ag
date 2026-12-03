@@ -1,0 +1,163 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Форма «Снятие показаний» (концепт, без макета): белая карточка как у графика — поля 16, с 1024
+// поля 20 с рамкой и тенью; заголовок H1 (360 — H1-360), пояснение M/400 Dark-grey; поля в две
+// колонки с 1024, показания — в три; фото и комментарий во всю ширину; между группами 24.
+// Ошибка поля — S/400 Red под полем.
+@layer components {
+	.energy-reading {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		min-width: 0;
+		padding: 16px;
+		background: palette("white");
+		border-radius: $radius-content-block;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-reading__head {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.energy-reading__title {
+		@include text("h1-360");
+
+		margin: 0;
+		color: palette("black-txt");
+
+		@include up(desktop) {
+			@include text("h1");
+		}
+	}
+
+	.energy-reading__text {
+		@include text("m-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	// Расход больше лимита — подсказка под полем красным
+	.energy-reading__usage .energy-reading__hint--over {
+		color: palette("red");
+	}
+
+	.energy-reading__form {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		min-width: 0;
+	}
+
+	.energy-reading__grid {
+		display: grid;
+		gap: 16px;
+
+		@include up(desktop) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px 20px;
+		}
+	}
+
+	.energy-reading__grid--three {
+		@include up(desktop) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	// Ячейка с подписью сверху — подпись и поле через 2, как у полей ЛК (.field__label)
+	.energy-reading__cell {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.energy-reading__values {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	// Подписи «Период», «Фото показаний» — как подписи полей ЛК (.field__label): M/400 Black.H
+	.energy-reading__label {
+		@include text("m-400");
+
+		color: palette("black-h");
+	}
+
+	.energy-reading__legend {
+		padding: 0;
+	}
+
+	.energy-reading__legend {
+		@include text("m-500");
+
+		margin-bottom: 12px;
+		color: palette("black-txt");
+	}
+
+	.energy-reading__file {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 12px;
+		align-items: center;
+		cursor: pointer;
+	}
+
+	// Клавиатура: фокус на скрытом поле файла — рамка вокруг кнопки «Прикрепить фото»
+	.energy-reading__file:has(input:focus-visible) .btn {
+		outline: 2px solid var(--focus-ring-color, #{palette("form-focus")});
+		outline-offset: 2px;
+	}
+
+	.energy-reading__file-name {
+		@include text("s-400");
+
+		min-width: 0;
+		color: palette("dark-grey-txt");
+		overflow-wrap: anywhere;
+	}
+
+	.energy-reading__error,
+	.energy-reading__form-error {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("red");
+	}
+
+	// Поле списка с ошибкой — красная рамка, как у полей ЛК с ошибкой
+	.energy-reading__cell.is--error .select__field,
+	.energy-reading__cell.is--error .date-range__field {
+		border-color: palette("red");
+	}
+
+	// Кнопки: до 1024 — во всю ширину друг под другом, с 1024 — по содержимому в строку
+	.energy-reading__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+
+		@include up(desktop) {
+			flex-direction: row;
+
+			.btn {
+				width: auto;
+			}
+		}
+	}
+}
