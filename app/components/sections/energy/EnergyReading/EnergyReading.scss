@@ -1,17 +1,18 @@
 @use "@/assets/styles/site/mixins" as *;
 @use "@/assets/styles/site/vars" as *;
 
-// Форма «Снятие показаний» (концепт, без макета): белая карточка как у графика — поля 16, с 1024
+// Форма «Снятие показаний» (концепт, без макета): с 1024 белая карточка как у графика —
 // поля 20 с рамкой и тенью; заголовок H1 (360 — H1-360), пояснение M/400 Dark-grey; поля в две
 // колонки с 1024, показания — в три; фото и комментарий во всю ширину; между группами 24.
 // Ошибка поля — S/400 Red под полем.
 @layer components {
+	// До 1024 без карточки: страница белая, форма идёт от её полей, как «Обмен с 1С»
 	.energy-reading {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
 		min-width: 0;
-		padding: 16px;
+		padding: 0;
 		background: palette("white");
 		border-radius: $radius-content-block;
 
