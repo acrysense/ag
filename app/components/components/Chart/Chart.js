@@ -105,13 +105,13 @@ function barOptions(cfg) {
 		},
 		yaxis: {
 			min: 0,
-			// top of the scale = ticks × a round step (1 / 2 / 2.5 / 5 × 10ⁿ) that covers the max,
+			// top of the scale = ticks × a round step (1 / 2 / 2.5 / 3 / 5 × 10ⁿ) that covers the max,
 			// so the labels read 0 · 25 000 · 50 000… (ApexCharts alone doubles the range)
 			max: (m) => {
 				const ticks = cfg.tickAmount ?? 4
 				const raw = (m || 1) / ticks
 				const mag = 10 ** Math.floor(Math.log10(raw))
-				const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw)
+				const step = [1, 2, 2.5, 3, 5, 10].map((k) => k * mag).find((s) => s >= raw)
 				return step * ticks
 			},
 			tickAmount: cfg.tickAmount ?? 4,
