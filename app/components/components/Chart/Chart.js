@@ -81,7 +81,8 @@ function lineOptions(cfg) {
 
 // grouped columns — several series side by side per category (e.g. «Норма» / «Факт» by
 // month); values are absolute numbers, y-axis and tooltip get thousands separators and
-// cfg.unit («кВт·ч»). Legend sits above the plot, left-aligned like the panel title.
+// cfg.unit («кВт·ч»). Legend sits above the plot, left-aligned like the panel title; it is a
+// caption only (no click-to-hide), since the plot has no keyboard navigation.
 const fmtNumber = (v) => Math.round(v).toLocaleString('ru-RU')
 
 function barOptions(cfg) {
@@ -94,7 +95,7 @@ function barOptions(cfg) {
 		dataLabels: { enabled: false },
 		stroke: { show: true, width: 2, colors: ['transparent'] },
 		grid: { borderColor: C.border, strokeDashArray: 0, padding: { left: 0, right: 0, top: 0 } },
-		legend: { position: 'top', horizontalAlign: 'left', fontSize: '14px', markers: { size: 6, shape: 'circle' }, itemMargin: { horizontal: 12, vertical: 0 }, labels: { colors: C.black } },
+		legend: { position: 'top', horizontalAlign: 'left', fontSize: '14px', markers: { size: 6, shape: 'circle' }, itemMargin: { horizontal: 12, vertical: 0 }, labels: { colors: C.black }, onItemClick: { toggleDataSeries: false }, onItemHover: { highlightDataSeries: false } },
 		xaxis: {
 			categories: cfg.categories || [],
 			axisBorder: { show: false },
@@ -117,7 +118,9 @@ function barOptions(cfg) {
 			labels: { formatter: fmtNumber, style: { colors: C.grey, fontSize: '12px', cssClass: 'chart__axis-label' } },
 		},
 		tooltip: { shared: true, intersect: false, y: { formatter: (v) => `${fmtNumber(v)}${unit}` } },
-		states: { hover: { filter: { type: 'darken', value: 0.92 } } },
+		// hovering a month only shows the light column band + tooltip: darkening the bars made
+		// them flicker when the pointer runs across the chart
+		states: { hover: { filter: { type: 'none' } }, active: { filter: { type: 'none' } } },
 	}
 }
 
@@ -130,7 +133,13 @@ export default function Chart(root) {
 	root.__chartBound = true
 
 	const target = root.querySelector('[data-chart-canvas]') || root
-	const chart = new ApexCharts(target, build(readConfig(root)))
+	const options = build(readConfig(root))
+	// ApexCharts 5 makes the whole SVG a tab stop for arrow-key navigation; a mouse click then
+	// counts as :focus-visible and the browser draws its focus frame around the chart. The
+	// numbers are on the page in text (tiles, tables), so keyboard navigation of the plot is
+	// off; the chart's aria description and the legend buttons stay.
+	options.chart = { ...options.chart, accessibility: { keyboard: { enabled: false } } }
+	const chart = new ApexCharts(target, options)
 	chart.render()
 
 	return () => {

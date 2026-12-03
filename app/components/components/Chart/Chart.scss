@@ -19,6 +19,13 @@
 		.chart__axis-label {
 			line-height: 1.25;
 		}
+		// legend marker = an inline <svg width/height 100%>; the global svg reset gave it the
+		// default 150px height, the legend grew taller than its box and got a scrollbar
+		.apexcharts-legend-marker svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
 		.apexcharts-tooltip {
 			@include prop-vw(border-radius, 10, xl);
 			border: 1px solid $color-border;
