@@ -3,5 +3,8 @@
 		"group": "Личный кабинет",
 		"title": "Мотивация",
 		"order": 420
+	},
+	"data": {
+		"sidebar": "motivation"
 	}
 }

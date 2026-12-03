@@ -3,5 +3,8 @@
 		"group": "ERP",
 		"title": "Сотрудник — без фото",
 		"order": 270
+	},
+	"data": {
+		"sidebar": "employees"
 	}
 }

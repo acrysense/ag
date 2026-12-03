@@ -3,5 +3,8 @@
 		"group": "Личный кабинет",
 		"title": "Пакеты",
 		"order": 410
+	},
+	"data": {
+		"sidebar": "package"
 	}
 }

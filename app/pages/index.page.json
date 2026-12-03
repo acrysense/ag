@@ -3,5 +3,8 @@
 		"group": "Главная",
 		"title": "Главная",
 		"order": 100
+	},
+	"data": {
+		"sidebar": "home"
 	}
 }

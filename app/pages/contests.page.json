@@ -3,5 +3,8 @@
 		"group": "Личный кабинет",
 		"title": "Конкурсы",
 		"order": 430
+	},
+	"data": {
+		"sidebar": "contests"
 	}
 }

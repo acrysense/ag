@@ -4,5 +4,8 @@
 		"title": "Менеджеры",
 		"order": 220
 	},
-	"searchSection": "crm-managers"
+	"searchSection": "crm-managers",
+	"data": {
+		"sidebar": "managers"
+	}
 }

@@ -3,5 +3,8 @@
 		"group": "Личный кабинет",
 		"title": "Коэффициент",
 		"order": 400
+	},
+	"data": {
+		"sidebar": "coefficient"
 	}
 }

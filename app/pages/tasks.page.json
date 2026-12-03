@@ -47,6 +47,7 @@
 					"url": "/help-section.html"
 				}
 			]
-		}
+		},
+		"sidebar": "tasks"
 	}
 }

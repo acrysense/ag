@@ -4,5 +4,8 @@
 		"title": "Сотрудники аптек",
 		"order": 250
 	},
-	"searchSection": "crm-employees"
+	"searchSection": "crm-employees",
+	"data": {
+		"sidebar": "employees"
+	}
 }

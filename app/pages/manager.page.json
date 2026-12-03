@@ -3,5 +3,8 @@
 		"group": "ERP",
 		"title": "Менеджер",
 		"order": 230
+	},
+	"data": {
+		"sidebar": "managers"
 	}
 }
