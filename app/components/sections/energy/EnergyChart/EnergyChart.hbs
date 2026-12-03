@@ -1,0 +1,14 @@
+{{!--
+	Энергопотребление — график по месяцам (components/Chart, тип bar): заголовок, пояснение, столбцы.
+	props: title, text, config — конфиг графика { categories, series [{ name, data }], unit, height }.
+--}}
+<section class="energy-chart" aria-labelledby="energy-chart-title">
+    <div class="energy-chart__head">
+        <h2 class="energy-chart__title" id="energy-chart-title">{{props.title}}</h2>
+        {{#if props.text}}<p class="energy-chart__text">{{props.text}}</p>{{/if}}
+    </div>
+    <div class="chart energy-chart__chart" data-module="Chart" data-path="components" data-chart="bar">
+        <div data-chart-canvas></div>
+        <script type="application/json" data-chart-config>{{{json props.config}}}</script>
+    </div>
+</section>
