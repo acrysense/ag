@@ -17,7 +17,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/pharmacies" class="sidebar__link">
+                    <a href="/pharmacies" class="sidebar__link{{#if (eq @root.data.sidebar 'pharmacies')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-erp-pharmacies"></use>
                         </svg>
@@ -25,7 +25,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/managers" class="sidebar__link">
+                    <a href="/managers" class="sidebar__link{{#if (eq @root.data.sidebar 'managers')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-erp-managers"></use>
                         </svg>
@@ -33,7 +33,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/employees" class="sidebar__link is--active">
+                    <a href="/employees" class="sidebar__link{{#if (eq @root.data.sidebar 'employees')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-erp-employees"></use>
                         </svg>
@@ -41,7 +41,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/visits" class="sidebar__link">
+                    <a href="/visits" class="sidebar__link{{#if (eq @root.data.sidebar 'visits')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-erp-visits"></use>
                         </svg>
@@ -49,7 +49,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/tasks" class="sidebar__link">
+                    <a href="/tasks" class="sidebar__link{{#if (eq @root.data.sidebar 'tasks')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-erp-tasks"></use>
                         </svg>
@@ -57,7 +57,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/sync" class="sidebar__link">
+                    <a href="/sync" class="sidebar__link{{#if (eq @root.data.sidebar 'sync')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-site-sync"></use>
                         </svg>
@@ -65,7 +65,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/help" class="sidebar__link">
+                    <a href="/help" class="sidebar__link{{#if (eq @root.data.sidebar 'help')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-site-help"></use>
                         </svg>
@@ -78,7 +78,7 @@
             <span class="sidebar__label">ЛИЧНЫЙ КАБИНЕТ</span>
             <ul class="sidebar__list">
                 <li class="sidebar__item">
-                    <a href="/" class="sidebar__link">
+                    <a href="/" class="sidebar__link{{#if (eq @root.data.sidebar 'home')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-user"></use>
                         </svg>
@@ -95,7 +95,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/coefficient" class="sidebar__link">
+                    <a href="/coefficient" class="sidebar__link{{#if (eq @root.data.sidebar 'coefficient')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-coefficient"></use>
                         </svg>
@@ -103,7 +103,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/package" class="sidebar__link">
+                    <a href="/package" class="sidebar__link{{#if (eq @root.data.sidebar 'package')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-package"></use>
                         </svg>
@@ -111,7 +111,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/motivation" class="sidebar__link">
+                    <a href="/motivation" class="sidebar__link{{#if (eq @root.data.sidebar 'motivation')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-motivation"></use>
                         </svg>
@@ -119,7 +119,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/contests" class="sidebar__link">
+                    <a href="/contests" class="sidebar__link{{#if (eq @root.data.sidebar 'contests')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-contests"></use>
                         </svg>
@@ -127,7 +127,7 @@
                     </a>
                 </li>
                 <li class="sidebar__item">
-                    <a href="/contest" class="sidebar__link">
+                    <a href="/contest" class="sidebar__link{{#if (eq @root.data.sidebar 'contest')}} is--active{{/if}}">
                         <svg aria-hidden="true" focusable="false" width="20" height="20">
                             <use href="{{@root.sprite}}#icon-fish"></use>
                         </svg>

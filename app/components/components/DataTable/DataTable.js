@@ -186,6 +186,9 @@ function buildTable(root, config, empty) {
 
 	// cardsView:false keeps a horizontal-scroll table on mobile (no card layout) —
 	// used by wide tables like the pharmacy staff / manager-table
+	// footer:false drops pagination + «Всего» for a short table that always fits on one page
+	// (set pageSize to at least the row count)
+	const footerHTML = config.footer === false ? '' : footer
 	const cardsView = config.cardsView === false ? '' : ' is-cards-view'
 	const tableCls = `data-table${cardsView}${config.table ? ' ' + esc(config.table) : ''}`
 	// auto-width mode: the table's min-width is the exact sum of the pixel column
@@ -194,7 +197,7 @@ function buildTable(root, config, empty) {
 		? ` style="min-width:${autoWidths.reduce((a, w) => a + parseInt(w, 10), 0)}px"`
 		: ''
 	const wrap = document.createElement('div')
-	wrap.innerHTML = `${controls}<div class="data-table__scroll"><table class="${tableCls}"${tableStyle}><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table><div class="data-table__empty" data-table-empty hidden>Ничего не найдено</div></div>${footer}`
+	wrap.innerHTML = `${controls}<div class="data-table__scroll"><table class="${tableCls}"${tableStyle}><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table><div class="data-table__empty" data-table-empty hidden>Ничего не найдено</div></div>${footerHTML}`
 	while (wrap.firstChild) root.appendChild(wrap.firstChild)
 }
 

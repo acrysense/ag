@@ -1,0 +1,62 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Сведения об объекте (концепт): белая карточка как у графика, заголовок H4, через 16 строки
+// с чертой между ними: подпись S/400 Dark-grey, под ней значение M/400.
+@layer components {
+	.energy-facts {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+		padding: 16px;
+		background: palette("white");
+		border-radius: $radius-content-block;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-facts__title {
+		@include text("h4");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-facts__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.energy-facts__row {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding-block: 10px;
+		border-top: 1px solid palette("block-border");
+
+		&:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+	}
+
+	.energy-facts__label {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-facts__value {
+		@include text("m-400");
+
+		margin: 0;
+		color: palette("black-txt");
+		overflow-wrap: anywhere;
+	}
+}

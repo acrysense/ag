@@ -3,5 +3,8 @@
 		"group": "ERP",
 		"title": "Менеджер — настройки",
 		"order": 240
+	},
+	"data": {
+		"sidebar": "managers"
 	}
 }

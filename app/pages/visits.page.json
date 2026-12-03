@@ -4,5 +4,8 @@
 		"title": "Визиты",
 		"order": 280
 	},
-	"searchSection": "crm-visits"
+	"searchSection": "crm-visits",
+	"data": {
+		"sidebar": "visits"
+	}
 }

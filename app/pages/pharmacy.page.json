@@ -3,5 +3,8 @@
 		"group": "ERP",
 		"title": "Аптека",
 		"order": 210
+	},
+	"data": {
+		"sidebar": "pharmacies"
 	}
 }

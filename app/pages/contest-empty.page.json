@@ -11,6 +11,7 @@
 			"start": "01.12.2026",
 			"finish": "31.03.2027",
 			"empty": true
-		}
+		},
+		"sidebar": "contest"
 	}
 }

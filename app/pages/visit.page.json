@@ -3,5 +3,8 @@
 		"group": "ERP",
 		"title": "Чек-лист визита",
 		"order": 290
+	},
+	"data": {
+		"sidebar": "visits"
 	}
 }

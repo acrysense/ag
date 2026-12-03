@@ -4,5 +4,8 @@
 		"title": "Задачи — пусто",
 		"order": 600
 	},
-	"searchSection": "crm-tasks"
+	"searchSection": "crm-tasks",
+	"data": {
+		"sidebar": "tasks"
+	}
 }

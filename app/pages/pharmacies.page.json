@@ -4,5 +4,8 @@
 		"title": "Аптеки",
 		"order": 200
 	},
-	"searchSection": "crm-pharmacies"
+	"searchSection": "crm-pharmacies",
+	"data": {
+		"sidebar": "pharmacies"
+	}
 }
