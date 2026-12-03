@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ lang }}" data-icons="{{sprite}}">
+	<head>
+		{{> layouts/Head/Head }}
+		<script type="module" src="/app.js"></script>
+	</head>
+	<body class="bg-light">
+		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
+		<div class="wrapper">
+			{{> layouts/SiteHeader/SiteHeader props=site.header }}
+			<main class="wrapper__content">
+				{{> layouts/Sidebar/Sidebar }}
+				<div class="wrapper__main">
+					<div class="wrapper__wide">
+						{{!-- Концепт карточки аптеки (энергопотребление): макета нет, собран из общих частей ЛК и сайта --}}
+						<div class="energy-page">
+							{{> components/Breadcrumbs/Breadcrumbs props=(obj items=data.breadcrumbs) }}
+							{{> sections/energy/EnergySummary/EnergySummary props=data.summary }}
+							<div class="energy-page__row">
+								{{> sections/energy/EnergyChart/EnergyChart props=data.chart }}
+								{{> sections/energy/EnergyFacts/EnergyFacts props=data.facts }}
+							</div>
+
+							<section class="data-panel energy-page__table" data-data-table data-module="DataTable" data-path="components">
+								<div class="data-panel__header">
+									<h2 class="data-panel__title">{{data.months.title}}</h2>
+								</div>
+								<script type="application/json" data-table-data>{"pageSize":20,"controls":false,"footer":false,"columns":[{"key":"month","label":"Месяц"},{"key":"hours","label":"Часы работы","align":"num"},{"key":"norm","label":"Норма, кВт·ч","align":"num"},{"key":"fact","label":"Факт, кВт·ч","align":"num"},{"key":"dev","label":"Отклонение, кВт·ч","align":"num","card":false},{"key":"ratio","label":"Факт / норма","type":"score","toneKey":"tone","align":"num"},{"key":"calc","label":"По тарифу, руб.","align":"num"},{"key":"pay","label":"Оплачено, руб.","align":"num"}],"rows":[{"month":"Декабрь 2025","hours":"381","norm":"991","fact":"340","dev":"−651","ratio":"0,34","tone":"green","calc":"236","pay":"—"},{"month":"Январь 2026","hours":"382","norm":"993","fact":"487","dev":"−506","ratio":"0,49","tone":"green","calc":"338","pay":"324"},{"month":"Февраль 2026","hours":"345","norm":"897","fact":"413","dev":"−484","ratio":"0,46","tone":"green","calc":"287","pay":"253"},{"month":"Июнь 2026","hours":"430","norm":"1 073","fact":"542","dev":"−531","ratio":"0,51","tone":"green","calc":"376","pay":"324"},{"month":"Июль 2026","hours":"441","norm":"1 101","fact":"434","dev":"−667","ratio":"0,39","tone":"green","calc":"301","pay":"338"},{"month":"Август 2026","hours":"434","norm":"1 084","fact":"435","dev":"−649","ratio":"0,40","tone":"green","calc":"302","pay":"368"}]}</script>
+							</section>
+
+							<section class="data-panel energy-page__table" data-data-table data-module="DataTable" data-path="components">
+								<div class="data-panel__header">
+									<h2 class="data-panel__title">{{data.equipment.title}}</h2>
+								</div>
+								<p class="energy-page__table-text">{{data.equipment.text}}</p>
+								<script type="application/json" data-table-data>{"pageSize":50,"controls":false,"footer":false,"columns":[{"key":"name","label":"Оборудование"},{"key":"power","label":"Мощность, кВт","align":"num"},{"key":"qty","label":"Кол-во, шт.","align":"num"},{"key":"hours","label":"Часов в сутки","align":"num"},{"key":"kwh","label":"кВт·ч в сутки","align":"num"},{"key":"coef","label":"Коэффициент","align":"num","card":false}],"rows":[{"name":"Светильник торгового зала","power":"0,036","qty":"16","hours":"12","kwh":"6,91","coef":"1,20"},{"name":"Светильник материальной","power":"0,036","qty":"4","hours":"6","kwh":"0,86","coef":"1,25"},{"name":"Светильник подсобных помещений","power":"0,012","qty":"2","hours":"1","kwh":"0,02","coef":"—"},{"name":"Освещение входной группы","power":"0,012","qty":"1","hours":"12","kwh":"0,14","coef":"—"},{"name":"Подсветка витрин","power":"0,01","qty":"3","hours":"12","kwh":"0,36","coef":"—"},{"name":"Рекламная вывеска","power":"0,2","qty":"1","hours":"6","kwh":"1,20","coef":"—"},{"name":"Световая консоль","power":"0,1","qty":"1","hours":"12","kwh":"1,20","coef":"—"},{"name":"Рабочее место первостольника","power":"0,35","qty":"2","hours":"2","kwh":"1,40","coef":"—"},{"name":"Рабочее место заведующей","power":"0,35","qty":"1","hours":"4","kwh":"1,40","coef":"—"},{"name":"Холодильное оборудование","power":"0,28","qty":"2","hours":"2","kwh":"1,12","coef":"—"},{"name":"Система кондиционирования воздуха","power":"1,2","qty":"1","hours":"4","kwh":"4,80","coef":"—"},{"name":"Вентиляция","power":"0,05","qty":"1","hours":"2","kwh":"0,10","coef":"—"},{"name":"Электрообогреватель","power":"1,6","qty":"1","hours":"1","kwh":"1,60","coef":"—"},{"name":"Электрический чайник","power":"1,2","qty":"1","hours":"0,2","kwh":"0,24","coef":"—"},{"name":"Печь СВЧ","power":"1,2","qty":"1","hours":"0,2","kwh":"0,24","coef":"—"},{"name":"Пожарно-охранная сигнализация","power":"0,01","qty":"1","hours":"24","kwh":"0,24","coef":"—"},{"name":"Система видеонаблюдения","power":"0,08","qty":"1","hours":"8","kwh":"0,64","coef":"—"},{"name":"МФУ","power":"0,45","qty":"1","hours":"0,5","kwh":"0,23","coef":"—"},{"name":"Тепловая завеса","power":"—","qty":"—","hours":"—","kwh":"—","coef":"—"},{"name":"Водонагреватель","power":"—","qty":"1","hours":"12","kwh":"—","coef":"—"},{"name":"Электросушилка для рук","power":"—","qty":"1","hours":"1","kwh":"—","coef":"—"},{"name":"Рекламный дисплей","power":"—","qty":"1","hours":"12","kwh":"—","coef":"—"},{"name":"Противокражная система","power":"—","qty":"1","hours":"24","kwh":"—","coef":"—"},{"name":"Система «тёплый пол»","power":"—","qty":"—","hours":"12","kwh":"—","coef":"—"},{"name":"Канализационный насос","power":"—","qty":"—","hours":"12","kwh":"—","coef":"—"},{"name":"Электрический котёл","power":"—","qty":"—","hours":"12","kwh":"—","coef":"—"},{"name":"Прочее электрооборудование","power":"—","qty":"—","hours":"12","kwh":"—","coef":"—"}],"totalRow":{"name":"Итого","kwh":"22,7","coef":"1,225"}}</script>
+							</section>
+						</div>
+					</div>
+				</div>
+			</main>
+			{{> layouts/Footer/Footer }}
+		</div>
+		{{!-- Мобильное меню и нижняя панель — вне .wrapper: открытое меню делает .wrapper недоступным (inert) --}}
+		{{> layouts/MainMenu/MainMenu props=site.mainMenu }}
+		{{> layouts/TabBar/TabBar props=site.tabBar }}
+	</body>
+</html>

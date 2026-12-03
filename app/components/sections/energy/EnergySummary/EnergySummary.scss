@@ -130,10 +130,34 @@
 		}
 	}
 
+	// Карточка аптеки: график и сведения рядом с 1280 (график шире), уже — друг под другом
+	.energy-page__row {
+		display: grid;
+		gap: 10px;
+		min-width: 0;
+
+		@include up(desktop) {
+			gap: 20px;
+		}
+
+		@include up(wide) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			align-items: start;
+		}
+	}
+
 	// Таблица до 1024: заголовок через 20 от полосы над панелью, как у таблиц на странице менеджера
 	.energy-page__table {
 		@include down(desktop) {
 			padding-top: 20px;
 		}
+	}
+
+	// Пояснение под заголовком таблицы (расчёт по оборудованию) — S/400 Dark-grey
+	.energy-page__table-text {
+		@include text("s-400");
+
+		margin: 0 0 16px;
+		color: palette("dark-grey-txt");
 	}
 }

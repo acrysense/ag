@@ -1,0 +1,17 @@
+{{!--
+	Энергопотребление — сведения об объекте списком «подпись — значение» (прибор учёта, аренда).
+	props: title, items [{ label, value }]. Пустой список — блока нет.
+--}}
+{{#if props.items.length}}
+<section class="energy-facts" aria-labelledby="energy-facts-title">
+    <h2 class="energy-facts__title" id="energy-facts-title">{{props.title}}</h2>
+    <dl class="energy-facts__list">
+        {{#each props.items}}
+            <div class="energy-facts__row">
+                <dt class="energy-facts__label">{{label}}</dt>
+                <dd class="energy-facts__value">{{value}}</dd>
+            </div>
+        {{/each}}
+    </dl>
+</section>
+{{/if}}
