@@ -79,7 +79,49 @@ function lineOptions(cfg) {
 	}
 }
 
-const BUILDERS = { donut: donutOptions, line: lineOptions }
+// grouped columns — several series side by side per category (e.g. «Норма» / «Факт» by
+// month); values are absolute numbers, y-axis and tooltip get thousands separators and
+// cfg.unit («кВт·ч»). Legend sits above the plot, left-aligned like the panel title.
+const fmtNumber = (v) => Math.round(v).toLocaleString('ru-RU')
+
+function barOptions(cfg) {
+	const unit = cfg.unit ? ` ${cfg.unit}` : ''
+	return {
+		chart: { type: 'bar', fontFamily: 'inherit', height: cfg.height || 300, toolbar: { show: false }, zoom: { enabled: false }, parentHeightOffset: 0 },
+		series: cfg.series || [],
+		colors: cfg.colors || [C.grey, C.blue],
+		plotOptions: { bar: { columnWidth: cfg.columnWidth || '55%', borderRadius: 4, borderRadiusApplication: 'end' } },
+		dataLabels: { enabled: false },
+		stroke: { show: true, width: 2, colors: ['transparent'] },
+		grid: { borderColor: C.border, strokeDashArray: 0, padding: { left: 0, right: 0, top: 0 } },
+		legend: { position: 'top', horizontalAlign: 'left', fontSize: '14px', markers: { size: 6, shape: 'circle' }, itemMargin: { horizontal: 12, vertical: 0 }, labels: { colors: C.black } },
+		xaxis: {
+			categories: cfg.categories || [],
+			axisBorder: { show: false },
+			axisTicks: { show: false },
+			labels: { style: { colors: C.grey, fontSize: '12px', cssClass: 'chart__axis-label' } },
+			tooltip: { enabled: false },
+		},
+		yaxis: {
+			min: 0,
+			// top of the scale = ticks × a round step (1 / 2 / 2.5 / 5 × 10ⁿ) that covers the max,
+			// so the labels read 0 · 25 000 · 50 000… (ApexCharts alone doubles the range)
+			max: (m) => {
+				const ticks = cfg.tickAmount ?? 4
+				const raw = (m || 1) / ticks
+				const mag = 10 ** Math.floor(Math.log10(raw))
+				const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw)
+				return step * ticks
+			},
+			tickAmount: cfg.tickAmount ?? 4,
+			labels: { formatter: fmtNumber, style: { colors: C.grey, fontSize: '12px', cssClass: 'chart__axis-label' } },
+		},
+		tooltip: { shared: true, intersect: false, y: { formatter: (v) => `${fmtNumber(v)}${unit}` } },
+		states: { hover: { filter: { type: 'darken', value: 0.92 } } },
+	}
+}
+
+const BUILDERS = { donut: donutOptions, line: lineOptions, bar: barOptions }
 
 export default function Chart(root) {
 	if (root.__chartBound) return

@@ -1,0 +1,46 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Блок графика энергопотребления (концепт): белая карточка, поля 20 (до 1024 — 16), заголовок H4,
+// через 4 пояснение S/400 Dark-grey, через 16 график.
+@layer components {
+	.energy-chart {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+		padding: 16px;
+		background: palette("white");
+		border-radius: $radius-content-block;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-chart__head {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.energy-chart__title {
+		@include text("h4");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-chart__text {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-chart__chart {
+		min-height: 320px;
+	}
+}

@@ -1,0 +1,24 @@
+{{!--
+	Энергопотребление — шапка обзора: заголовок, период, описание, итоговые цифры за период и пометка.
+	props: title, period, text, note, items [{ label, value, unit, text, tone — green / yellow / red }].
+	Концепт: макета нет, собрано из общих частей ЛК и сайта.
+--}}
+<section class="energy-summary" aria-labelledby="energy-summary-title">
+    <div class="energy-summary__head">
+        <h1 class="energy-summary__title" id="energy-summary-title">{{props.title}}</h1>
+        {{#if props.period}}<span class="energy-summary__period">{{props.period}}</span>{{/if}}
+    </div>
+    {{#if props.text}}<p class="energy-summary__text">{{props.text}}</p>{{/if}}
+    {{#if props.items.length}}
+        <ul class="energy-summary__items" role="list">
+            {{#each props.items}}
+                <li class="energy-summary__item">
+                    <span class="energy-summary__label">{{label}}</span>
+                    <span class="energy-summary__value">{{value}}{{#if unit}} <span class="energy-summary__unit">{{unit}}</span>{{/if}}</span>
+                    {{#if text}}<span class="energy-summary__hint{{#if tone}} energy-summary__hint--{{tone}}{{/if}}">{{text}}</span>{{/if}}
+                </li>
+            {{/each}}
+        </ul>
+    {{/if}}
+    {{#if props.note}}<p class="energy-summary__note">{{props.note}}</p>{{/if}}
+</section>

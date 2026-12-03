@@ -1,0 +1,132 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Шапка обзора энергопотребления (концепт, без макета) — как шапка «Обмена с 1С»: до 1024 без
+// карточки, с 1024 белая карточка, поля 20. Итоги — плитки BG.Main, скругление InnerBlock, поля 16:
+// подпись S/400 Dark-grey, число H3, ниже пояснение S/400; 2 в ряд до 1024, 4 с 1024.
+// Страница до 1024 белая — плитки на сером видны и там
+@layer components {
+	.energy-summary {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+
+		@include up(desktop) {
+			gap: 20px;
+			padding: 20px;
+			background: palette("white");
+			border: 1px solid palette("block-border");
+			border-radius: $radius-content-block;
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-summary__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		align-items: baseline;
+	}
+
+	.energy-summary__title {
+		@include text("h1-360");
+
+		margin: 0;
+		color: palette("black-txt");
+
+		@include up(desktop) {
+			@include text("h1");
+		}
+	}
+
+	.energy-summary__period {
+		@include text("m-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-summary__text,
+	.energy-summary__note {
+		@include text("m-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-summary__note {
+		@include text("s-400");
+	}
+
+	.energy-summary__items {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@include up(desktop) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 20px;
+		}
+	}
+
+	.energy-summary__item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+		padding: 16px;
+		background: palette("bg-main");
+		border-radius: $radius-inner-block;
+	}
+
+	.energy-summary__label,
+	.energy-summary__hint {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-summary__value {
+		@include text("h3");
+
+		color: palette("black-txt");
+		overflow-wrap: anywhere;
+	}
+
+	.energy-summary__unit {
+		@include text("m-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-summary__hint--green {
+		color: palette("green");
+	}
+
+	.energy-summary__hint--yellow {
+		color: palette("yellow");
+	}
+
+	.energy-summary__hint--red {
+		color: palette("red");
+	}
+}
+
+// Страница обзора: крошки, шапка, график, таблица — через 10 до 1024 и через 20 с 1024, как «Обмен с 1С»
+@layer components {
+	.energy-page {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-width: 0;
+		padding: 20px 10px 40px;
+
+		@include up(desktop) {
+			gap: 20px;
+			padding: 0;
+		}
+	}
+}
