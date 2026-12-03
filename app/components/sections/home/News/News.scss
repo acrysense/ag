@@ -154,18 +154,17 @@
 				}
 			}
         }
+        // Квадрат; пока фото грузится, его нет или оно не загрузилось — заготовка, как в карточках
+        // сайта: светлый фон и значок «картинка» по центру (utils/broken-images отмечает фото)
         &__img {
-            position: relative;
+            @include site.image-placeholder;
+
             z-index: 1;
             display: block;
             overflow: hidden;
             width: 100%;
+            aspect-ratio: 1;
             @include prop-vw(border-radius, 10, xl);
-            &::before {
-                content: '';
-                display: block;
-                padding-top: 100%;
-            }
             img {
                 position: absolute;
                 inset: 0;
@@ -175,6 +174,10 @@
                 height: 100%;
                 object-fit: cover;
                 transition: transform $transition-vs;
+            }
+            // битая картинка не видна — под ней заготовка
+            img.is-broken {
+                opacity: 0;
             }
             
             @include only(desktop) {
