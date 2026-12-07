@@ -10,7 +10,11 @@ const C = {
 	border: '#E1E1E1',
 	black: '#0F1A24',
 	white: '#FFFFFF',
+	// "yellow" палитры сайта (у графиков ЛК свой жёлтый — оценки)
+	gold: '#C9A84C',
 }
+// цвета в конфиге — имена из палитры выше («blue», «gold») или готовые значения
+const colorsOf = (list, fallback) => (list || fallback).map((c) => C[c] || c)
 const CAT_COLORS = [C.green, C.blue, C.yellow, C.red]
 
 function readConfig(root) {
@@ -30,13 +34,17 @@ function donutOptions(cfg) {
 		chart: { type: 'donut', fontFamily: 'inherit', height: cfg.height || 240, animations: { speed: 500 } },
 		series: cfg.series || [],
 		labels: cfg.labels || [],
-		colors: cfg.colors || CAT_COLORS,
+		colors: colorsOf(cfg.colors, CAT_COLORS),
 		stroke: { width: 3, colors: [C.white] },
 		dataLabels: { enabled: false },
 		legend: { show: false },
 		plotOptions: { pie: { donut: { size: '74%', labels: { show: false } }, expandOnClick: false } },
 		states: { hover: { filter: { type: 'darken', value: 0.92 } } },
-		tooltip: { enabled: true, y: { formatter: (v) => `${v}%` } },
+		// cfg.unit — значения в единицах (кВт·ч), иначе в процентах
+		tooltip: {
+			enabled: true,
+			y: { formatter: (v) => (cfg.unit ? `${Number(v).toLocaleString('ru-RU')} ${cfg.unit}` : `${v}%`) },
+		},
 	}
 }
 
@@ -127,7 +135,8 @@ function barOptions(cfg) {
 const BUILDERS = { donut: donutOptions, line: lineOptions, bar: barOptions }
 
 export default function Chart(root) {
-	if (root.__chartBound) return
+	// узел успели убрать (страница пересоздала график, пока грузился модуль) — рисовать некуда
+	if (root.__chartBound || !root.isConnected) return
 	const build = BUILDERS[root.dataset.chart]
 	if (!build) return
 	root.__chartBound = true

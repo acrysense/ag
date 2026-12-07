@@ -1,0 +1,28 @@
+{{!--
+	Энергопотребление — списки аптек за период: топ-20 по расходу, топ-20 по удельному расходу
+	(кВт·ч на 1 м²), резкий рост (больше 50 % к тому же периоду прошлого года).
+	Сразу видно 10 строк, остальные — по кнопке «Показать все». Строка: место, аптека (ссылка на
+	карточку), город и локация, значение; у роста под значением — «было → стало».
+	Пустой список — текст вместо строк (роста нет; за прошлый год нет данных).
+	props: consumption, specific, growth — { title, text }. Строки выводит скрипт обзора
+	(sections/energy/EnergyOverview); в Bitrix — сервер, той же разметкой, что в комментарии ниже.
+	<li class="energy-tops__item">
+		<span class="energy-tops__rank">1</span>
+		<span class="energy-tops__main"><a class="energy-tops__name" href="…">Аптека № 30</a>
+			<span class="energy-tops__meta">Минск · Жилой дом</span></span>
+		<span class="energy-tops__value">6 100 кВт·ч <span class="energy-tops__sub">было 2 900</span></span>
+	</li>
+--}}
+<div class="energy-tops">
+    {{#each (arr (obj key="consumption" card=props.consumption) (obj key="specific" card=props.specific) (obj key="growth" card=props.growth))}}
+        <section class="energy-tops__card" aria-labelledby="energy-tops-{{key}}-title" data-energy-list="{{key}}">
+            <div class="energy-tops__head">
+                <h2 class="energy-tops__title" id="energy-tops-{{key}}-title">{{card.title}}{{#if (eq key 'growth')}} <span class="energy-tops__count" data-energy-list-count></span>{{/if}}</h2>
+                {{#if card.text}}<p class="energy-tops__text">{{card.text}}</p>{{/if}}
+            </div>
+            <ol class="energy-tops__list" role="list" id="energy-tops-{{key}}-list" data-energy-list-items></ol>
+            <p class="energy-tops__empty" data-energy-list-empty hidden></p>
+            <button class="energy-tops__more" type="button" aria-expanded="false" aria-controls="energy-tops-{{key}}-list" data-energy-list-more hidden>Показать все</button>
+        </section>
+    {{/each}}
+</div>

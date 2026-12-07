@@ -1,0 +1,15 @@
+{{!--
+	Энергопотребление — фильтр периода, как в Метрике: Год / Квартал / Месяц — последние 12, 3
+	или 1 закрытый месяц; Диапазон — месяцы «с — по». Данные помесячные, поэтому выбор по месяцам.
+	Это GET-форма: period=year|quarter|month|range, from и to — месяцы ГГГГ-ММ (только для range).
+	Период применяется ко всей странице: плитки, график, списки, таблица, карта.
+	props: presets [{ value, text, checked }], from и to — месяцы [{ value, text, selected }].
+--}}
+<form class="energy-period" action="" method="get" data-energy-period>
+    {{> sections/energy/EnergySwitch/EnergySwitch props=(obj name="period" legend="Период" options=props.presets class="energy-period__presets") }}
+    <div class="energy-period__range" data-energy-range {{#unless (eq props.current 'range')}}hidden{{/unless}}>
+        {{> components/Select/Select props=(obj label="С" name="from" id="energy-period-from" sheetTitle="Начало периода" options=props.from class="energy-period__select") }}
+        {{> components/Select/Select props=(obj label="По" name="to" id="energy-period-to" sheetTitle="Конец периода" options=props.to class="energy-period__select") }}
+    </div>
+    <noscript><button class="btn btn--light btn--m" type="submit"><span class="btn__text">Показать</span></button></noscript>
+</form>

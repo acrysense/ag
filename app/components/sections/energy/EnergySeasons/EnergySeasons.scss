@@ -1,0 +1,139 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Лето и зима (концепт, без макета): карточка как у графика; кольцо 200 px, в центре подпись
+// S/400 Dark-grey и сумма H4; подписи сезонов — точка цвета, сезон S/400 Dark-grey, кВт·ч M/500
+// и доля S/400. Подписи под кольцом; рядом с кольцом — когда блок шире 420. Под ними — что
+// считается зимой и летом, S/400 Dark-grey по центру.
+@layer components {
+	.energy-seasons {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+		padding-block: 16px;
+		background: palette("white");
+		border-radius: $radius-content-block;
+		container-type: inline-size;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-seasons__head {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.energy-seasons__title {
+		@include text("h4");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-seasons__text,
+	.energy-seasons__caption {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-seasons__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: 16px;
+		align-items: center;
+		justify-content: center;
+
+		@container (min-width: 420px) {
+			flex-direction: row;
+			gap: 24px;
+		}
+	}
+
+	.energy-seasons__chart {
+		position: relative;
+		flex-shrink: 0;
+		width: 200px;
+	}
+
+	.energy-seasons__center {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+	}
+
+	.energy-seasons__center-label {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-seasons__center-value {
+		@include text("h4");
+
+		color: palette("black-txt");
+	}
+
+	.energy-seasons__legend {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		width: 100%;
+		max-width: 260px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.energy-seasons__item {
+		display: grid;
+		grid-template-columns: 12px minmax(0, 1fr);
+		gap: 2px 8px;
+		align-items: center;
+	}
+
+	.energy-seasons__dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+
+	.energy-seasons__dot--gold {
+		background: palette("yellow");
+	}
+
+	.energy-seasons__dot--blue {
+		background: palette("main-blue");
+	}
+
+	.energy-seasons__label,
+	.energy-seasons__percent {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-seasons__value {
+		@include text("m-500");
+
+		grid-column: 2;
+		color: palette("black-txt");
+	}
+
+	.energy-seasons__caption {
+		text-align: center;
+	}
+}

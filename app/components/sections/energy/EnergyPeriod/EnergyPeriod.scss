@@ -1,0 +1,30 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Фильтр периода (концепт, без макета): «таблетки» и при «Диапазоне» — два списка месяцев
+// рядом; до 768 — друг под другом во всю ширину.
+@layer components {
+	.energy-period {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 16px;
+		align-items: center;
+		min-width: 0;
+	}
+
+	.energy-period__range {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+		width: 100%;
+
+		@include up(tablet) {
+			grid-template-columns: repeat(2, minmax(0, 220px));
+			width: auto;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+}

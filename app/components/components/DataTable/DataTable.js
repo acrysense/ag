@@ -18,7 +18,8 @@ import { spriteHref } from '@/utils/icon'
 const norm = (s) => (s || '').toString().trim().toLowerCase()
 
 function parseNumber(text) {
-	const n = parseFloat(String(text).replace(/\s+/g, '').replace(',', '.').replace(/[^\d.-]/g, ''))
+	// «−» (U+2212) в отклонениях — тоже минус, иначе отрицательные сортируются как положительные
+	const n = parseFloat(String(text).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(',', '.').replace(/[^\d.-]/g, ''))
 	return Number.isNaN(n) ? 0 : n
 }
 function parseDate(text) {

@@ -1,0 +1,143 @@
+@use "sass:meta";
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Стили Leaflet — в слое vendor; грузятся только вместе с картой
+@layer vendor {
+	@include meta.load-css("leaflet/dist/leaflet.css");
+}
+
+// Карта аптек: шрифт страницы; точка — кружок 18 px цвета тона с белой обводкой 2 и лёгкой тенью,
+// наведение — чуть темнее (наверх поднимает Leaflet), фокус с клавиатуры — кольцо Form.Focus.
+// Окно точки — карточка 10, тень popover, поля 16: название M/500, строки «подпись — значение»
+// S/400, ниже ссылка Main Blue (наведение — Blue.Hover).
+@layer components {
+	.energy-places__map.leaflet-container {
+		font: inherit;
+		background: palette("bg-soft");
+	}
+
+	.energy-map__dot {
+		border: 2px solid palette("white");
+		border-radius: 50%;
+		box-shadow: 0 1px 3px rgb(15 26 36 / 30%);
+		transition: filter $transition-default;
+
+		&:hover {
+			filter: brightness(0.9);
+		}
+
+		&:focus-visible {
+			filter: brightness(0.9);
+			box-shadow: 0 0 0 2px palette("form-focus");
+		}
+	}
+
+	.energy-map__dot--green {
+		background: palette("green");
+	}
+
+	.energy-map__dot--yellow {
+		background: palette("yellow");
+	}
+
+	.energy-map__dot--red {
+		background: palette("red");
+	}
+
+	.energy-places__map {
+		.leaflet-popup-content-wrapper {
+			padding: 0;
+			border-radius: $radius-inner-block;
+			box-shadow: $shadow-popover;
+		}
+
+		.leaflet-popup-content {
+			margin: 16px;
+		}
+
+		.leaflet-popup-tip {
+			box-shadow: none;
+		}
+
+		a.leaflet-popup-close-button {
+			top: 8px;
+			right: 8px;
+			color: palette("dark-grey-txt");
+			transition: color $transition-default;
+
+			&:hover,
+			&:focus-visible {
+				color: palette("main-blue");
+			}
+		}
+
+		.leaflet-control-attribution {
+			@include text("xs-400");
+		}
+	}
+
+	.energy-map__popup {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.energy-map__popup-title {
+		@include text("m-500");
+
+		margin: 0;
+		padding-right: 20px;
+		color: palette("black-txt");
+	}
+
+	.energy-map__popup-list {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+	}
+
+	.energy-map__popup-row {
+		@include text("s-400");
+
+		display: flex;
+		gap: 12px;
+		justify-content: space-between;
+
+		dt {
+			color: palette("dark-grey-txt");
+		}
+
+		dd {
+			margin: 0;
+			color: palette("black-txt");
+			text-align: right;
+		}
+	}
+
+	.energy-map__popup-row .energy-map__popup-tone--green {
+		color: palette("green");
+	}
+
+	.energy-map__popup-row .energy-map__popup-tone--yellow {
+		color: palette("yellow");
+	}
+
+	.energy-map__popup-row .energy-map__popup-tone--red {
+		color: palette("red");
+	}
+
+	.energy-places__map .energy-map__popup-link {
+		@include text("s-400");
+
+		color: palette("main-blue");
+		text-decoration: none;
+		transition: color $transition-default;
+
+		&:hover,
+		&:focus-visible {
+			color: palette("blue-hover");
+		}
+	}
+}

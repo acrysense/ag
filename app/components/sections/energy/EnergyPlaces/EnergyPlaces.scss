@@ -1,0 +1,118 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Аптеки за период: таблица или карта (концепт, без макета). Шапка панели — заголовок,
+// переключатель «Таблица / Карта», справа экспорт (только у таблицы). Карта — высота 480 с 1024,
+// 400 уже; над ней город и легенда. Точки — 16 px с белой обводкой 2, цвета Green / Yellow / Red.
+@layer components {
+	.energy-places__header {
+		flex-wrap: wrap;
+		justify-content: flex-start;
+	}
+
+	.energy-places__switch {
+		width: auto;
+	}
+
+	.energy-places__export {
+		margin-left: auto;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-places__view[hidden] {
+		display: none;
+	}
+
+	// до 1024 панель во всю ширину экрана — у карты и её строки свои поля 10, как у таблицы
+	.energy-places__map-view {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+
+		@include down(desktop) {
+			padding-inline: 10px;
+		}
+	}
+
+	.energy-places__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 20px;
+		align-items: center;
+	}
+
+	.energy-places__city {
+		width: 100%;
+
+		@include up(tablet) {
+			width: 240px;
+		}
+	}
+
+	.energy-places__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.energy-places__legend-item {
+		@include text("s-400");
+
+		display: inline-flex;
+		gap: 6px;
+		align-items: center;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-places__dot {
+		flex-shrink: 0;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+
+	.energy-places__dot--green {
+		background: palette("green");
+	}
+
+	.energy-places__dot--yellow {
+		background: palette("yellow");
+	}
+
+	.energy-places__dot--red {
+		background: palette("red");
+	}
+
+	// своя область наложения: слои и кнопки карты (z-index 400–1000) не выходят поверх шапки и меню
+	.energy-places__map {
+		position: relative;
+		z-index: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 400px;
+		overflow: hidden;
+		isolation: isolate;
+		background: palette("bg-soft");
+		border-radius: $radius-inner-block;
+
+		@include up(desktop) {
+			height: 480px;
+		}
+	}
+
+	.energy-places__map-status {
+		@include text("s-400");
+
+		margin: 0;
+		padding: 16px;
+		color: palette("dark-grey-txt");
+		text-align: center;
+	}
+}

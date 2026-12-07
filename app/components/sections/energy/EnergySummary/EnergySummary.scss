@@ -40,13 +40,26 @@
 		}
 	}
 
-	// Кнопка действия — справа от заголовка; до 1024 — под ним во всю ширину
+	// Кнопки действий — справа от заголовка; до 1024 — под ним во всю ширину (две — поровну)
+	.energy-summary__actions {
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		gap: 10px;
+		width: 100%;
+
+		@include up(desktop) {
+			display: flex;
+			width: auto;
+			margin-left: auto;
+		}
+	}
+
 	.energy-summary__action {
 		width: 100%;
 
 		@include up(desktop) {
 			width: auto;
-			margin-left: auto;
 		}
 	}
 
