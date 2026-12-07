@@ -2,120 +2,189 @@
 	Энергопотребление — паспорт аптеки (концепт): из него считается норма. Инженер заполняет один
 	раз, потом правит при заменах и выводе оборудования из работы. Показания по месяцам — отдельно
 	(форма «Внести показания»).
-	Разделы: аптека (площадь, тип помещения, часы работы, лимит), прибор учёта, оборудование в работе
-	(строки добавляются; «Всего» и итог за сутки и месяц считаются сами), выведенное оборудование
-	(хранится для истории). Замена — окно: дата, что поставили, мощность, комментарий и история
-	замен строки. Вывод — окно: дата и причина, строка уходит в выведенное. Полное удаление —
-	только администратор (props.admin), с подтверждением: для строки, добавленной по ошибке.
-	Проверка — при уходе из поля и при отправке; во время отправки кнопка неактивна, на форме
-	aria-busy; итог объявляется. action="#" — демо, иначе POST с sessid, ответ как у формы показаний.
-	props: title, subtitle, text, action, sessid, cancelUrl, admin, basics { area, hours, limit,
-	types [] }, meter { model, number, seal, checked, next, types [] }, equipment [строки — см.
-	EnergyPassportRow], off [см. EnergyPassportOff].
+	Страница — просмотр: данные текстом, правка через окна. Карточки: аптека и прибор учёта
+	(«подпись — значение», «Изменить» — окно с полями), оборудование в работе (таблица; итог за
+	сутки и месяц считается сам), выведенное оборудование (хранится для истории).
+	У строки оборудования: «Изменить» — окно с полями строки; «Заменить» — дата, что поставили,
+	мощность, комментарий и история замен; «Вывести» — дата и причина, строка уходит в выведенное;
+	«Удалить» — только администратор (props.admin), с подтверждением: для строки, добавленной
+	по ошибке. «Добавить» — то же окно, что «Изменить», пустое.
+	Каждое окно — своя форма: POST на props.action с sessid, op (basics, meter, equipment, replace,
+	off, delete) и id строки. Ответ JSON { ok, message, errors { поле: текст } }; ошибки полей —
+	у полей, остальное — над кнопками. action="#" — демо: правки только на странице.
+	Проверка — при отправке (формы короткие). Окно с несохранёнными правками перед закрытием
+	спрашивает «Закрыть без сохранения?».
+	props: title, subtitle, text, action, sessid, admin, basics { area, hours, limit, premisesText,
+	types [] }, meter { model, number, seal, typeText, checked, next, types [] }, equipment [строки —
+	см. EnergyPassportRow], off [см. EnergyPassportOff].
 --}}
-<section class="energy-passport" aria-labelledby="energy-passport-title">
-    <div class="energy-passport__head">
+<div class="energy-passport" data-module="EnergyPassport" data-path="sections/energy" {{#if props.admin}}data-passport-admin{{/if}}>
+    <section class="energy-passport__card energy-passport__head" aria-labelledby="energy-passport-title">
         <h1 class="energy-passport__title" id="energy-passport-title">{{props.title}}</h1>
         {{#if props.subtitle}}<p class="energy-passport__subtitle">{{props.subtitle}}</p>{{/if}}
         {{#if props.text}}<p class="energy-passport__text">{{props.text}}</p>{{/if}}
+    </section>
+
+    <div class="energy-passport__pair">
+        <section class="energy-passport__card" aria-labelledby="passport-basics-title">
+            <div class="energy-passport__card-head">
+                <h2 class="energy-passport__card-title" id="passport-basics-title">Аптека</h2>
+                {{> components/SiteButton/SiteButton props=(obj text="Изменить" variant="light" size="s" class="energy-passport__edit" attrs=(obj data-passport-open="passport-basics" aria-label="Изменить: аптека")) }}
+            </div>
+            <dl class="energy-passport__facts">
+                <div class="energy-passport__fact"><dt>Площадь</dt><dd data-passport-fact="area" data-suffix=" м²">{{#if props.basics.area}}{{props.basics.area}} м²{{else}}—{{/if}}</dd></div>
+                <div class="energy-passport__fact"><dt>Тип помещения</dt><dd data-passport-fact="premises">{{default props.basics.premisesText '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Часы работы</dt><dd data-passport-fact="workHours">{{default props.basics.hours '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Лимит на месяц</dt><dd data-passport-fact="limit" data-suffix=" кВт·ч">{{#if props.basics.limit}}{{props.basics.limit}} кВт·ч{{else}}—{{/if}}</dd></div>
+            </dl>
+        </section>
+
+        <section class="energy-passport__card" aria-labelledby="passport-meter-title">
+            <div class="energy-passport__card-head">
+                <h2 class="energy-passport__card-title" id="passport-meter-title">Прибор учёта</h2>
+                {{> components/SiteButton/SiteButton props=(obj text="Изменить" variant="light" size="s" class="energy-passport__edit" attrs=(obj data-passport-open="passport-meter" aria-label="Изменить: прибор учёта")) }}
+            </div>
+            <dl class="energy-passport__facts">
+                <div class="energy-passport__fact"><dt>Модель</dt><dd data-passport-fact="meter[model]">{{default props.meter.model '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Заводской номер</dt><dd data-passport-fact="meter[number]">{{default props.meter.number '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Пломба</dt><dd data-passport-fact="meter[seal]">{{default props.meter.seal '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Тип учёта</dt><dd data-passport-fact="meter[type]">{{default props.meter.typeText '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Поверка</dt><dd data-passport-fact="meter[checked]">{{default props.meter.checked '—'}}</dd></div>
+                <div class="energy-passport__fact"><dt>Следующая поверка</dt><dd data-passport-fact="meter[next]">{{default props.meter.next '—'}}</dd></div>
+            </dl>
+        </section>
     </div>
 
-    <form class="energy-passport__form" id="energy-passport-form" action="{{default props.action '#'}}" method="post" novalidate data-module="EnergyPassport" data-path="sections/energy">
-        <input type="hidden" name="sessid" value="{{props.sessid}}" />
-
-        <fieldset class="energy-passport__group">
-            <legend class="energy-passport__legend">Аптека</legend>
-            <div class="energy-passport__grid">
-                {{> components/Field/Field props=(obj label="Площадь, м²" id="passport-area" name="area" value=props.basics.area inputmode="decimal" autocomplete="off" attrs=(obj data-passport-number="" data-passport-required="")) }}
-                <div class="energy-passport__cell">
-                    {{> components/Select/Select props=(obj label="Тип помещения" name="premises" id="passport-premises" sheetTitle="Тип помещения" options=props.basics.types) }}
-                </div>
-                {{> components/Field/Field props=(obj label="Часы работы" id="passport-hours" name="workHours" value=props.basics.hours autocomplete="off" help="Например, 09.00–21.00") }}
-                {{> components/Field/Field props=(obj label="Лимит на месяц, кВт·ч" id="passport-limit" name="limit" value=props.basics.limit inputmode="decimal" autocomplete="off" attrs=(obj data-passport-number="")) }}
+    <section class="energy-passport__card" aria-labelledby="passport-equip-title">
+        <div class="energy-passport__card-head">
+            <h2 class="energy-passport__card-title" id="passport-equip-title">Оборудование в работе <span class="energy-passport__count" data-equip-count-total>{{props.equipment.length}}</span></h2>
+            {{> components/SiteButton/SiteButton props=(obj text="Добавить" variant="light" size="s" class="energy-passport__edit" attrs=(obj data-equip-add="" aria-label="Добавить оборудование")) }}
+        </div>
+        <p class="energy-passport__hint">Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки. Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся.</p>
+        <div class="energy-equip">
+            <div class="energy-equip__header" aria-hidden="true">
+                <span>№</span><span>Оборудование</span><span>Мощность, кВт</span><span>Кол-во, шт.</span><span>Часов в сутки</span><span>кВт·ч в сутки</span>
             </div>
-        </fieldset>
-
-        <fieldset class="energy-passport__group">
-            <legend class="energy-passport__legend">Прибор учёта</legend>
-            <div class="energy-passport__grid">
-                {{> components/Field/Field props=(obj label="Модель" id="passport-meter-model" name="meter[model]" value=props.meter.model autocomplete="off") }}
-                {{> components/Field/Field props=(obj label="Заводской номер" id="passport-meter-number" name="meter[number]" value=props.meter.number autocomplete="off") }}
-                {{> components/Field/Field props=(obj label="Пломба" id="passport-meter-seal" name="meter[seal]" value=props.meter.seal autocomplete="off") }}
-                <div class="energy-passport__cell">
-                    {{> components/Select/Select props=(obj label="Тип учёта" name="meter[type]" id="passport-meter-type" sheetTitle="Тип учёта" options=props.meter.types) }}
-                </div>
-                {{> components/Field/Field props=(obj label="Поверка" id="passport-meter-checked" name="meter[checked]" value=props.meter.checked autocomplete="off" help="Год и квартал") }}
-                {{> components/Field/Field props=(obj label="Следующая поверка" id="passport-meter-next" name="meter[next]" value=props.meter.next autocomplete="off") }}
-            </div>
-        </fieldset>
-
-        <fieldset class="energy-passport__group">
-            <legend class="energy-passport__legend">Оборудование в работе</legend>
-            <p class="energy-passport__hint">Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки. Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся.{{#if props.admin}} «Удалить» видит только администратор — для строки, добавленной по ошибке.{{/if}}</p>
-            <div class="energy-equip">
-                <div class="energy-equip__header" aria-hidden="true">
-                    <span>№</span><span>Наименование оборудования</span><span>Мощность, кВт</span><span>Кол-во, шт.</span><span>Часов в сутки</span><span>Всего, кВт·ч в сутки</span><span>Примечание</span><span></span>
-                </div>
-                <ol class="energy-equip__list" role="list" data-equip-list>
-                    {{#each props.equipment}}
-                        {{> sections/energy/EnergyPassport/EnergyPassportRow props=(obj id=id name=name power=power qty=qty hours=hours note=note history=history admin=../props.admin) }}
-                    {{/each}}
-                </ol>
-                <p class="energy-equip__empty" data-equip-empty {{#if props.equipment.length}}hidden{{/if}}>Оборудования в работе нет — добавьте первую строку</p>
-                <div class="energy-equip__footer">
-                    {{> components/SiteButton/SiteButton props=(obj text="Добавить оборудование" icon="plus" variant="light" size="m" attrs=(obj data-equip-add="")) }}
-                    <p class="energy-equip__sum" aria-live="polite">Всего в сутки <b data-equip-day>—</b> кВт·ч · в месяц (30 дней) около <b data-equip-month>—</b> кВт·ч</p>
-                </div>
-            </div>
-            <template data-equip-template>{{> sections/energy/EnergyPassport/EnergyPassportRow props=(obj id="__new__" new=true admin=props.admin) }}</template>
-        </fieldset>
-
-        <fieldset class="energy-passport__group">
-            <legend class="energy-passport__legend">Выведенное оборудование</legend>
-            <ol class="energy-equip__offs" role="list" data-equip-off-list>
-                {{#each props.off}}
-                    {{> sections/energy/EnergyPassport/EnergyPassportOff props=(obj id=id name=name power=power qty=qty hours=hours fromText=fromText toText=toText reason=reason replacements=replacements admin=../props.admin) }}
+            <ol class="energy-equip__list" role="list" data-equip-list>
+                {{#each props.equipment}}
+                    {{> sections/energy/EnergyPassport/EnergyPassportRow props=(obj id=id name=name power=power qty=qty hours=hours note=note history=history admin=../props.admin) }}
                 {{/each}}
             </ol>
-            <p class="energy-equip__empty" data-equip-off-empty {{#if props.off.length}}hidden{{/if}}>Выведенного оборудования нет</p>
-        </fieldset>
-
-        <p class="energy-passport__form-error" data-passport-form-error role="alert" hidden></p>
-
-        <div class="energy-passport__actions">
-            {{> components/SiteButton/SiteButton props=(obj text="Сохранить паспорт" type="submit" variant="general" size="l" class="energy-passport__submit") }}
-            {{#if props.cancelUrl}}{{> components/SiteButton/SiteButton props=(obj text="Отмена" href=props.cancelUrl variant="light" size="l") }}{{/if}}
         </div>
-    </form>
+        <p class="energy-equip__empty" data-equip-empty {{#if props.equipment.length}}hidden{{/if}}>Оборудования в работе нет — добавьте первую строку</p>
+        <p class="energy-equip__sum" aria-live="polite">Всего в сутки <b data-equip-day>—</b> кВт·ч · в месяц (30 дней) около <b data-equip-month>—</b> кВт·ч</p>
+        <template data-equip-template>{{> sections/energy/EnergyPassport/EnergyPassportRow props=(obj id="__new__" new=true admin=props.admin) }}</template>
+    </section>
 
-    {{!-- Окна — вне формы паспорта (у них свои формы) --}}
+    <section class="energy-passport__card" aria-labelledby="passport-off-title">
+        <div class="energy-passport__card-head">
+            <h2 class="energy-passport__card-title" id="passport-off-title">Выведенное оборудование <span class="energy-passport__count" data-equip-count-off>{{props.off.length}}</span></h2>
+        </div>
+        <ol class="energy-equip__offs" role="list" data-equip-off-list>
+            {{#each props.off}}
+                {{> sections/energy/EnergyPassport/EnergyPassportOff props=(obj id=id name=name power=power qty=qty hours=hours fromText=fromText toText=toText reason=reason replacements=replacements admin=../props.admin) }}
+            {{/each}}
+        </ol>
+        <p class="energy-equip__empty" data-equip-off-empty {{#if props.off.length}}hidden{{/if}}>Выведенного оборудования нет</p>
+    </section>
+
+    {{!-- Окна правки: у каждого своя форма. Внутри блока окна props — свойства окна, данные
+         паспорта — через параметр блока p --}}
+    {{#with props as |p|}}
+    {{#> components/Modal/Modal props=(obj id="passport-basics" title="Аптека" size="m")}}
+        <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="basics">
+            <input type="hidden" name="sessid" value="{{p.sessid}}" />
+            <input type="hidden" name="op" value="basics" />
+            {{> components/Select/Select props=(obj label="Тип помещения" name="premises" id="passport-premises" sheetTitle="Тип помещения" options=p.basics.types) }}
+            <div class="energy-passport-modal__grid">
+                {{> components/Field/Field props=(obj label="Площадь, м²" id="passport-area" name="area" value=p.basics.area inputmode="decimal" autocomplete="off" attrs=(obj data-passport-rule="required number")) }}
+                {{> components/Field/Field props=(obj label="Лимит на месяц, кВт·ч" id="passport-limit" name="limit" value=p.basics.limit inputmode="decimal" autocomplete="off" attrs=(obj data-passport-rule="number")) }}
+            </div>
+            {{> components/Field/Field props=(obj label="Часы работы" id="passport-hours" name="workHours" value=p.basics.hours autocomplete="off" help="Например, 09.00–21.00") }}
+            <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+            <div class="modal__actions">
+                {{> components/SiteButton/SiteButton props=(obj text="Сохранить" type="submit" variant="general" size="l") }}
+                {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="")) }}
+            </div>
+        </form>
+    {{/components/Modal/Modal}}
+
+    {{#> components/Modal/Modal props=(obj id="passport-meter" title="Прибор учёта" size="m")}}
+        <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="meter">
+            <input type="hidden" name="sessid" value="{{p.sessid}}" />
+            <input type="hidden" name="op" value="meter" />
+            {{> components/Select/Select props=(obj label="Тип учёта" name="meter[type]" id="passport-meter-type" sheetTitle="Тип учёта" options=p.meter.types) }}
+            {{> components/Field/Field props=(obj label="Модель" id="passport-meter-model" name="meter[model]" value=p.meter.model autocomplete="off") }}
+            <div class="energy-passport-modal__grid">
+                {{> components/Field/Field props=(obj label="Заводской номер" id="passport-meter-number" name="meter[number]" value=p.meter.number autocomplete="off") }}
+                {{> components/Field/Field props=(obj label="Пломба" id="passport-meter-seal" name="meter[seal]" value=p.meter.seal autocomplete="off") }}
+                {{> components/Field/Field props=(obj label="Поверка" id="passport-meter-checked" name="meter[checked]" value=p.meter.checked autocomplete="off" help="Год и квартал") }}
+                {{> components/Field/Field props=(obj label="Следующая поверка" id="passport-meter-next" name="meter[next]" value=p.meter.next autocomplete="off") }}
+            </div>
+            <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+            <div class="modal__actions">
+                {{> components/SiteButton/SiteButton props=(obj text="Сохранить" type="submit" variant="general" size="l") }}
+                {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="")) }}
+            </div>
+        </form>
+    {{/components/Modal/Modal}}
+
+    {{#> components/Modal/Modal props=(obj id="equip-edit" title="Оборудование" size="m")}}
+        <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="equipment">
+            <input type="hidden" name="sessid" value="{{p.sessid}}" />
+            <input type="hidden" name="op" value="equipment" />
+            <input type="hidden" name="id" value="" />
+            {{> components/Field/Field props=(obj label="Наименование" id="equip-edit-name" name="name" autocomplete="off" attrs=(obj data-passport-rule="required")) }}
+            <div class="energy-passport-modal__grid energy-passport-modal__grid--three">
+                {{> components/Field/Field props=(obj label="Мощность, кВт" id="equip-edit-power" name="power" inputmode="decimal" autocomplete="off" attrs=(obj data-passport-rule="required number")) }}
+                {{> components/Field/Field props=(obj label="Кол-во, шт." id="equip-edit-qty" name="qty" inputmode="numeric" autocomplete="off" attrs=(obj data-passport-rule="required integer")) }}
+                {{> components/Field/Field props=(obj label="Часов в сутки" id="equip-edit-hours" name="hours" inputmode="decimal" autocomplete="off" attrs=(obj data-passport-rule="required hours")) }}
+            </div>
+            {{> components/Field/Field props=(obj label="Примечание" id="equip-edit-note" name="note" autocomplete="off") }}
+            <p class="energy-passport-modal__total">Всего в сутки <b data-equip-form-total>—</b> кВт·ч</p>
+            <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+            <div class="modal__actions">
+                {{> components/SiteButton/SiteButton props=(obj text="Сохранить" type="submit" variant="general" size="l" attrs=(obj data-equip-edit-submit="")) }}
+                {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="")) }}
+            </div>
+        </form>
+    {{/components/Modal/Modal}}
+
     {{#> components/Modal/Modal props=(obj id="equip-replace" title="Замена оборудования" size="m")}}
-        <form class="energy-equip-modal" novalidate data-equip-replace-form>
-            <p class="energy-equip-modal__name" data-equip-modal-name></p>
-            <div class="energy-equip-modal__grid">
-                {{> components/Field/Field props=(obj label="Дата замены" id="equip-replace-date" name="date" type="date" attrs=(obj data-equip-modal-required="")) }}
-                {{> components/Field/Field props=(obj label="Мощность нового, кВт" id="equip-replace-power" name="power" inputmode="decimal" autocomplete="off") }}
+        <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="replace">
+            <input type="hidden" name="sessid" value="{{p.sessid}}" />
+            <input type="hidden" name="op" value="replace" />
+            <input type="hidden" name="id" value="" />
+            <p class="energy-passport-modal__name" data-equip-modal-name></p>
+            <div class="energy-passport-modal__grid">
+                {{> components/Field/Field props=(obj label="Дата замены" id="equip-replace-date" name="date" type="date" attrs=(obj data-passport-rule="date")) }}
+                {{> components/Field/Field props=(obj label="Мощность нового, кВт" id="equip-replace-power" name="power" inputmode="decimal" autocomplete="off" attrs=(obj data-passport-rule="number")) }}
             </div>
             {{> components/Field/Field props=(obj label="Что поставили" id="equip-replace-name" name="name" autocomplete="off" help="Модель или тип, если отличается") }}
             {{> components/Field/Field props=(obj label="Комментарий" id="equip-replace-comment" name="comment" textarea=true rows=2) }}
+            <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
             <div class="modal__actions">
                 {{> components/SiteButton/SiteButton props=(obj text="Записать замену" type="submit" variant="general" size="l") }}
                 {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="")) }}
             </div>
-            <div class="energy-equip-modal__history">
-                <h3 class="energy-equip-modal__subtitle">История замен</h3>
-                <ol class="energy-equip-modal__list" role="list" data-equip-history-list></ol>
-                <p class="energy-equip-modal__empty" data-equip-history-empty>Замен ещё не было</p>
+            <div class="energy-passport-modal__history">
+                <h3 class="energy-passport-modal__subtitle">История замен</h3>
+                <ol class="energy-passport-modal__list" role="list" data-equip-history-list></ol>
+                <p class="energy-passport-modal__note" data-equip-history-empty>Замен ещё не было</p>
             </div>
         </form>
     {{/components/Modal/Modal}}
 
     {{#> components/Modal/Modal props=(obj id="equip-off" title="Вывести из работы" size="s")}}
-        <form class="energy-equip-modal" novalidate data-equip-off-form>
-            <p class="energy-equip-modal__name" data-equip-modal-name></p>
-            {{> components/Field/Field props=(obj label="Дата вывода" id="equip-off-date" name="date" type="date" attrs=(obj data-equip-modal-required="")) }}
+        <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="off">
+            <input type="hidden" name="sessid" value="{{p.sessid}}" />
+            <input type="hidden" name="op" value="off" />
+            <input type="hidden" name="id" value="" />
+            <p class="energy-passport-modal__name" data-equip-modal-name></p>
+            {{> components/Field/Field props=(obj label="Дата вывода" id="equip-off-date" name="date" type="date" attrs=(obj data-passport-rule="date")) }}
             {{> components/Field/Field props=(obj label="Причина" id="equip-off-reason" name="reason" autocomplete="off" placeholder="Сломалось, заменили на другое…") }}
-            <p class="energy-equip-modal__note">Оборудование перейдёт в выведенное: с этой даты не входит в норму, история сохраняется.</p>
+            <p class="energy-passport-modal__note">Оборудование перейдёт в выведенное: с этой даты не входит в норму, история сохраняется.</p>
+            <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
             <div class="modal__actions">
                 {{> components/SiteButton/SiteButton props=(obj text="Вывести" type="submit" variant="general" size="l") }}
                 {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="")) }}
@@ -123,12 +192,26 @@
         </form>
     {{/components/Modal/Modal}}
 
-    {{#if props.admin}}
+    {{#if p.admin}}
         {{#> components/Modal/Modal props=(obj id="equip-delete" title="Удалить без истории?" text="Строка и её история удаляются полностью — для оборудования, добавленного по ошибке. Чтобы сохранить историю, выведите оборудование из работы." size="s" variant="confirm" close=false)}}
-            <div class="modal__actions">
-                {{> components/SiteButton/SiteButton props=(obj text="Удалить" variant="error" size="l" attrs=(obj data-equip-delete-confirm="")) }}
-                {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="" autofocus="")) }}
-            </div>
+            <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="delete">
+                <input type="hidden" name="sessid" value="{{p.sessid}}" />
+                <input type="hidden" name="op" value="delete" />
+                <input type="hidden" name="id" value="" />
+                <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+                <div class="modal__actions">
+                    {{> components/SiteButton/SiteButton props=(obj text="Удалить" type="submit" variant="error" size="l") }}
+                    {{> components/SiteButton/SiteButton props=(obj text="Отмена" variant="light" size="l" attrs=(obj data-modal-close="" autofocus="")) }}
+                </div>
+            </form>
         {{/components/Modal/Modal}}
     {{/if}}
-</section>
+
+    {{#> components/Modal/Modal props=(obj id="passport-discard" title="Закрыть без сохранения?" text="Изменения в окне не сохранятся." size="s" variant="confirm" close=false discard=true)}}
+        <div class="modal__actions">
+            {{> components/SiteButton/SiteButton props=(obj text="Закрыть" variant="general" size="l" attrs=(obj data-modal-discard-confirm="")) }}
+            {{> components/SiteButton/SiteButton props=(obj text="Вернуться" variant="light" size="l" attrs=(obj data-modal-close="" autofocus="")) }}
+        </div>
+    {{/components/Modal/Modal}}
+    {{/with}}
+</div>

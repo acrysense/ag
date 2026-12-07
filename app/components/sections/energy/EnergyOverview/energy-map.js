@@ -2,8 +2,8 @@ import L from 'leaflet'
 import './energy-map.scss'
 
 // Карта аптек обзора энергопотребления: OpenStreetMap через Leaflet, без ключа.
-// Точки — divIcon (кружок цвета тона), с клавиатуры: Tab по точкам, Enter — окно со строкой
-// таблицы; открыто с клавиатуры — фокус на ссылку в окне, Esc — окно закрывается, фокус
+// Точки — divIcon (кружок цвета тона), с клавиатуры: Tab по точкам, Enter — окно: название,
+// бренд, адрес и строка таблицы; открыто с клавиатуры — фокус на ссылку в окне, Esc — окно закрывается, фокус
 // возвращается на точку. Колесо мыши страницу не перехватывает: масштаб — кнопками.
 // Для настоящих адресов на Яндекс.Картах нужен ключ и коммерческая лицензия.
 
@@ -21,9 +21,19 @@ const ROWS = [
 function popupContent(p) {
 	const box = document.createElement('div')
 	box.className = 'energy-map__popup'
+	const head = document.createElement('div')
+	head.className = 'energy-map__popup-head'
 	const title = document.createElement('p')
 	title.className = 'energy-map__popup-title'
 	title.textContent = p.name
+	head.append(title)
+	// бренд и адрес — строками под названием: адрес бывает длинным, в строку «подпись — значение» не влезает
+	;[p.brand, p.address].filter(Boolean).forEach((text) => {
+		const line = document.createElement('p')
+		line.className = 'energy-map__popup-meta'
+		line.textContent = text
+		head.append(line)
+	})
 	const list = document.createElement('dl')
 	list.className = 'energy-map__popup-list'
 	ROWS.forEach(([key, label]) => {
@@ -41,7 +51,7 @@ function popupContent(p) {
 	link.className = 'energy-map__popup-link'
 	link.href = p.href
 	link.textContent = 'Открыть карточку аптеки'
-	box.append(title, list, link)
+	box.append(head, list, link)
 	return box
 }
 
@@ -87,7 +97,7 @@ export function createEnergyMap(el) {
 				riseOnHover: true,
 			})
 			marker.bindPopup(() => popupContent(p), { minWidth: 240, maxWidth: 280, autoPanPadding: [16, 16] })
-			marker.on('add', () => marker.getElement()?.setAttribute('aria-label', `${p.name}, факт к норме ${p.ratio}`))
+			marker.on('add', () => marker.getElement()?.setAttribute('aria-label', [p.name, p.brand, p.address, `факт к норме ${p.ratio}`].filter(Boolean).join(', ')))
 			layer.addLayer(marker)
 		})
 		if (fit && points.length) {
