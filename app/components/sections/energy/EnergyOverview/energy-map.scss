@@ -9,8 +9,9 @@
 
 // Карта аптек: шрифт страницы; точка — кружок 18 px цвета тона с белой обводкой 2 и лёгкой тенью,
 // наведение — чуть темнее (наверх поднимает Leaflet), фокус с клавиатуры — кольцо Form.Focus.
-// Окно точки — карточка 10, тень popover, поля 16: название M/500, строки «подпись — значение»
-// S/400, ниже ссылка Main Blue (наведение — Blue.Hover).
+// Окно точки — карточка 10, тень popover, поля 16 (на обёртке: поле у содержимого схлопывалось
+// и текст прилипал к краю): название M/500, под ним бренд и адрес S/400 Dark-grey, строки
+// «подпись — значение» S/400, ниже ссылка Main Blue (наведение — Blue.Hover).
 @layer components {
 	.energy-places__map.leaflet-container {
 		font: inherit;
@@ -47,13 +48,13 @@
 
 	.energy-places__map {
 		.leaflet-popup-content-wrapper {
-			padding: 0;
+			padding: 16px;
 			border-radius: $radius-inner-block;
 			box-shadow: $shadow-popover;
 		}
 
 		.leaflet-popup-content {
-			margin: 16px;
+			margin: 0;
 		}
 
 		.leaflet-popup-tip {
@@ -83,12 +84,26 @@
 		gap: 10px;
 	}
 
+	.energy-map__popup-head {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
 	.energy-map__popup-title {
 		@include text("m-500");
 
 		margin: 0;
 		padding-right: 20px;
 		color: palette("black-txt");
+	}
+
+	.energy-map__popup-meta {
+		@include text("s-400");
+
+		margin: 0;
+		padding-right: 20px;
+		color: palette("dark-grey-txt");
 	}
 
 	.energy-map__popup-list {

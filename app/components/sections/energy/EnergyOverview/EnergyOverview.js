@@ -1,7 +1,7 @@
 // Обзор энергопотребления (концепт): период из фильтра применяется ко всей странице — плитки,
 // график, списки (топ-20, удельный расход, резкий рост), таблица и карта аптек.
 // Данные — помесячно по каждой аптеке (script[data-energy-data]): months ['ГГГГ-ММ'], tariff,
-// cities [{ name, lat, lng }], pharmacies [{ name, loc, city, area, lat, lng, href,
+// cities [{ name, lat, lng }], pharmacies [{ name, loc, city, brand, address, area, lat, lng, href,
 // norm [], fact [], pay [] }] — массивы по месяцам из months (pay: null — ещё не оплачено).
 // В Bitrix фильтр — GET-форма (period, from, to), блоки считает сервер; здесь пересчёт на месте.
 // Таблицу и график скрипт пересоздаёт целиком: старые размонтирует, новые монтирует наблюдатель
@@ -315,7 +315,15 @@ export default function EnergyOverview(root) {
 		const city = citySelect?.value || ''
 		return rows
 			.filter((r) => !city || r.p.city === city)
-			.map((r) => ({ ...row(r), lat: r.p.lat, lng: r.p.lng, mapTone: mapTone(r.ratio), area: `${row(r).area} м²` }))
+			.map((r) => ({
+				...row(r),
+				brand: r.p.brand || '',
+				address: r.p.address ? `${r.p.city}, ${r.p.address}` : '',
+				lat: r.p.lat,
+				lng: r.p.lng,
+				mapTone: mapTone(r.ratio),
+				area: `${row(r).area} м²`,
+			}))
 	}
 	function renderMap(fit = false) {
 		const points = mapPoints()
