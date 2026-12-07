@@ -60,7 +60,7 @@
             <h2 class="energy-passport__card-title" id="passport-equip-title">Оборудование в работе <span class="energy-passport__count" data-equip-count-total>{{props.equipment.length}}</span></h2>
             {{> components/SiteButton/SiteButton props=(obj text="Добавить" variant="light" size="s" class="energy-passport__edit" attrs=(obj data-equip-add="" aria-label="Добавить оборудование")) }}
         </div>
-        <p class="energy-passport__hint">Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки. Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся.</p>
+        <p class="energy-passport__hint">Мощность берите из паспорта прибора. Если оборудование поменяли, нажмите «Заменить», замена сохранится в истории. Если убрали совсем, нажмите «Вывести», нормы прошлых месяцев не изменятся.</p>
         <div class="energy-equip">
             <div class="energy-equip__header" aria-hidden="true">
                 <span>№</span><span>Оборудование</span><span>Мощность, кВт</span><span>Кол-во, шт.</span><span>Часов в сутки</span><span>кВт·ч в сутки</span>
@@ -183,7 +183,7 @@
             <p class="energy-passport-modal__name" data-equip-modal-name></p>
             {{> components/Field/Field props=(obj label="Дата вывода" id="equip-off-date" name="date" type="date" attrs=(obj data-passport-rule="date")) }}
             {{> components/Field/Field props=(obj label="Причина" id="equip-off-reason" name="reason" autocomplete="off" placeholder="Сломалось, заменили на другое…") }}
-            <p class="energy-passport-modal__note">Оборудование перейдёт в выведенное: с этой даты не входит в норму, история сохраняется.</p>
+            <p class="energy-passport-modal__note">С этой даты оборудование не входит в норму. Строка и история замен останутся в выведенном.</p>
             <p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
             <div class="modal__actions">
                 {{> components/SiteButton/SiteButton props=(obj text="Вывести" type="submit" variant="general" size="l") }}
@@ -193,7 +193,7 @@
     {{/components/Modal/Modal}}
 
     {{#if p.admin}}
-        {{#> components/Modal/Modal props=(obj id="equip-delete" title="Удалить без истории?" text="Строка и её история удаляются полностью — для оборудования, добавленного по ошибке. Чтобы сохранить историю, выведите оборудование из работы." size="s" variant="confirm" close=false)}}
+        {{#> components/Modal/Modal props=(obj id="equip-delete" title="Удалить без истории?" text="Строка удалится вместе с историей. Так удаляют оборудование, добавленное по ошибке. Чтобы история осталась, выведите его из работы." size="s" variant="confirm" close=false)}}
             <form class="energy-passport-modal" action="{{default p.action '#'}}" method="post" novalidate data-passport-form="delete">
                 <input type="hidden" name="sessid" value="{{p.sessid}}" />
                 <input type="hidden" name="op" value="delete" />

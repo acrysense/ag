@@ -44,7 +44,9 @@ export default function init(root) {
 	const field = root.querySelector('.select__field')
 	const select = root.querySelector('select')
 	const value = root.querySelector('[data-select-value]')
-	const label = root.querySelector('.select__label')
+	// Подпись внутри поля или над ним (data-select-labelledby — id внешней подписи)
+	const ownLabel = root.querySelector('.select__label')
+	const label = ownLabel || (root.dataset.selectLabelledby ? document.getElementById(root.dataset.selectLabelledby) : null)
 	if (!field || !select || !value) return () => controller.abort()
 
 	const remoteUrl = root.dataset.selectUrl || ''
@@ -94,9 +96,10 @@ export default function init(root) {
 	}
 
 	// Разметка: кнопка поверх поля, окно со строкой поиска, списком и строкой состояния
-	if (label) label.id = `${id}-label`
+	if (ownLabel) ownLabel.id = `${id}-label`
+	const labelId = label?.id || ''
 	value.id = `${id}-value`
-	const labelledby = `${label ? `${id}-label ` : ''}${id}-value`
+	const labelledby = `${labelId ? `${labelId} ` : ''}${id}-value`
 
 	const button = document.createElement('button')
 	button.type = 'button'
@@ -171,7 +174,7 @@ export default function init(root) {
 	list.id = `${id}-list`
 	list.setAttribute('role', 'listbox')
 	if (multiple) list.setAttribute('aria-multiselectable', 'true')
-	if (label) list.setAttribute('aria-labelledby', `${id}-label`)
+	if (labelId) list.setAttribute('aria-labelledby', labelId)
 
 	// Метка конца списка: видна — пора грузить следующую порцию
 	const sentinel = document.createElement('li')

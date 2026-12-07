@@ -105,7 +105,7 @@ export default function EnergyReading(form) {
 			hint.textContent = hintDefault
 			return
 		}
-		hint.textContent = over ? `Больше лимита ${fmt(limit)} на ${fmt(u - limit)}` : `В пределах лимита ${fmt(limit)}`
+		hint.textContent = over ? `Больше лимита на ${fmt(u - limit)} кВт·ч` : `В пределах лимита ${fmt(limit)} кВт·ч`
 	}
 	const onCurrent = () => {
 		clearError(current)

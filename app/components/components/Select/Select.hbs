@@ -7,6 +7,8 @@
 	выборе, search — поиск по пунктам, url — пункты с сервера (порциями, с поиском; в options
 	тогда только выбранный), minChars — с какой длины искать на сервере (по умолчанию 2),
 	searchPlaceholder, sheetTitle — заголовок нижнего листа до 768 (иначе подпись поля), class.
+	labelledby — id подписи над полем (в формах, где подписи стоят над полями); тогда label не
+	нужен: подпись читается у списка и без JS, и с ним.
 	Фильтры (поиск): placeholder — серый текст, пока ничего не выбрано
 	(«Должность»); multiple — выбор нескольких: список не закрывается, в поле «Отдел: 2»,
 	с submit форма отправляется один раз — при закрытии списка; valueText — текст поля до JS.
@@ -20,11 +22,12 @@
     {{#if props.minChars}}data-select-min-chars="{{props.minChars}}"{{/if}}
     {{#if props.searchPlaceholder}}data-select-search-placeholder="{{props.searchPlaceholder}}"{{/if}}
     {{#if props.sheetTitle}}data-select-sheet-title="{{props.sheetTitle}}"{{/if}}
+    {{#if props.labelledby}}data-select-labelledby="{{props.labelledby}}"{{/if}}
 >
     <label class="select__field">
         {{#if props.label}}<span class="select__label">{{props.label}}</span>{{/if}}
         <span class="select__value" aria-hidden="true" data-select-value {{#if props.placeholder}}data-placeholder="{{props.placeholder}}"{{/if}}>{{#if props.multiple}}{{default props.valueText props.placeholder}}{{else}}{{#each props.options}}{{#if selected}}{{text}}{{/if}}{{/each}}{{/if}}</span>
-        <select class="select__control" name="{{props.name}}" {{#if props.id}}id="{{props.id}}"{{/if}} {{#if props.multiple}}multiple{{/if}} {{#if props.submit}}data-select-submit{{/if}}>
+        <select class="select__control" name="{{props.name}}" {{#if props.id}}id="{{props.id}}"{{/if}} {{#if props.labelledby}}aria-labelledby="{{props.labelledby}}"{{/if}} {{#if props.multiple}}multiple{{/if}} {{#if props.submit}}data-select-submit{{/if}}>
             {{#each props.options}}
                 <option value="{{value}}" {{#if selected}}selected{{/if}}>{{text}}</option>
             {{/each}}

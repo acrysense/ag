@@ -2,8 +2,11 @@
 @use "@/assets/styles/site/vars" as *;
 
 // Форма «Снятие показаний» (концепт, без макета): с 1024 белая карточка как у графика —
-// поля 20 с рамкой и тенью; заголовок H1 (360 — H1-360), пояснение M/400 Dark-grey; поля в две
-// колонки с 1024, показания — в три; фото и комментарий во всю ширину; между группами 24.
+// поля 20 с рамкой и тенью; заголовок H1 (360 — H1-360), пояснение M/400 Dark-grey.
+// Как формы ЛК («Редактирование профиля», «Настройки» менеджера): карточка во всю ширину, сама
+// форма не шире 800; группы (аптека и период / показания / фото и комментарий / кнопки) разделены
+// чертой Block.Border с отступом 24. С 1024 аптека и прибор — каждая в свою строку (у прибора
+// длинное название), период и ответственный — в две колонки, показания — в три.
 // Ошибка поля — S/400 Red под полем.
 @layer components {
 	// До 1024 без карточки: страница белая, форма идёт от её полей, как «Обмен с 1С»
@@ -27,6 +30,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+
+	.energy-reading__head,
+	.energy-reading__form {
+		max-width: 800px;
 	}
 
 	.energy-reading__title {
@@ -75,6 +83,25 @@
 		}
 	}
 
+	// Первая группа: аптека и прибор — во всю строку, ниже период и ответственный
+	.energy-reading__form > .energy-reading__grid > :nth-child(-n + 2) {
+		@include up(desktop) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	// Черта между группами. У fieldset с legend черта сверху легла бы под легенду, поэтому
+	// первые две группы отчёркиваются снизу, кнопки — сверху.
+	.energy-reading__form > .energy-reading__grid {
+		padding-bottom: 24px;
+		border-bottom: 1px solid palette("block-border");
+	}
+
+	.energy-reading__actions {
+		padding-top: 24px;
+		border-top: 1px solid palette("block-border");
+	}
+
 	// Ячейка с подписью сверху — подпись и поле через 2, как у полей ЛК (.field__label)
 	.energy-reading__cell {
 		display: flex;
@@ -89,8 +116,9 @@
 		gap: 12px;
 		min-width: 0;
 		margin: 0;
-		padding: 0;
+		padding: 0 0 24px;
 		border: 0;
+		border-bottom: 1px solid palette("block-border");
 	}
 
 	// Подписи «Период», «Фото показаний» — как подписи полей ЛК (.field__label): M/400 Black.H
