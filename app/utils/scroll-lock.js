@@ -24,7 +24,12 @@ function releaseLock() {
 
 	savedBodyStyles = null
 	savedFixedStyles = []
+	// Возврат на место — мгновенно: у html scroll-behavior: smooth, и страница с самого верха
+	// плавно ехала бы обратно к прежнему месту
+	const behavior = html.style.scrollBehavior
+	html.style.scrollBehavior = 'auto'
 	window.scrollTo(0, scrollY)
+	html.style.scrollBehavior = behavior
 }
 
 export function lockBody() {
