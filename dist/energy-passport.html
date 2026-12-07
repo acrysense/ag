@@ -145,7 +145,7 @@
 			});
 		</script>
 
-		<meta name="description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
+		<meta name="description" content="Личный кабинет корпоративного сайта холдинга «Аптека групп»." />
 
 		<link
 			rel="preload"
@@ -165,13 +165,13 @@
 		<meta property="og:locale" content="ru_RU" />
 		<meta property="og:site_name" content="AG" />
 		<meta property="og:title" content="Паспорт аптеки № 14 — энергопотребление — CRM" />
-		<meta property="og:description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
+		<meta property="og:description" content="Личный кабинет корпоративного сайта холдинга «Аптека групп»." />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="Паспорт аптеки № 14 — энергопотребление — CRM" />
-		<meta name="twitter:description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
-		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-zglohX-u.js"></script>
-		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CHpy7OJs.css" />
+		<meta name="twitter:description" content="Личный кабинет корпоративного сайта холдинга «Аптека групп»." />
+		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-DUEciDiP.js"></script>
+		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CVnJK_TC.css" />
 	</head>
 	<body class="bg-light">
 		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
@@ -888,2219 +888,157 @@
 									<li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Паспорт аптеки</span></li>
 								</ol>
 							</nav>
-							<section class="energy-passport" aria-labelledby="energy-passport-title">
-								<div class="energy-passport__head">
+							<div class="energy-passport" data-module="EnergyPassport" data-path="sections/energy" data-passport-admin>
+								<section class="energy-passport__card energy-passport__head" aria-labelledby="energy-passport-title">
 									<h1 class="energy-passport__title" id="energy-passport-title">Паспорт аптеки</h1>
 									<p class="energy-passport__subtitle">Аптека № 14 · Минск, ул. Лобанка, 109, пом. 2Н</p>
 									<p class="energy-passport__text">
 										Из паспорта считается норма. Заполняет инженер: один раз — всё оборудование, потом — замены и вывод из работы.
-										Расход по месяцам вносится в форме «Внести показания». Концепт: форма считает и проверяет поля, но данные
-										никуда не отправляет.
+										Расход по месяцам вносится в форме «Внести показания». Концепт: правки видны только на этой странице и никуда
+										не отправляются.
 									</p>
+								</section>
+
+								<div class="energy-passport__pair">
+									<section class="energy-passport__card" aria-labelledby="passport-basics-title">
+										<div class="energy-passport__card-head">
+											<h2 class="energy-passport__card-title" id="passport-basics-title">Аптека</h2>
+											<button
+												class="btn btn--light btn--s energy-passport__edit"
+												type="button"
+												aria-label="Изменить: аптека"
+												data-passport-open="passport-basics"
+											>
+												<span class="btn__text">Изменить</span>
+											</button>
+										</div>
+										<dl class="energy-passport__facts">
+											<div class="energy-passport__fact">
+												<dt>Площадь</dt>
+												<dd data-passport-fact="area" data-suffix=" м²">99,9 м²</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Тип помещения</dt>
+												<dd data-passport-fact="premises">Жилой дом</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Часы работы</dt>
+												<dd data-passport-fact="workHours">09.00–21.00</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Лимит на месяц</dt>
+												<dd data-passport-fact="limit" data-suffix=" кВт·ч">750 кВт·ч</dd>
+											</div>
+										</dl>
+									</section>
+
+									<section class="energy-passport__card" aria-labelledby="passport-meter-title">
+										<div class="energy-passport__card-head">
+											<h2 class="energy-passport__card-title" id="passport-meter-title">Прибор учёта</h2>
+											<button
+												class="btn btn--light btn--s energy-passport__edit"
+												type="button"
+												aria-label="Изменить: прибор учёта"
+												data-passport-open="passport-meter"
+											>
+												<span class="btn__text">Изменить</span>
+											</button>
+										</div>
+										<dl class="energy-passport__facts">
+											<div class="energy-passport__fact">
+												<dt>Модель</dt>
+												<dd data-passport-fact="meter[model]">Энергомера СЕ318BY</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Заводской номер</dt>
+												<dd data-passport-fact="meter[number]">80056742</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Пломба</dt>
+												<dd data-passport-fact="meter[seal]">2961385</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Тип учёта</dt>
+												<dd data-passport-fact="meter[type]">Коммерческий</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Поверка</dt>
+												<dd data-passport-fact="meter[checked]">2021 III</dd>
+											</div>
+											<div class="energy-passport__fact">
+												<dt>Следующая поверка</dt>
+												<dd data-passport-fact="meter[next]">2029 III</dd>
+											</div>
+										</dl>
+									</section>
 								</div>
 
-								<form
-									class="energy-passport__form"
-									id="energy-passport-form"
-									action="#"
-									method="post"
-									novalidate
-									data-module="EnergyPassport"
-									data-path="sections/energy"
-								>
-									<input type="hidden" name="sessid" value="demo-sessid" />
-
-									<fieldset class="energy-passport__group">
-										<legend class="energy-passport__legend">Аптека</legend>
-										<div class="energy-passport__grid">
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-area">Площадь, м²</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-area"
-														name="area"
-														value="99,9"
-														autocomplete="off"
-														inputmode="decimal"
-														data-passport-required=""
-														data-passport-number=""
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="energy-passport__cell">
-												<div class="select" data-module="Select" data-path="components" data-select-sheet-title="Тип помещения">
-													<label class="select__field">
-														<span class="select__label">Тип помещения</span>
-														<span class="select__value" aria-hidden="true" data-select-value>Жилой дом</span>
-														<select class="select__control" name="premises" id="passport-premises">
-															<option value="Жилой дом" selected>Жилой дом</option>
-															<option value="Магазин">Магазин</option>
-															<option value="Отдельно стоящее здание">Отдельно стоящее здание</option>
-															<option value="ТЦ">ТЦ</option>
-															<option value="Метро">Метро</option>
-															<option value="Административное здание">Административное здание</option>
-														</select>
-														<svg class="icon select__icon" aria-hidden="true" focusable="false">
-															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
-														</svg>
-													</label>
-												</div>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-hours">Часы работы</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-hours"
-														name="workHours"
-														value="09.00–21.00"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__help">Например, 09.00–21.00</span>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-limit">Лимит на месяц, кВт·ч</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-limit"
-														name="limit"
-														value="750"
-														autocomplete="off"
-														inputmode="decimal"
-														data-passport-number=""
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
+								<section class="energy-passport__card" aria-labelledby="passport-equip-title">
+									<div class="energy-passport__card-head">
+										<h2 class="energy-passport__card-title" id="passport-equip-title">
+											Оборудование в работе
+											<span class="energy-passport__count" data-equip-count-total>18</span>
+										</h2>
+										<button
+											class="btn btn--light btn--s energy-passport__edit"
+											type="button"
+											aria-label="Добавить оборудование"
+											data-equip-add=""
+										>
+											<span class="btn__text">Добавить</span>
+										</button>
+									</div>
+									<p class="energy-passport__hint">
+										Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки.
+										Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся.
+									</p>
+									<div class="energy-equip">
+										<div class="energy-equip__header" aria-hidden="true">
+											<span>№</span>
+											<span>Оборудование</span>
+											<span>Мощность, кВт</span>
+											<span>Кол-во, шт.</span>
+											<span>Часов в сутки</span>
+											<span>кВт·ч в сутки</span>
 										</div>
-									</fieldset>
-
-									<fieldset class="energy-passport__group">
-										<legend class="energy-passport__legend">Прибор учёта</legend>
-										<div class="energy-passport__grid">
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-meter-model">Модель</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-meter-model"
-														name="meter[model]"
-														value="Энергомера СЕ318BY"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-meter-number">Заводской номер</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-meter-number"
-														name="meter[number]"
-														value="80056742"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-meter-seal">Пломба</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-meter-seal"
-														name="meter[seal]"
-														value="2961385"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="energy-passport__cell">
-												<div class="select" data-module="Select" data-path="components" data-select-sheet-title="Тип учёта">
-													<label class="select__field">
-														<span class="select__label">Тип учёта</span>
-														<span class="select__value" aria-hidden="true" data-select-value>Коммерческий</span>
-														<select class="select__control" name="meter[type]" id="passport-meter-type">
-															<option value="commercial" selected>Коммерческий</option>
-															<option value="technical">Технический</option>
-														</select>
-														<svg class="icon select__icon" aria-hidden="true" focusable="false">
-															<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
-														</svg>
-													</label>
-												</div>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-meter-checked">Поверка</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-meter-checked"
-														name="meter[checked]"
-														value="2021 III"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__help">Год и квартал</span>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-											<div class="field" data-path="components" data-module="Field">
-												<label class="field__label" for="passport-meter-next">Следующая поверка</label>
-												<div class="field__control">
-													<input
-														class="field__input"
-														type="text"
-														id="passport-meter-next"
-														name="meter[next]"
-														value="2029 III"
-														autocomplete="off"
-													/>
-												</div>
-												<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-											</div>
-										</div>
-									</fieldset>
-
-									<fieldset class="energy-passport__group">
-										<legend class="energy-passport__legend">Оборудование в работе</legend>
-										<p class="energy-passport__hint">
-											Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки.
-											Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся. «Удалить»
-											видит только администратор — для строки, добавленной по ошибке.
-										</p>
-										<div class="energy-equip">
-											<div class="energy-equip__header" aria-hidden="true">
-												<span>№</span>
-												<span>Наименование оборудования</span>
-												<span>Мощность, кВт</span>
-												<span>Кол-во, шт.</span>
-												<span>Часов в сутки</span>
-												<span>Всего, кВт·ч в сутки</span>
-												<span>Примечание</span>
-												<span></span>
-											</div>
-											<ol class="energy-equip__list" role="list" data-equip-list>
-												<li class="energy-equip__row" data-equip-row data-equip-id="101">
-													<input type="hidden" name="equipment[101][id]" value="101" />
-													<input
-														type="hidden"
-														name="equipment[101][history]"
-														value='[{"date":"2026-10-14","dateText":"14.10.2026","name":"Светильник LED 36 Вт","power":"0,036","comment":"Перегорели 2 панели"},{"date":"2026-03-02","dateText":"02.03.2026","name":"Светильник LED 36 Вт","power":"0,036","comment":"Замена 1 панели"},{"date":"2025-11-20","dateText":"20.11.2025","name":"Светильник LED 36 Вт","power":"0,036","comment":""},{"date":"2024-08-05","dateText":"05.08.2024","name":"Светильник LED 36 Вт","power":"0,036","comment":"Были люминесцентные 0,072 кВт"}]'
-														data-equip-history
-													/>
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-101-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-101-name"
-																name="equipment[101][name]"
-																value="Светильник торгового зала"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-101-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-101-power"
-																name="equipment[101][power]"
-																value="0,036"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-101-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-101-qty"
-																name="equipment[101][qty]"
-																value="16"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-101-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-101-hours"
-																name="equipment[101][hours]"
-																value="12"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-101-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-101-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-101-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-101-note"
-																name="equipment[101][note]"
-																value="Светодиодные панели"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count>4</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="102">
-													<input type="hidden" name="equipment[102][id]" value="102" />
-													<input type="hidden" name="equipment[102][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-102-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-102-name"
-																name="equipment[102][name]"
-																value="Светильник материальной"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-102-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-102-power"
-																name="equipment[102][power]"
-																value="0,036"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-102-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-102-qty"
-																name="equipment[102][qty]"
-																value="4"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-102-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-102-hours"
-																name="equipment[102][hours]"
-																value="6"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-102-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-102-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-102-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-102-note"
-																name="equipment[102][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="103">
-													<input type="hidden" name="equipment[103][id]" value="103" />
-													<input type="hidden" name="equipment[103][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-103-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-103-name"
-																name="equipment[103][name]"
-																value="Светильник подсобных помещений"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-103-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-103-power"
-																name="equipment[103][power]"
-																value="0,012"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-103-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-103-qty"
-																name="equipment[103][qty]"
-																value="2"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-103-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-103-hours"
-																name="equipment[103][hours]"
-																value="1"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-103-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-103-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-103-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-103-note"
-																name="equipment[103][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="104">
-													<input type="hidden" name="equipment[104][id]" value="104" />
-													<input type="hidden" name="equipment[104][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-104-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-104-name"
-																name="equipment[104][name]"
-																value="Освещение входной группы"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-104-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-104-power"
-																name="equipment[104][power]"
-																value="0,012"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-104-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-104-qty"
-																name="equipment[104][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-104-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-104-hours"
-																name="equipment[104][hours]"
-																value="12"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-104-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-104-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-104-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-104-note"
-																name="equipment[104][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="105">
-													<input type="hidden" name="equipment[105][id]" value="105" />
-													<input type="hidden" name="equipment[105][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-105-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-105-name"
-																name="equipment[105][name]"
-																value="Подсветка витрин"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-105-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-105-power"
-																name="equipment[105][power]"
-																value="0,01"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-105-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-105-qty"
-																name="equipment[105][qty]"
-																value="3"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-105-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-105-hours"
-																name="equipment[105][hours]"
-																value="12"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-105-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-105-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-105-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-105-note"
-																name="equipment[105][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="106">
-													<input type="hidden" name="equipment[106][id]" value="106" />
-													<input type="hidden" name="equipment[106][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-106-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-106-name"
-																name="equipment[106][name]"
-																value="Рекламная вывеска"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-106-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-106-power"
-																name="equipment[106][power]"
-																value="0,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-106-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-106-qty"
-																name="equipment[106][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-106-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-106-hours"
-																name="equipment[106][hours]"
-																value="6"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-106-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-106-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-106-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-106-note"
-																name="equipment[106][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="107">
-													<input type="hidden" name="equipment[107][id]" value="107" />
-													<input type="hidden" name="equipment[107][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-107-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-107-name"
-																name="equipment[107][name]"
-																value="Световая консоль"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-107-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-107-power"
-																name="equipment[107][power]"
-																value="0,1"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-107-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-107-qty"
-																name="equipment[107][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-107-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-107-hours"
-																name="equipment[107][hours]"
-																value="12"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-107-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-107-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-107-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-107-note"
-																name="equipment[107][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="108">
-													<input type="hidden" name="equipment[108][id]" value="108" />
-													<input type="hidden" name="equipment[108][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-108-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-108-name"
-																name="equipment[108][name]"
-																value="Рабочее место первостольника"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-108-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-108-power"
-																name="equipment[108][power]"
-																value="0,35"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-108-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-108-qty"
-																name="equipment[108][qty]"
-																value="2"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-108-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-108-hours"
-																name="equipment[108][hours]"
-																value="2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-108-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-108-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-108-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-108-note"
-																name="equipment[108][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="109">
-													<input type="hidden" name="equipment[109][id]" value="109" />
-													<input type="hidden" name="equipment[109][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-109-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-109-name"
-																name="equipment[109][name]"
-																value="Рабочее место заведующей"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-109-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-109-power"
-																name="equipment[109][power]"
-																value="0,35"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-109-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-109-qty"
-																name="equipment[109][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-109-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-109-hours"
-																name="equipment[109][hours]"
-																value="4"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-109-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-109-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-109-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-109-note"
-																name="equipment[109][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="110">
-													<input type="hidden" name="equipment[110][id]" value="110" />
-													<input
-														type="hidden"
-														name="equipment[110][history]"
-														value='[{"date":"2025-06-17","dateText":"17.06.2025","name":"Холодильник «Атлант» ХТ-1003","power":"0,28","comment":"Старый не держал температуру"}]'
-														data-equip-history
-													/>
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-110-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-110-name"
-																name="equipment[110][name]"
-																value="Холодильное оборудование"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-110-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-110-power"
-																name="equipment[110][power]"
-																value="0,28"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-110-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-110-qty"
-																name="equipment[110][qty]"
-																value="2"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-110-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-110-hours"
-																name="equipment[110][hours]"
-																value="2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-110-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-110-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-110-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-110-note"
-																name="equipment[110][note]"
-																value="Витрина и шкаф для лекарств"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count>1</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="111">
-													<input type="hidden" name="equipment[111][id]" value="111" />
-													<input type="hidden" name="equipment[111][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-111-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-111-name"
-																name="equipment[111][name]"
-																value="Система кондиционирования воздуха"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-111-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-111-power"
-																name="equipment[111][power]"
-																value="1,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-111-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-111-qty"
-																name="equipment[111][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-111-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-111-hours"
-																name="equipment[111][hours]"
-																value="4"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-111-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-111-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-111-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-111-note"
-																name="equipment[111][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="112">
-													<input type="hidden" name="equipment[112][id]" value="112" />
-													<input type="hidden" name="equipment[112][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-112-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-112-name"
-																name="equipment[112][name]"
-																value="Вентиляция"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-112-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-112-power"
-																name="equipment[112][power]"
-																value="0,05"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-112-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-112-qty"
-																name="equipment[112][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-112-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-112-hours"
-																name="equipment[112][hours]"
-																value="2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-112-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-112-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-112-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-112-note"
-																name="equipment[112][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="113">
-													<input type="hidden" name="equipment[113][id]" value="113" />
-													<input type="hidden" name="equipment[113][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-113-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-113-name"
-																name="equipment[113][name]"
-																value="Электрообогреватель"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-113-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-113-power"
-																name="equipment[113][power]"
-																value="1,6"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-113-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-113-qty"
-																name="equipment[113][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-113-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-113-hours"
-																name="equipment[113][hours]"
-																value="1"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-113-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-113-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-113-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-113-note"
-																name="equipment[113][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="114">
-													<input type="hidden" name="equipment[114][id]" value="114" />
-													<input type="hidden" name="equipment[114][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-114-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-114-name"
-																name="equipment[114][name]"
-																value="Электрический чайник"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-114-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-114-power"
-																name="equipment[114][power]"
-																value="1,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-114-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-114-qty"
-																name="equipment[114][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-114-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-114-hours"
-																name="equipment[114][hours]"
-																value="0,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-114-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-114-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-114-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-114-note"
-																name="equipment[114][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="115">
-													<input type="hidden" name="equipment[115][id]" value="115" />
-													<input type="hidden" name="equipment[115][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-115-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-115-name"
-																name="equipment[115][name]"
-																value="Печь СВЧ"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-115-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-115-power"
-																name="equipment[115][power]"
-																value="1,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-115-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-115-qty"
-																name="equipment[115][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-115-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-115-hours"
-																name="equipment[115][hours]"
-																value="0,2"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-115-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-115-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-115-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-115-note"
-																name="equipment[115][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="116">
-													<input type="hidden" name="equipment[116][id]" value="116" />
-													<input type="hidden" name="equipment[116][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-116-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-116-name"
-																name="equipment[116][name]"
-																value="Пожарно-охранная сигнализация"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-116-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-116-power"
-																name="equipment[116][power]"
-																value="0,01"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-116-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-116-qty"
-																name="equipment[116][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-116-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-116-hours"
-																name="equipment[116][hours]"
-																value="24"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-116-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-116-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-116-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-116-note"
-																name="equipment[116][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="117">
-													<input type="hidden" name="equipment[117][id]" value="117" />
-													<input type="hidden" name="equipment[117][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-117-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-117-name"
-																name="equipment[117][name]"
-																value="Система видеонаблюдения"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-117-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-117-power"
-																name="equipment[117][power]"
-																value="0,08"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-117-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-117-qty"
-																name="equipment[117][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-117-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-117-hours"
-																name="equipment[117][hours]"
-																value="8"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-117-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-117-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-117-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-117-note"
-																name="equipment[117][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-												<li class="energy-equip__row" data-equip-row data-equip-id="118">
-													<input type="hidden" name="equipment[118][id]" value="118" />
-													<input type="hidden" name="equipment[118][history]" value="[]" data-equip-history />
-													<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-													<div
-														class="field energy-equip__field energy-equip__field--name"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-118-name">Наименование оборудования</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-118-name"
-																name="equipment[118][name]"
-																value="МФУ"
-																autocomplete="off"
-																data-equip-field="name"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-118-power">Мощность, кВт</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-118-power"
-																name="equipment[118][power]"
-																value="0,45"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="power"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-118-qty">Кол-во, шт.</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-118-qty"
-																name="equipment[118][qty]"
-																value="1"
-																autocomplete="off"
-																inputmode="numeric"
-																data-equip-field="qty"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="field energy-equip__field" data-path="components" data-module="Field">
-														<label class="field__label" for="equip-118-hours">Часов в сутки</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-118-hours"
-																name="equipment[118][hours]"
-																value="0,5"
-																autocomplete="off"
-																inputmode="decimal"
-																data-equip-field="hours"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__total">
-														<span class="energy-equip__total-label" id="equip-118-total-label">Всего, кВт·ч в сутки</span>
-														<output class="energy-equip__total-value" aria-labelledby="equip-118-total-label" data-equip-total>
-															—
-														</output>
-													</div>
-													<div
-														class="field energy-equip__field energy-equip__field--note"
-														data-path="components"
-														data-module="Field"
-													>
-														<label class="field__label" for="equip-118-note">Примечание</label>
-														<div class="field__control">
-															<input
-																class="field__input"
-																type="text"
-																id="equip-118-note"
-																name="equipment[118][note]"
-																autocomplete="off"
-															/>
-														</div>
-														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-													</div>
-													<div class="energy-equip__actions">
-														<button class="energy-equip__action" type="button" data-equip-replace>
-															Заменить
-															<span class="energy-equip__badge" data-equip-count hidden>0</span>
-														</button>
-														<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
-														<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-															Удалить
-														</button>
-													</div>
-												</li>
-											</ol>
-											<p class="energy-equip__empty" data-equip-empty hidden>Оборудования в работе нет — добавьте первую строку</p>
-											<div class="energy-equip__footer">
-												<button class="btn btn--light btn--m" type="button" data-equip-add="">
-													<svg class="icon btn__icon" aria-hidden="true" focusable="false">
-														<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-plus"></use>
-													</svg>
-													<span class="btn__text">Добавить оборудование</span>
-												</button>
-												<p class="energy-equip__sum" aria-live="polite">
-													Всего в сутки
-													<b data-equip-day>—</b>
-													кВт·ч · в месяц (30 дней) около
-													<b data-equip-month>—</b>
-													кВт·ч
-												</p>
-											</div>
-										</div>
-										<template data-equip-template>
-											<li class="energy-equip__row" data-equip-row data-equip-id="__new__" data-equip-new>
-												<input type="hidden" name="equipment[__new__][id]" value="" />
-												<input type="hidden" name="equipment[__new__][history]" value="[]" data-equip-history />
+										<ol class="energy-equip__list" role="list" data-equip-list>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="101"
+												data-name="Светильник торгового зала"
+												data-power="0,036"
+												data-qty="16"
+												data-hours="12"
+												data-note="Светодиодные панели"
+												data-history='[{"date":"2026-10-14","dateText":"14.10.2026","name":"Светильник LED 36 Вт","power":"0,036","comment":"Перегорели 2 панели"},{"date":"2026-03-02","dateText":"02.03.2026","name":"Светильник LED 36 Вт","power":"0,036","comment":"Замена 1 панели"},{"date":"2025-11-20","dateText":"20.11.2025","name":"Светильник LED 36 Вт","power":"0,036","comment":""},{"date":"2024-08-05","dateText":"05.08.2024","name":"Светильник LED 36 Вт","power":"0,036","comment":"Были люминесцентные 0,072 кВт"}]'
+											>
 												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
-												<div class="field energy-equip__field energy-equip__field--name" data-path="components" data-module="Field">
-													<label class="field__label" for="equip-__new__-name">Наименование оборудования</label>
-													<div class="field__control">
-														<input
-															class="field__input"
-															type="text"
-															id="equip-__new__-name"
-															name="equipment[__new__][name]"
-															autocomplete="off"
-															data-equip-field="name"
-														/>
-													</div>
-													<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Светильник торгового зала</span>
+													<span class="energy-equip__note" data-equip-text="note">Светодиодные панели</span>
 												</div>
-												<div class="field energy-equip__field" data-path="components" data-module="Field">
-													<label class="field__label" for="equip-__new__-power">Мощность, кВт</label>
-													<div class="field__control">
-														<input
-															class="field__input"
-															type="text"
-															id="equip-__new__-power"
-															name="equipment[__new__][power]"
-															autocomplete="off"
-															inputmode="decimal"
-															data-equip-field="power"
-														/>
-													</div>
-													<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-												</div>
-												<div class="field energy-equip__field" data-path="components" data-module="Field">
-													<label class="field__label" for="equip-__new__-qty">Кол-во, шт.</label>
-													<div class="field__control">
-														<input
-															class="field__input"
-															type="text"
-															id="equip-__new__-qty"
-															name="equipment[__new__][qty]"
-															autocomplete="off"
-															inputmode="numeric"
-															data-equip-field="qty"
-														/>
-													</div>
-													<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-												</div>
-												<div class="field energy-equip__field" data-path="components" data-module="Field">
-													<label class="field__label" for="equip-__new__-hours">Часов в сутки</label>
-													<div class="field__control">
-														<input
-															class="field__input"
-															type="text"
-															id="equip-__new__-hours"
-															name="equipment[__new__][hours]"
-															autocomplete="off"
-															inputmode="decimal"
-															data-equip-field="hours"
-														/>
-													</div>
-													<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-												</div>
-												<div class="energy-equip__total">
-													<span class="energy-equip__total-label" id="equip-__new__-total-label">Всего, кВт·ч в сутки</span>
-													<output class="energy-equip__total-value" aria-labelledby="equip-__new__-total-label" data-equip-total>
-														—
-													</output>
-												</div>
-												<div class="field energy-equip__field energy-equip__field--note" data-path="components" data-module="Field">
-													<label class="field__label" for="equip-__new__-note">Примечание</label>
-													<div class="field__control">
-														<input
-															class="field__input"
-															type="text"
-															id="equip-__new__-note"
-															name="equipment[__new__][note]"
-															autocomplete="off"
-														/>
-													</div>
-													<span class="field__error" aria-hidden="true">Ошибка ввода</span>
-												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,036</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">16</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">12</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
 												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
 													<button class="energy-equip__action" type="button" data-equip-replace>
 														Заменить
-														<span class="energy-equip__badge" data-equip-count hidden></span>
+														<span class="energy-equip__badge" data-equip-count>4</span>
 													</button>
 													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
 													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
@@ -3108,51 +1046,1174 @@
 													</button>
 												</div>
 											</li>
-										</template>
-									</fieldset>
-
-									<fieldset class="energy-passport__group">
-										<legend class="energy-passport__legend">Выведенное оборудование</legend>
-										<ol class="energy-equip__offs" role="list" data-equip-off-list>
-											<li class="energy-equip__off" data-equip-off-row data-equip-id="90">
-												<input type="hidden" name="off[90][id]" value="90" />
-
-												<input type="hidden" name="off[90][reason]" value="Заменили на кондиционер" />
-												<div class="energy-equip__off-main">
-													<span class="energy-equip__off-name" data-equip-off-name>Тепловая завеса</span>
-													<span class="energy-equip__off-meta">3 кВт × 1 шт. × 2 ч · в работе 03.2019 – 09.2026</span>
-													<span class="energy-equip__off-meta">Заменили на кондиционер</span>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="102"
+												data-name="Светильник материальной"
+												data-power="0,036"
+												data-qty="4"
+												data-hours="6"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Светильник материальной</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
 												</div>
-												<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-													Удалить
-												</button>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,036</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">4</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">6</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
 											</li>
-											<li class="energy-equip__off" data-equip-off-row data-equip-id="91">
-												<input type="hidden" name="off[91][id]" value="91" />
-
-												<input type="hidden" name="off[91][reason]" value="Не держал температуру" />
-												<div class="energy-equip__off-main">
-													<span class="energy-equip__off-name" data-equip-off-name>Холодильник «Атлант» ХТ-1000</span>
-													<span class="energy-equip__off-meta">0,3 кВт × 1 шт. × 24 ч · в работе 02.2016 – 06.2025</span>
-													<span class="energy-equip__off-meta">Не держал температуру · замен: 2</span>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="103"
+												data-name="Светильник подсобных помещений"
+												data-power="0,012"
+												data-qty="2"
+												data-hours="1"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Светильник подсобных помещений</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
 												</div>
-												<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
-													Удалить
-												</button>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,012</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="104"
+												data-name="Освещение входной группы"
+												data-power="0,012"
+												data-qty="1"
+												data-hours="12"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Освещение входной группы</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,012</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">12</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="105"
+												data-name="Подсветка витрин"
+												data-power="0,01"
+												data-qty="3"
+												data-hours="12"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Подсветка витрин</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,01</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">3</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">12</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="106"
+												data-name="Рекламная вывеска"
+												data-power="0,2"
+												data-qty="1"
+												data-hours="6"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Рекламная вывеска</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">6</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="107"
+												data-name="Световая консоль"
+												data-power="0,1"
+												data-qty="1"
+												data-hours="12"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Световая консоль</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">12</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="108"
+												data-name="Рабочее место первостольника"
+												data-power="0,35"
+												data-qty="2"
+												data-hours="2"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Рабочее место первостольника</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,35</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="109"
+												data-name="Рабочее место заведующей"
+												data-power="0,35"
+												data-qty="1"
+												data-hours="4"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Рабочее место заведующей</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,35</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">4</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="110"
+												data-name="Холодильное оборудование"
+												data-power="0,28"
+												data-qty="2"
+												data-hours="2"
+												data-note="Витрина и шкаф для лекарств"
+												data-history='[{"date":"2025-06-17","dateText":"17.06.2025","name":"Холодильник «Атлант» ХТ-1003","power":"0,28","comment":"Старый не держал температуру"}]'
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Холодильное оборудование</span>
+													<span class="energy-equip__note" data-equip-text="note">Витрина и шкаф для лекарств</span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,28</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count>1</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="111"
+												data-name="Система кондиционирования воздуха"
+												data-power="1,2"
+												data-qty="1"
+												data-hours="4"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Система кондиционирования воздуха</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">1,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">4</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="112"
+												data-name="Вентиляция"
+												data-power="0,05"
+												data-qty="1"
+												data-hours="2"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Вентиляция</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,05</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="113"
+												data-name="Электрообогреватель"
+												data-power="1,6"
+												data-qty="1"
+												data-hours="1"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Электрообогреватель</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">1,6</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="114"
+												data-name="Электрический чайник"
+												data-power="1,2"
+												data-qty="1"
+												data-hours="0,2"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Электрический чайник</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">1,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">0,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="115"
+												data-name="Печь СВЧ"
+												data-power="1,2"
+												data-qty="1"
+												data-hours="0,2"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Печь СВЧ</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">1,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">0,2</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="116"
+												data-name="Пожарно-охранная сигнализация"
+												data-power="0,01"
+												data-qty="1"
+												data-hours="24"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Пожарно-охранная сигнализация</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,01</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">24</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="117"
+												data-name="Система видеонаблюдения"
+												data-power="0,08"
+												data-qty="1"
+												data-hours="8"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">Система видеонаблюдения</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,08</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">8</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
+											</li>
+											<li
+												class="energy-equip__row"
+												data-equip-row
+												data-equip-id="118"
+												data-name="МФУ"
+												data-power="0,45"
+												data-qty="1"
+												data-hours="0,5"
+												data-note=""
+												data-history="[]"
+											>
+												<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+												<div class="energy-equip__main">
+													<span class="energy-equip__name" data-equip-text="name">МФУ</span>
+													<span class="energy-equip__note" data-equip-text="note" hidden></span>
+												</div>
+												<span class="energy-equip__cell energy-equip__cell--power">
+													<span class="energy-equip__label">Мощность, кВт</span>
+													<span class="energy-equip__value" data-equip-text="power">0,45</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--qty">
+													<span class="energy-equip__label">Кол-во, шт.</span>
+													<span class="energy-equip__value" data-equip-text="qty">1</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--hours">
+													<span class="energy-equip__label">Часов в сутки</span>
+													<span class="energy-equip__value" data-equip-text="hours">0,5</span>
+												</span>
+												<span class="energy-equip__cell energy-equip__cell--total">
+													<span class="energy-equip__label">кВт·ч в сутки</span>
+													<span class="energy-equip__value" data-equip-total>—</span>
+												</span>
+												<div class="energy-equip__actions">
+													<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+													<button class="energy-equip__action" type="button" data-equip-replace>
+														Заменить
+														<span class="energy-equip__badge" data-equip-count hidden>0</span>
+													</button>
+													<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+													<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+														Удалить
+													</button>
+												</div>
 											</li>
 										</ol>
-										<p class="energy-equip__empty" data-equip-off-empty hidden>Выведенного оборудования нет</p>
-									</fieldset>
-
-									<p class="energy-passport__form-error" data-passport-form-error role="alert" hidden></p>
-
-									<div class="energy-passport__actions">
-										<button class="btn btn--general btn--l energy-passport__submit" type="submit">
-											<span class="btn__text">Сохранить паспорт</span>
-										</button>
-										<a class="btn btn--light btn--l" href="/energy-pharmacy.html"><span class="btn__text">Отмена</span></a>
 									</div>
-								</form>
+									<p class="energy-equip__empty" data-equip-empty hidden>Оборудования в работе нет — добавьте первую строку</p>
+									<p class="energy-equip__sum" aria-live="polite">
+										Всего в сутки
+										<b data-equip-day>—</b>
+										кВт·ч · в месяц (30 дней) около
+										<b data-equip-month>—</b>
+										кВт·ч
+									</p>
+									<template data-equip-template>
+										<li
+											class="energy-equip__row"
+											data-equip-row
+											data-equip-id="__new__"
+											data-name=""
+											data-power=""
+											data-qty=""
+											data-hours=""
+											data-note=""
+											data-history="[]"
+											data-equip-new
+										>
+											<span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+											<div class="energy-equip__main">
+												<span class="energy-equip__name" data-equip-text="name"></span>
+												<span class="energy-equip__note" data-equip-text="note" hidden></span>
+											</div>
+											<span class="energy-equip__cell energy-equip__cell--power">
+												<span class="energy-equip__label">Мощность, кВт</span>
+												<span class="energy-equip__value" data-equip-text="power"></span>
+											</span>
+											<span class="energy-equip__cell energy-equip__cell--qty">
+												<span class="energy-equip__label">Кол-во, шт.</span>
+												<span class="energy-equip__value" data-equip-text="qty"></span>
+											</span>
+											<span class="energy-equip__cell energy-equip__cell--hours">
+												<span class="energy-equip__label">Часов в сутки</span>
+												<span class="energy-equip__value" data-equip-text="hours"></span>
+											</span>
+											<span class="energy-equip__cell energy-equip__cell--total">
+												<span class="energy-equip__label">кВт·ч в сутки</span>
+												<span class="energy-equip__value" data-equip-total>—</span>
+											</span>
+											<div class="energy-equip__actions">
+												<button class="energy-equip__action" type="button" data-equip-edit>Изменить</button>
+												<button class="energy-equip__action" type="button" data-equip-replace>
+													Заменить
+													<span class="energy-equip__badge" data-equip-count hidden></span>
+												</button>
+												<button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+												<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+													Удалить
+												</button>
+											</div>
+										</li>
+									</template>
+								</section>
+
+								<section class="energy-passport__card" aria-labelledby="passport-off-title">
+									<div class="energy-passport__card-head">
+										<h2 class="energy-passport__card-title" id="passport-off-title">
+											Выведенное оборудование
+											<span class="energy-passport__count" data-equip-count-off>2</span>
+										</h2>
+									</div>
+									<ol class="energy-equip__offs" role="list" data-equip-off-list>
+										<li class="energy-equip__off" data-equip-off-row data-equip-id="90" data-name="Тепловая завеса">
+											<div class="energy-equip__off-main">
+												<span class="energy-equip__off-name">Тепловая завеса</span>
+												<span class="energy-equip__off-meta">3 кВт × 1 шт. × 2 ч · в работе 03.2019 – 09.2026</span>
+												<span class="energy-equip__off-meta">Заменили на кондиционер</span>
+											</div>
+											<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+												Удалить
+											</button>
+										</li>
+										<li class="energy-equip__off" data-equip-off-row data-equip-id="91" data-name="Холодильник «Атлант» ХТ-1000">
+											<div class="energy-equip__off-main">
+												<span class="energy-equip__off-name">Холодильник «Атлант» ХТ-1000</span>
+												<span class="energy-equip__off-meta">0,3 кВт × 1 шт. × 24 ч · в работе 02.2016 – 06.2025</span>
+												<span class="energy-equip__off-meta">Не держал температуру · замен: 2</span>
+											</div>
+											<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>
+												Удалить
+											</button>
+										</li>
+									</ol>
+									<p class="energy-equip__empty" data-equip-off-empty hidden>Выведенного оборудования нет</p>
+								</section>
+
+								<dialog
+									class="modal modal--m"
+									id="passport-basics"
+									aria-labelledby="passport-basics-title"
+									data-module="Modal"
+									data-path="components"
+								>
+									<div class="modal__panel">
+										<div class="modal__header">
+											<h2 class="modal__title" id="passport-basics-title">Аптека</h2>
+											<button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>
+												<svg class="icon modal__close-icon" aria-hidden="true" focusable="false">
+													<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+												</svg>
+											</button>
+										</div>
+										<div class="modal__body">
+											<div class="modal__content">
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="basics">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="basics" />
+													<div class="select" data-module="Select" data-path="components" data-select-sheet-title="Тип помещения">
+														<label class="select__field">
+															<span class="select__label">Тип помещения</span>
+															<span class="select__value" aria-hidden="true" data-select-value>Жилой дом</span>
+															<select class="select__control" name="premises" id="passport-premises">
+																<option value="Жилой дом" selected>Жилой дом</option>
+																<option value="Магазин">Магазин</option>
+																<option value="Отдельно стоящее здание">Отдельно стоящее здание</option>
+																<option value="ТЦ">ТЦ</option>
+																<option value="Метро">Метро</option>
+																<option value="Административное здание">Административное здание</option>
+															</select>
+															<svg class="icon select__icon" aria-hidden="true" focusable="false">
+																<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+															</svg>
+														</label>
+													</div>
+													<div class="energy-passport-modal__grid">
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-area">Площадь, м²</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-area"
+																	name="area"
+																	value="99,9"
+																	autocomplete="off"
+																	inputmode="decimal"
+																	data-passport-rule="required number"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-limit">Лимит на месяц, кВт·ч</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-limit"
+																	name="limit"
+																	value="750"
+																	autocomplete="off"
+																	inputmode="decimal"
+																	data-passport-rule="number"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+													</div>
+													<div class="field" data-path="components" data-module="Field">
+														<label class="field__label" for="passport-hours">Часы работы</label>
+														<div class="field__control">
+															<input
+																class="field__input"
+																type="text"
+																id="passport-hours"
+																name="workHours"
+																value="09.00–21.00"
+																autocomplete="off"
+															/>
+														</div>
+														<span class="field__help">Например, 09.00–21.00</span>
+														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+													</div>
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+													<div class="modal__actions">
+														<button class="btn btn--general btn--l" type="submit"><span class="btn__text">Сохранить</span></button>
+														<button class="btn btn--light btn--l" type="button" data-modal-close="">
+															<span class="btn__text">Отмена</span>
+														</button>
+													</div>
+												</form>
+											</div>
+										</div>
+									</div>
+								</dialog>
+
+								<dialog
+									class="modal modal--m"
+									id="passport-meter"
+									aria-labelledby="passport-meter-title"
+									data-module="Modal"
+									data-path="components"
+								>
+									<div class="modal__panel">
+										<div class="modal__header">
+											<h2 class="modal__title" id="passport-meter-title">Прибор учёта</h2>
+											<button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>
+												<svg class="icon modal__close-icon" aria-hidden="true" focusable="false">
+													<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+												</svg>
+											</button>
+										</div>
+										<div class="modal__body">
+											<div class="modal__content">
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="meter">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="meter" />
+													<div class="select" data-module="Select" data-path="components" data-select-sheet-title="Тип учёта">
+														<label class="select__field">
+															<span class="select__label">Тип учёта</span>
+															<span class="select__value" aria-hidden="true" data-select-value>Коммерческий</span>
+															<select class="select__control" name="meter[type]" id="passport-meter-type">
+																<option value="commercial" selected>Коммерческий</option>
+																<option value="technical">Технический</option>
+															</select>
+															<svg class="icon select__icon" aria-hidden="true" focusable="false">
+																<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-chevron-down"></use>
+															</svg>
+														</label>
+													</div>
+													<div class="field" data-path="components" data-module="Field">
+														<label class="field__label" for="passport-meter-model">Модель</label>
+														<div class="field__control">
+															<input
+																class="field__input"
+																type="text"
+																id="passport-meter-model"
+																name="meter[model]"
+																value="Энергомера СЕ318BY"
+																autocomplete="off"
+															/>
+														</div>
+														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+													</div>
+													<div class="energy-passport-modal__grid">
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-meter-number">Заводской номер</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-meter-number"
+																	name="meter[number]"
+																	value="80056742"
+																	autocomplete="off"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-meter-seal">Пломба</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-meter-seal"
+																	name="meter[seal]"
+																	value="2961385"
+																	autocomplete="off"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-meter-checked">Поверка</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-meter-checked"
+																	name="meter[checked]"
+																	value="2021 III"
+																	autocomplete="off"
+																/>
+															</div>
+															<span class="field__help">Год и квартал</span>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="passport-meter-next">Следующая поверка</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="passport-meter-next"
+																	name="meter[next]"
+																	value="2029 III"
+																	autocomplete="off"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+													</div>
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+													<div class="modal__actions">
+														<button class="btn btn--general btn--l" type="submit"><span class="btn__text">Сохранить</span></button>
+														<button class="btn btn--light btn--l" type="button" data-modal-close="">
+															<span class="btn__text">Отмена</span>
+														</button>
+													</div>
+												</form>
+											</div>
+										</div>
+									</div>
+								</dialog>
+
+								<dialog
+									class="modal modal--m"
+									id="equip-edit"
+									aria-labelledby="equip-edit-title"
+									data-module="Modal"
+									data-path="components"
+								>
+									<div class="modal__panel">
+										<div class="modal__header">
+											<h2 class="modal__title" id="equip-edit-title">Оборудование</h2>
+											<button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>
+												<svg class="icon modal__close-icon" aria-hidden="true" focusable="false">
+													<use href="/bitrix/templates/auth/assets/icons/sprite.svg#icon-site-close"></use>
+												</svg>
+											</button>
+										</div>
+										<div class="modal__body">
+											<div class="modal__content">
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="equipment">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="equipment" />
+													<input type="hidden" name="id" value="" />
+													<div class="field" data-path="components" data-module="Field">
+														<label class="field__label" for="equip-edit-name">Наименование</label>
+														<div class="field__control">
+															<input
+																class="field__input"
+																type="text"
+																id="equip-edit-name"
+																name="name"
+																autocomplete="off"
+																data-passport-rule="required"
+															/>
+														</div>
+														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+													</div>
+													<div class="energy-passport-modal__grid energy-passport-modal__grid--three">
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="equip-edit-power">Мощность, кВт</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="equip-edit-power"
+																	name="power"
+																	autocomplete="off"
+																	inputmode="decimal"
+																	data-passport-rule="required number"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="equip-edit-qty">Кол-во, шт.</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="equip-edit-qty"
+																	name="qty"
+																	autocomplete="off"
+																	inputmode="numeric"
+																	data-passport-rule="required integer"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+														<div class="field" data-path="components" data-module="Field">
+															<label class="field__label" for="equip-edit-hours">Часов в сутки</label>
+															<div class="field__control">
+																<input
+																	class="field__input"
+																	type="text"
+																	id="equip-edit-hours"
+																	name="hours"
+																	autocomplete="off"
+																	inputmode="decimal"
+																	data-passport-rule="required hours"
+																/>
+															</div>
+															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+														</div>
+													</div>
+													<div class="field" data-path="components" data-module="Field">
+														<label class="field__label" for="equip-edit-note">Примечание</label>
+														<div class="field__control">
+															<input class="field__input" type="text" id="equip-edit-note" name="note" autocomplete="off" />
+														</div>
+														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
+													</div>
+													<p class="energy-passport-modal__total">
+														Всего в сутки
+														<b data-equip-form-total>—</b>
+														кВт·ч
+													</p>
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+													<div class="modal__actions">
+														<button class="btn btn--general btn--l" type="submit" data-equip-edit-submit="">
+															<span class="btn__text">Сохранить</span>
+														</button>
+														<button class="btn btn--light btn--l" type="button" data-modal-close="">
+															<span class="btn__text">Отмена</span>
+														</button>
+													</div>
+												</form>
+											</div>
+										</div>
+									</div>
+								</dialog>
 
 								<dialog
 									class="modal modal--m"
@@ -3172,19 +2233,16 @@
 										</div>
 										<div class="modal__body">
 											<div class="modal__content">
-												<form class="energy-equip-modal" novalidate data-equip-replace-form>
-													<p class="energy-equip-modal__name" data-equip-modal-name></p>
-													<div class="energy-equip-modal__grid">
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="replace">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="replace" />
+													<input type="hidden" name="id" value="" />
+													<p class="energy-passport-modal__name" data-equip-modal-name></p>
+													<div class="energy-passport-modal__grid">
 														<div class="field" data-path="components" data-module="Field">
 															<label class="field__label" for="equip-replace-date">Дата замены</label>
 															<div class="field__control">
-																<input
-																	class="field__input"
-																	type="date"
-																	id="equip-replace-date"
-																	name="date"
-																	data-equip-modal-required=""
-																/>
+																<input class="field__input" type="date" id="equip-replace-date" name="date" data-passport-rule="date" />
 															</div>
 															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
 														</div>
@@ -3198,6 +2256,7 @@
 																	name="power"
 																	autocomplete="off"
 																	inputmode="decimal"
+																	data-passport-rule="number"
 																/>
 															</div>
 															<span class="field__error" aria-hidden="true">Ошибка ввода</span>
@@ -3225,6 +2284,7 @@
 														</div>
 														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
 													</div>
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
 													<div class="modal__actions">
 														<button class="btn btn--general btn--l" type="submit">
 															<span class="btn__text">Записать замену</span>
@@ -3233,10 +2293,10 @@
 															<span class="btn__text">Отмена</span>
 														</button>
 													</div>
-													<div class="energy-equip-modal__history">
-														<h3 class="energy-equip-modal__subtitle">История замен</h3>
-														<ol class="energy-equip-modal__list" role="list" data-equip-history-list></ol>
-														<p class="energy-equip-modal__empty" data-equip-history-empty>Замен ещё не было</p>
+													<div class="energy-passport-modal__history">
+														<h3 class="energy-passport-modal__subtitle">История замен</h3>
+														<ol class="energy-passport-modal__list" role="list" data-equip-history-list></ol>
+														<p class="energy-passport-modal__note" data-equip-history-empty>Замен ещё не было</p>
 													</div>
 												</form>
 											</div>
@@ -3262,12 +2322,15 @@
 										</div>
 										<div class="modal__body">
 											<div class="modal__content">
-												<form class="energy-equip-modal" novalidate data-equip-off-form>
-													<p class="energy-equip-modal__name" data-equip-modal-name></p>
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="off">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="off" />
+													<input type="hidden" name="id" value="" />
+													<p class="energy-passport-modal__name" data-equip-modal-name></p>
 													<div class="field" data-path="components" data-module="Field">
 														<label class="field__label" for="equip-off-date">Дата вывода</label>
 														<div class="field__control">
-															<input class="field__input" type="date" id="equip-off-date" name="date" data-equip-modal-required="" />
+															<input class="field__input" type="date" id="equip-off-date" name="date" data-passport-rule="date" />
 														</div>
 														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
 													</div>
@@ -3285,9 +2348,10 @@
 														</div>
 														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
 													</div>
-													<p class="energy-equip-modal__note">
+													<p class="energy-passport-modal__note">
 														Оборудование перейдёт в выведенное: с этой даты не входит в норму, история сохраняется.
 													</p>
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
 													<div class="modal__actions">
 														<button class="btn btn--general btn--l" type="submit"><span class="btn__text">Вывести</span></button>
 														<button class="btn btn--light btn--l" type="button" data-modal-close="">
@@ -3318,19 +2382,52 @@
 													Строка и её история удаляются полностью — для оборудования, добавленного по ошибке. Чтобы сохранить
 													историю, выведите оборудование из работы.
 												</p>
+												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="delete">
+													<input type="hidden" name="sessid" value="demo-sessid" />
+													<input type="hidden" name="op" value="delete" />
+													<input type="hidden" name="id" value="" />
+													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
+													<div class="modal__actions">
+														<button class="btn btn--error btn--l" type="submit"><span class="btn__text">Удалить</span></button>
+														<button class="btn btn--light btn--l" type="button" autofocus="" data-modal-close="">
+															<span class="btn__text">Отмена</span>
+														</button>
+													</div>
+												</form>
+											</div>
+										</div>
+									</div>
+								</dialog>
+
+								<dialog
+									class="modal modal--s modal--confirm"
+									id="passport-discard"
+									aria-labelledby="passport-discard-title"
+									aria-describedby="passport-discard-text"
+									data-modal-discard
+									data-module="Modal"
+									data-path="components"
+								>
+									<div class="modal__panel">
+										<div class="modal__header">
+											<h2 class="modal__title" id="passport-discard-title">Закрыть без сохранения?</h2>
+										</div>
+										<div class="modal__body">
+											<div class="modal__content">
+												<p class="modal__text" id="passport-discard-text">Изменения в окне не сохранятся.</p>
 												<div class="modal__actions">
-													<button class="btn btn--error btn--l" type="button" data-equip-delete-confirm="">
-														<span class="btn__text">Удалить</span>
+													<button class="btn btn--general btn--l" type="button" data-modal-discard-confirm="">
+														<span class="btn__text">Закрыть</span>
 													</button>
 													<button class="btn btn--light btn--l" type="button" autofocus="" data-modal-close="">
-														<span class="btn__text">Отмена</span>
+														<span class="btn__text">Вернуться</span>
 													</button>
 												</div>
 											</div>
 										</div>
 									</div>
 								</dialog>
-							</section>
+							</div>
 						</div>
 					</div>
 				</div>
