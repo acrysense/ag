@@ -51,7 +51,7 @@
 	],
 	"seoDefaults": {
 		"title": "AG",
-		"description": "Стартовый проект на Vite: быстрый и гибкий старт.",
+		"description": "Личный кабинет корпоративного сайта холдинга «Аптека групп».",
 		"ogImage": "",
 		"twitterCard": "summary_large_image"
 	},
