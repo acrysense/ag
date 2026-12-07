@@ -19,11 +19,13 @@
 
         <div class="energy-reading__grid">
             <div class="energy-reading__cell" data-er-field="pharmacy">
-                {{> components/Select/Select props=(obj label="Аптека" name="pharmacy" id="energy-reading-pharmacy" search=true searchPlaceholder="Найти аптеку" sheetTitle="Аптека" options=props.pharmacies) }}
+                <span class="energy-reading__label" id="energy-reading-pharmacy-label">Аптека</span>
+                {{> components/Select/Select props=(obj labelledby="energy-reading-pharmacy-label" name="pharmacy" id="energy-reading-pharmacy" search=true searchPlaceholder="Найти аптеку" sheetTitle="Аптека" options=props.pharmacies) }}
                 <span class="energy-reading__error" id="energy-reading-pharmacy-error" data-er-error hidden></span>
             </div>
             <div class="energy-reading__cell" data-er-field="meter">
-                {{> components/Select/Select props=(obj label="Прибор учёта" name="meter" id="energy-reading-meter" sheetTitle="Прибор учёта" options=props.meters) }}
+                <span class="energy-reading__label" id="energy-reading-meter-label">Прибор учёта</span>
+                {{> components/Select/Select props=(obj labelledby="energy-reading-meter-label" name="meter" id="energy-reading-meter" sheetTitle="Прибор учёта" options=props.meters) }}
                 <span class="energy-reading__error" id="energy-reading-meter-error" data-er-error hidden></span>
             </div>
             <div class="energy-reading__cell" data-er-field="period">
