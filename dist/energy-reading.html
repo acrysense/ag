@@ -170,8 +170,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="Снятие показаний — энергопотребление — CRM" />
 		<meta name="twitter:description" content="Личный кабинет корпоративного сайта холдинга «Аптека групп»." />
-		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-DUEciDiP.js"></script>
-		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CVnJK_TC.css" />
+		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-KLSOGp25.js"></script>
+		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CspJuiHy.css" />
 	</head>
 	<body class="bg-light">
 		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
@@ -893,10 +893,7 @@
 							<section class="energy-reading" aria-labelledby="energy-reading-title">
 								<div class="energy-reading__head">
 									<h1 class="energy-reading__title" id="energy-reading-title">Снятие показаний прибора учёта</h1>
-									<p class="energy-reading__text">
-										Показания за месяц вносятся с 25 по 31 число. Концепт: форма проверяет поля и считает расход, но данные никуда
-										не отправляет.
-									</p>
+									<p class="energy-reading__text">Показания за месяц вносятся с 25 по 31 число.</p>
 								</div>
 
 								<form
@@ -914,6 +911,7 @@
 
 									<div class="energy-reading__grid">
 										<div class="energy-reading__cell" data-er-field="pharmacy">
+											<span class="energy-reading__label" id="energy-reading-pharmacy-label">Аптека</span>
 											<div
 												class="select"
 												data-module="Select"
@@ -921,11 +919,16 @@
 												data-select-search
 												data-select-search-placeholder="Найти аптеку"
 												data-select-sheet-title="Аптека"
+												data-select-labelledby="energy-reading-pharmacy-label"
 											>
 												<label class="select__field">
-													<span class="select__label">Аптека</span>
 													<span class="select__value" aria-hidden="true" data-select-value>Аптека № 14</span>
-													<select class="select__control" name="pharmacy" id="energy-reading-pharmacy">
+													<select
+														class="select__control"
+														name="pharmacy"
+														id="energy-reading-pharmacy"
+														aria-labelledby="energy-reading-pharmacy-label"
+													>
 														<option value="">Выберите аптеку</option>
 														<option value="1">Аптека № 1</option>
 														<option value="2">Аптека № 2</option>
@@ -1038,13 +1041,24 @@
 											<span class="energy-reading__error" id="energy-reading-pharmacy-error" data-er-error hidden></span>
 										</div>
 										<div class="energy-reading__cell" data-er-field="meter">
-											<div class="select" data-module="Select" data-path="components" data-select-sheet-title="Прибор учёта">
+											<span class="energy-reading__label" id="energy-reading-meter-label">Прибор учёта</span>
+											<div
+												class="select"
+												data-module="Select"
+												data-path="components"
+												data-select-sheet-title="Прибор учёта"
+												data-select-labelledby="energy-reading-meter-label"
+											>
 												<label class="select__field">
-													<span class="select__label">Прибор учёта</span>
 													<span class="select__value" aria-hidden="true" data-select-value>
 														Энергомера СЕ318BY, № 80056742 · коммерческий
 													</span>
-													<select class="select__control" name="meter" id="energy-reading-meter">
+													<select
+														class="select__control"
+														name="meter"
+														id="energy-reading-meter"
+														aria-labelledby="energy-reading-meter-label"
+													>
 														<option value="80056742" selected>Энергомера СЕ318BY, № 80056742 · коммерческий</option>
 													</select>
 													<svg class="icon select__icon" aria-hidden="true" focusable="false">
@@ -1136,7 +1150,7 @@
 														type="text"
 														id="energy-reading-usage"
 														name="usage"
-														placeholder="или введите расход"
+														placeholder="Посчитается сам"
 														autocomplete="off"
 														inputmode="decimal"
 														data-er-usage=""
@@ -1162,7 +1176,7 @@
 											/>
 											<span class="btn btn--light btn--m"><span class="btn__text">Прикрепить фото</span></span>
 											<span class="energy-reading__file-name" id="energy-reading-photo-name" data-er-photo-name>
-												Не выбрано · JPG, PNG, HEIC до 10 МБ
+												JPG, PNG или HEIC, до 10 МБ
 											</span>
 										</label>
 										<span class="energy-reading__error" id="energy-reading-photo-error" data-er-error hidden></span>

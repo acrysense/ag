@@ -170,8 +170,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="Паспорт аптеки № 14 — энергопотребление — CRM" />
 		<meta name="twitter:description" content="Личный кабинет корпоративного сайта холдинга «Аптека групп»." />
-		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-DUEciDiP.js"></script>
-		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CVnJK_TC.css" />
+		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-KLSOGp25.js"></script>
+		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CspJuiHy.css" />
 	</head>
 	<body class="bg-light">
 		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
@@ -893,9 +893,8 @@
 									<h1 class="energy-passport__title" id="energy-passport-title">Паспорт аптеки</h1>
 									<p class="energy-passport__subtitle">Аптека № 14 · Минск, ул. Лобанка, 109, пом. 2Н</p>
 									<p class="energy-passport__text">
-										Из паспорта считается норма. Заполняет инженер: один раз — всё оборудование, потом — замены и вывод из работы.
-										Расход по месяцам вносится в форме «Внести показания». Концепт: правки видны только на этой странице и никуда
-										не отправляются.
+										По паспорту считается норма. Инженер один раз вносит всё оборудование, дальше отмечает замены и вывод из
+										работы. Расход за месяц вносится в форме «Внести показания».
 									</p>
 								</section>
 
@@ -989,8 +988,8 @@
 										</button>
 									</div>
 									<p class="energy-passport__hint">
-										Мощность — по паспорту прибора. Заменили лампу или холодильник — «Заменить»: замена попадёт в историю строки.
-										Убрали совсем — «Вывести»: оборудование останется в выведенном, нормы прошлых месяцев не изменятся.
+										Мощность берите из паспорта прибора. Если оборудование поменяли, нажмите «Заменить», замена сохранится в
+										истории. Если убрали совсем, нажмите «Вывести», нормы прошлых месяцев не изменятся.
 									</p>
 									<div class="energy-equip">
 										<div class="energy-equip__header" aria-hidden="true">
@@ -2349,7 +2348,7 @@
 														<span class="field__error" aria-hidden="true">Ошибка ввода</span>
 													</div>
 													<p class="energy-passport-modal__note">
-														Оборудование перейдёт в выведенное: с этой даты не входит в норму, история сохраняется.
+														С этой даты оборудование не входит в норму. Строка и история замен останутся в выведенном.
 													</p>
 													<p class="energy-passport-modal__error" data-passport-form-error role="alert" hidden></p>
 													<div class="modal__actions">
@@ -2379,8 +2378,8 @@
 										<div class="modal__body">
 											<div class="modal__content">
 												<p class="modal__text" id="equip-delete-text">
-													Строка и её история удаляются полностью — для оборудования, добавленного по ошибке. Чтобы сохранить
-													историю, выведите оборудование из работы.
+													Строка удалится вместе с историей. Так удаляют оборудование, добавленное по ошибке. Чтобы история осталась,
+													выведите его из работы.
 												</p>
 												<form class="energy-passport-modal" action="#" method="post" novalidate data-passport-form="delete">
 													<input type="hidden" name="sessid" value="demo-sessid" />
