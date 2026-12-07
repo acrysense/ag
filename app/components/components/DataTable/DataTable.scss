@@ -616,6 +616,11 @@
                     line-height: 1.57142857143;
                     color: $color-black;
                 }
+                // Итог есть не у каждой колонки — пустая ячейка в карточке осталась бы
+                // одной подписью без значения
+                .data-table__td:empty {
+                    display: none;
+                }
             }
             // `card: false` columns are table-view only — a wide table keeps a short
             // summary in the card instead of listing every column
