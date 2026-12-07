@@ -2,16 +2,13 @@
 	Паспорт аптеки — выведенное оборудование: хранится для истории (норма прошлых месяцев не
 	меняется, старое можно сравнить с новым). Название, мощность × кол-во × часы, когда было
 	в работе, причина вывода, число замен. «Удалить» — только администратор.
-	props: id, name, power, qty, hours, fromText, toText, to (дата вывода, ГГГГ-ММ-ДД), reason, replacements, admin.
+	props: id, name, power, qty, hours, fromText, toText, reason, replacements, admin.
 --}}
-<li class="energy-equip__off" data-equip-off-row data-equip-id="{{props.id}}">
-    <input type="hidden" name="off[{{props.id}}][id]" value="{{props.id}}" />
-    {{#if props.to}}<input type="hidden" name="off[{{props.id}}][to]" value="{{props.to}}" />{{/if}}
-    {{#if props.reason}}<input type="hidden" name="off[{{props.id}}][reason]" value="{{props.reason}}" />{{/if}}
+<li class="energy-equip__off" data-equip-off-row data-equip-id="{{props.id}}" data-name="{{props.name}}">
     <div class="energy-equip__off-main">
-        <span class="energy-equip__off-name" data-equip-off-name>{{props.name}}</span>
+        <span class="energy-equip__off-name">{{props.name}}</span>
         <span class="energy-equip__off-meta">{{props.power}} кВт × {{props.qty}} шт. × {{props.hours}} ч · в работе {{#if props.fromText}}{{props.fromText}} – {{/if}}{{props.toText}}</span>
-        {{#if props.reason}}<span class="energy-equip__off-meta">{{props.reason}}{{#if props.replacements}} · замен: {{props.replacements}}{{/if}}</span>{{/if}}
+        {{#if (or props.reason props.replacements)}}<span class="energy-equip__off-meta">{{props.reason}}{{#if (and props.reason props.replacements)}} · {{/if}}{{#if props.replacements}}замен: {{props.replacements}}{{/if}}</span>{{/if}}
     </div>
     {{#if props.admin}}<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>Удалить</button>{{/if}}
 </li>

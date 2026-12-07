@@ -1,17 +1,29 @@
 @use "@/assets/styles/site/mixins" as *;
 @use "@/assets/styles/site/vars" as *;
 
-// Паспорт аптеки (концепт, без макета) — как форма «Снятие показаний»: с 1024 белая карточка,
-// поля 20; группы через 32, название группы M/500, поля в 2 колонки с 768 и в 3 с 1280.
-// Оборудование: до 1280 каждая строка — карточка BG.Soft (поля с подписями, 2 колонки, внизу
-// действия); с 1280 — таблица: шапка S/400 Dark-grey, подписи полей скрыты, черта между строками.
-// Действия строки — текстовые кнопки S/400 Main Blue (наведение Blue.Hover), «Удалить» — Red.
+// Паспорт аптеки (концепт, без макета) — просмотр. Карточки как у остальных страниц
+// энергопотребления: с 1024 белая карточка, поля 20, рамка и тень; между карточками 20.
+// Шапка карточки: название H4 (рядом число строк Dark-grey), справа светлая кнопка S.
+// «Аптека» и «Прибор учёта» — рядом с 1280; строки «подпись — значение»: подпись S/400 Dark-grey,
+// значение M/400, черта Block.Border между строками.
+// Оборудование: до 1024 каждая строка — карточка BG.Soft (название, примечание, значения
+// с подписями в 2 колонки, внизу действия); с 1024 — таблица: шапка S/400 Dark-grey, числа
+// справа, действия строки — под названием. Действия — текстовые кнопки S/400 Main Blue
+// (наведение Blue.Hover), «Удалить» — Red.
 @layer components {
 	.energy-passport {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
 		min-width: 0;
+	}
+
+	.energy-passport__card {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+		padding-block: 16px;
 		background: palette("white");
 		border-radius: $radius-content-block;
 
@@ -23,8 +35,6 @@
 	}
 
 	.energy-passport__head {
-		display: flex;
-		flex-direction: column;
 		gap: 8px;
 	}
 
@@ -48,106 +58,119 @@
 
 	.energy-passport__text,
 	.energy-passport__hint {
-		@include text("m-400");
+		@include text("s-400");
 
 		margin: 0;
 		color: palette("dark-grey-txt");
 	}
 
-	.energy-passport__hint {
-		@include text("s-400");
+	.energy-passport__pair {
+		display: grid;
+		gap: 20px;
 
-		margin-bottom: 16px;
+		@include up(wide) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
-	.energy-passport__form {
+	.energy-passport__card-head {
 		display: flex;
-		flex-direction: column;
-		gap: 32px;
-		min-width: 0;
+		gap: 12px;
+		align-items: center;
+		justify-content: space-between;
 	}
 
-	.energy-passport__group {
-		min-width: 0;
+	.energy-passport__card-title {
+		@include text("h4");
+
 		margin: 0;
-		padding: 0;
-		border: 0;
-	}
-
-	.energy-passport__legend {
-		@include text("m-500");
-
-		margin-bottom: 12px;
-		padding: 0;
 		color: palette("black-txt");
 	}
 
-	.energy-passport__grid {
+	.energy-passport__count {
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-passport__edit {
+		flex-shrink: 0;
+		width: auto;
+	}
+
+	// --- «подпись — значение» ---
+	.energy-passport__facts {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.energy-passport__fact {
 		display: grid;
-		gap: 16px;
+		grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+		gap: 12px;
+		align-items: baseline;
+		padding-block: 8px;
+		border-bottom: 1px solid palette("block-border");
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+			border-bottom: 0;
+		}
 
 		@include up(tablet) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 16px 20px;
+			grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
 		}
+
+		dt {
+			@include text("s-400");
+
+			color: palette("dark-grey-txt");
+		}
+
+		dd {
+			@include text("m-400");
+
+			margin: 0;
+			overflow-wrap: anywhere;
+			color: palette("black-txt");
+		}
+	}
+
+	// --- оборудование в работе ---
+	// колонки таблицы с 1024: №, оборудование, мощность, кол-во, часы, кВт·ч в сутки; до 1280
+	// числа уже, чтобы названию хватало места
+	.energy-equip {
+		--equip-cols: 20px minmax(0, 1fr) 72px 56px 64px 80px;
 
 		@include up(wide) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			--equip-cols: 24px minmax(0, 1fr) 96px 80px 96px 112px;
 		}
-	}
 
-	// список с подписью внутри поля — в ряду с полями ЛК (подпись сверху 22 + 2) встаёт вровень с ними
-	.energy-passport__cell {
 		display: flex;
 		flex-direction: column;
-		min-width: 0;
-
-		@include up(tablet) {
-			padding-top: 24px;
-		}
-	}
-
-	.energy-passport__form-error {
-		@include text("s-400");
-
-		margin: 0;
-		color: palette("red");
-	}
-
-	.energy-passport__actions {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-
-		@include up(desktop) {
-			flex-direction: row;
-
-			.btn {
-				width: auto;
-			}
-		}
-	}
-
-	// --- оборудование ---
-	.energy-equip {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
 		min-width: 0;
 	}
 
 	.energy-equip__header {
 		display: none;
 
-		@include up(wide) {
+		@include up(desktop) {
 			@include text("s-400");
 
 			display: grid;
 			grid-template-columns: var(--equip-cols);
-			gap: 12px;
+			column-gap: 16px;
+			align-items: end;
 			padding-bottom: 8px;
 			color: palette("dark-grey-txt");
 			border-bottom: 1px solid palette("block-border");
+
+			span:nth-child(n + 3) {
+				text-align: right;
+			}
 		}
 	}
 
@@ -163,29 +186,36 @@
 		&:empty {
 			display: none;
 		}
+	}
 
-		@include up(wide) {
+	.energy-equip__list {
+		@include up(desktop) {
 			gap: 0;
 		}
 	}
 
-	// колонки таблицы с 1280: №, название, мощность, кол-во, часы, всего, примечание, действия
-	.energy-equip {
-		--equip-cols: 24px minmax(180px, 2fr) 96px 80px 88px 96px minmax(120px, 1.2fr) 228px;
-	}
-
 	.energy-equip__row {
 		display: grid;
+		grid-template-areas:
+			"num num"
+			"main main"
+			"power qty"
+			"hours total"
+			"actions actions";
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 12px;
 		padding: 16px;
 		background: palette("bg-soft");
 		border-radius: $radius-inner-block;
 
-		@include up(wide) {
+		@include up(desktop) {
+			grid-template-areas:
+				"num main power qty hours total"
+				"num actions . . . .";
 			grid-template-columns: var(--equip-cols);
-			align-items: center;
-			padding: 8px 0;
+			gap: 4px 16px;
+			align-items: start;
+			padding: 12px 0;
 			background: none;
 			border-bottom: 1px solid palette("block-border");
 			border-radius: 0;
@@ -195,15 +225,15 @@
 	.energy-equip__num {
 		@include text("s-400");
 
-		grid-column: 1 / -1;
+		grid-area: num;
 		color: palette("dark-grey-txt");
 
 		&::before {
 			content: "№ ";
 		}
 
-		@include up(wide) {
-			grid-column: auto;
+		@include up(desktop) {
+			padding-top: 1px;
 
 			&::before {
 				content: none;
@@ -211,61 +241,90 @@
 		}
 	}
 
-	.energy-equip__field--name,
-	.energy-equip__field--note {
-		grid-column: 1 / -1;
+	.energy-equip__main {
+		display: flex;
+		grid-area: main;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
 
-		@include up(wide) {
-			grid-column: auto;
+	.energy-equip__name {
+		@include text("m-500");
+
+		overflow-wrap: anywhere;
+		color: palette("black-txt");
+
+		@include up(desktop) {
+			@include text("m-400");
 		}
 	}
 
-	// с 1280 подписи полей — для скринридера, видна шапка таблицы
-	.energy-equip__row .field__label,
-	.energy-equip__total-label {
-		@include up(wide) {
+	.energy-equip__note {
+		@include text("s-400");
+
+		overflow-wrap: anywhere;
+		color: palette("dark-grey-txt");
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-equip__cell {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+
+		@include up(desktop) {
+			text-align: right;
+		}
+	}
+
+	.energy-equip__cell--power {
+		grid-area: power;
+	}
+
+	.energy-equip__cell--qty {
+		grid-area: qty;
+	}
+
+	.energy-equip__cell--hours {
+		grid-area: hours;
+	}
+
+	.energy-equip__cell--total {
+		grid-area: total;
+	}
+
+	// с 1024 подписи значений — для скринридера, видна шапка таблицы
+	.energy-equip__label {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+
+		@include up(desktop) {
 			@include visually-hidden;
 		}
 	}
 
-	.energy-equip__total {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		justify-content: center;
-		min-width: 0;
-	}
-
-	.energy-equip__total-label {
+	.energy-equip__value {
 		@include text("m-400");
 
-		color: palette("black-h");
+		color: palette("black-txt");
 	}
 
-	.energy-equip__total-value {
-		@include text("m-500");
-
-		display: flex;
-		align-items: center;
-		min-height: 46px;
-		color: palette("black-txt");
-
-		@include up(wide) {
-			min-height: 0;
-		}
+	.energy-equip__cell--total .energy-equip__value {
+		font-weight: 500;
 	}
 
 	.energy-equip__actions {
 		display: flex;
 		flex-wrap: wrap;
-		grid-column: 1 / -1;
-		gap: 8px 16px;
+		grid-area: actions;
+		gap: 4px 16px;
 		align-items: center;
-
-		@include up(wide) {
-			grid-column: auto;
-			gap: 4px 12px;
-		}
 	}
 
 	.energy-equip__action {
@@ -327,23 +386,15 @@
 		}
 	}
 
-	.energy-equip__footer {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-
-		@include up(tablet) {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-		}
-	}
-
 	.energy-equip__sum {
 		@include text("m-400");
 
 		margin: 0;
 		color: palette("dark-grey-txt");
+
+		@include up(desktop) {
+			text-align: right;
+		}
 
 		b {
 			font-weight: 500;
@@ -351,7 +402,7 @@
 		}
 	}
 
-	// выведенное — строки «название, сведения» и справа «Удалить»; серым, это история
+	// --- выведенное: «название, сведения», справа «Удалить» ---
 	.energy-equip__off {
 		display: flex;
 		gap: 12px;
@@ -361,11 +412,20 @@
 		background: palette("bg-soft");
 		border-radius: $radius-inner-block;
 
-		@include up(wide) {
-			padding: 10px 0;
+		@include up(desktop) {
+			padding: 12px 0;
 			background: none;
 			border-bottom: 1px solid palette("block-border");
 			border-radius: 0;
+
+			&:first-child {
+				padding-top: 0;
+			}
+
+			&:last-child {
+				padding-bottom: 0;
+				border-bottom: 0;
+			}
 		}
 	}
 
@@ -379,7 +439,7 @@
 	.energy-equip__off-name {
 		@include text("m-400");
 
-		color: palette("dark-grey-txt");
+		color: palette("black-txt");
 	}
 
 	.energy-equip__off-meta {
@@ -388,21 +448,21 @@
 		color: palette("dark-grey-txt");
 	}
 
-	// --- окна замены и вывода ---
-	.energy-equip-modal {
+	// --- окна ---
+	.energy-passport-modal {
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
 	}
 
-	.energy-equip-modal__name {
+	.energy-passport-modal__name {
 		@include text("m-500");
 
 		margin: 0;
 		color: palette("black-txt");
 	}
 
-	.energy-equip-modal__grid {
+	.energy-passport-modal__grid {
 		display: grid;
 		gap: 16px;
 
@@ -411,15 +471,41 @@
 		}
 	}
 
-	.energy-equip-modal__note,
-	.energy-equip-modal__empty {
+	.energy-passport-modal__grid--three {
+		@include up(tablet) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.energy-passport-modal__total,
+	.energy-passport-modal__note {
 		@include text("s-400");
 
 		margin: 0;
 		color: palette("dark-grey-txt");
+
+		&[hidden] {
+			display: none;
+		}
 	}
 
-	.energy-equip-modal__history {
+	.energy-passport-modal__total b {
+		font-weight: 500;
+		color: palette("black-txt");
+	}
+
+	.energy-passport-modal__error {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("red");
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-passport-modal__history {
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -427,14 +513,14 @@
 		border-top: 1px solid palette("block-border");
 	}
 
-	.energy-equip-modal__subtitle {
+	.energy-passport-modal__subtitle {
 		@include text("m-500");
 
 		margin: 0;
 		color: palette("black-txt");
 	}
 
-	.energy-equip-modal__list {
+	.energy-passport-modal__list {
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -447,7 +533,7 @@
 		}
 	}
 
-	.energy-equip-modal__item {
+	.energy-passport-modal__item {
 		@include text("s-400");
 
 		display: grid;
@@ -456,12 +542,12 @@
 		color: palette("black-txt");
 	}
 
-	.energy-equip-modal__date,
-	.energy-equip-modal__comment {
+	.energy-passport-modal__date,
+	.energy-passport-modal__comment {
 		color: palette("dark-grey-txt");
 	}
 
-	.energy-equip-modal__comment {
+	.energy-passport-modal__comment {
 		grid-column: 2;
 	}
 }
