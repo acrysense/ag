@@ -170,8 +170,8 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="Аптека № 14 — энергопотребление — CRM" />
 		<meta name="twitter:description" content="Стартовый проект на Vite: быстрый и гибкий старт." />
-		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-C-H0yxz1.js"></script>
-		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-C7P27B2z.css" />
+		<script type="module" crossorigin src="/bitrix/templates/auth/assets/js/app-zglohX-u.js"></script>
+		<link rel="stylesheet" crossorigin href="/bitrix/templates/auth/assets/css/app-CHpy7OJs.css" />
 	</head>
 	<body class="bg-light">
 		<div class="app-loader" data-app-loader aria-hidden="true"><span class="app-loader__spinner"></span></div>
@@ -890,12 +890,19 @@
 							<section class="energy-summary" aria-labelledby="energy-summary-title">
 								<div class="energy-summary__head">
 									<h1 class="energy-summary__title" id="energy-summary-title">Аптека № 14</h1>
-									<span class="energy-summary__period">Июнь – август 2026</span>
-									<a class="btn btn--general btn--m energy-summary__action" href="/energy-reading.html">
-										<span class="btn__text">Внести показания</span>
-									</a>
+									<span class="energy-summary__period" data-energy-period-label aria-live="polite">Июнь – август 2026</span>
+									<div class="energy-summary__actions">
+										<a class="btn btn--light btn--m energy-summary__action" href="/energy-passport.html">
+											<span class="btn__text">Паспорт аптеки</span>
+										</a>
+
+										<a class="btn btn--general btn--m energy-summary__action" href="/energy-reading.html">
+											<span class="btn__text">Внести показания</span>
+										</a>
+									</div>
 								</div>
 								<p class="energy-summary__text">Минск, ул. Лобанка, 109, пом. 2Н · жилой дом · 99,9 м² · 09.00–21.00</p>
+
 								<ul class="energy-summary__items" role="list">
 									<li class="energy-summary__item">
 										<span class="energy-summary__label">Норма</span>
@@ -955,40 +962,83 @@
 										</script>
 									</div>
 								</section>
-								<section class="energy-facts" aria-labelledby="energy-facts-title">
-									<h2 class="energy-facts__title" id="energy-facts-title">Прибор учёта и аренда</h2>
-									<dl class="energy-facts__list">
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Прибор учёта</dt>
-											<dd class="energy-facts__value">Энергомера СЕ318BY, № 80056742</dd>
+								<section class="energy-seasons" aria-labelledby="energy-seasons-title">
+									<div class="energy-seasons__head">
+										<h2 class="energy-seasons__title" id="energy-seasons-title">Лето и зима</h2>
+										<p class="energy-seasons__text">По месяцам в таблице ниже.</p>
+									</div>
+									<div class="energy-seasons__body">
+										<div class="chart energy-seasons__chart" data-module="Chart" data-path="components" data-chart="donut">
+											<div data-chart-canvas aria-hidden="true"></div>
+											<script type="application/json" data-chart-config>
+												{
+													"series": [1411, 1240],
+													"labels": ["Лето", "Зима"],
+													"colors": ["gold", "blue"],
+													"unit": "кВт·ч",
+													"height": 200
+												}
+											</script>
+											<div class="energy-seasons__center" aria-hidden="true">
+												<span class="energy-seasons__center-label">Всего</span>
+												<span class="energy-seasons__center-value">2 651 кВт·ч</span>
+											</div>
 										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Пломба</dt>
-											<dd class="energy-facts__value">2961385</dd>
-										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Поверка</dt>
-											<dd class="energy-facts__value">2021 III — следующая 2029 III</dd>
-										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Тип учёта</dt>
-											<dd class="energy-facts__value">Коммерческий</dd>
-										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Лимит на месяц</dt>
-											<dd class="energy-facts__value">750 кВт·ч</dd>
-										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Договор аренды</dt>
-											<dd class="energy-facts__value">№ 3 от 10.12.2015</dd>
-										</div>
-										<div class="energy-facts__row">
-											<dt class="energy-facts__label">Арендодатель</dt>
-											<dd class="energy-facts__value">ИП Будович В.И.</dd>
-										</div>
-									</dl>
+										<ul class="energy-seasons__legend" role="list">
+											<li class="energy-seasons__item">
+												<span class="energy-seasons__dot energy-seasons__dot--gold" aria-hidden="true"></span>
+												<span class="energy-seasons__label">Лето</span>
+												<span class="energy-seasons__value">
+													1 411 кВт·ч
+													<span class="energy-seasons__percent">53 %</span>
+												</span>
+											</li>
+											<li class="energy-seasons__item">
+												<span class="energy-seasons__dot energy-seasons__dot--blue" aria-hidden="true"></span>
+												<span class="energy-seasons__label">Зима</span>
+												<span class="energy-seasons__value">
+													1 240 кВт·ч
+													<span class="energy-seasons__percent">47 %</span>
+												</span>
+											</li>
+										</ul>
+									</div>
+									<p class="energy-seasons__caption">Зима — октябрь – март (отопительный сезон), лето — апрель – сентябрь.</p>
 								</section>
 							</div>
+							<section class="energy-facts" aria-labelledby="energy-facts-title">
+								<h2 class="energy-facts__title" id="energy-facts-title">Прибор учёта и аренда</h2>
+								<dl class="energy-facts__list">
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Прибор учёта</dt>
+										<dd class="energy-facts__value">Энергомера СЕ318BY, № 80056742</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Пломба</dt>
+										<dd class="energy-facts__value">2961385</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Поверка</dt>
+										<dd class="energy-facts__value">2021 III — следующая 2029 III</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Тип учёта</dt>
+										<dd class="energy-facts__value">Коммерческий</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Лимит на месяц</dt>
+										<dd class="energy-facts__value">750 кВт·ч</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Договор аренды</dt>
+										<dd class="energy-facts__value">№ 3 от 10.12.2015</dd>
+									</div>
+									<div class="energy-facts__row">
+										<dt class="energy-facts__label">Арендодатель</dt>
+										<dd class="energy-facts__value">ИП Будович В.И.</dd>
+									</div>
+								</dl>
+							</section>
 
 							<section class="data-panel energy-page__table" data-data-table data-module="DataTable" data-path="components">
 								<div class="data-panel__header">
