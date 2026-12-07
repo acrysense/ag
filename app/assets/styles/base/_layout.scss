@@ -6,10 +6,14 @@
 		overflow: hidden;
 	}
 
+	// overflow: hidden — у body из reset overflow-x: hidden, значит overflow-y: auto; пока html
+	// заблокирован, body сам становится прокручиваемым, у него появлялась своя полоса и страница
+	// уезжала влево ещё на её ширину поверх компенсации из scroll-lock
 	body.is-locked {
 		position: fixed;
 		inset: 0;
 		width: 100%;
+		overflow: hidden;
 	}
 
 	.bg-light {
