@@ -41,7 +41,7 @@
             <div class="energy-reading__grid energy-reading__grid--three">
                 {{> components/Field/Field props=(obj label="Предыдущее показание" id="energy-reading-previous" name="previous" value=props.previous.text readonly=true help=props.previous.date) }}
                 {{> components/Field/Field props=(obj label="Текущее показание" id="energy-reading-current" name="current" inputmode="decimal" autocomplete="off" attrs=(obj data-er-current="") ) }}
-                {{> components/Field/Field props=(obj label="Расход за период" id="energy-reading-usage" name="usage" inputmode="decimal" autocomplete="off" placeholder="или введите расход" help=props.limitText class="energy-reading__usage" attrs=(obj data-er-usage="") ) }}
+                {{> components/Field/Field props=(obj label="Расход за период" id="energy-reading-usage" name="usage" inputmode="decimal" autocomplete="off" placeholder="Посчитается сам" help=props.limitText class="energy-reading__usage" attrs=(obj data-er-usage="") ) }}
             </div>
         </fieldset>
 
@@ -50,7 +50,7 @@
             <label class="energy-reading__file">
                 <input class="visually-hidden" type="file" name="photo" accept="image/jpeg,image/png,image/heic" aria-labelledby="energy-reading-photo-label" aria-describedby="energy-reading-photo-name" data-er-photo />
                 <span class="btn btn--light btn--m"><span class="btn__text">Прикрепить фото</span></span>
-                <span class="energy-reading__file-name" id="energy-reading-photo-name" data-er-photo-name>Не выбрано · JPG, PNG, HEIC до 10 МБ</span>
+                <span class="energy-reading__file-name" id="energy-reading-photo-name" data-er-photo-name>JPG, PNG или HEIC, до 10 МБ</span>
             </label>
             <span class="energy-reading__error" id="energy-reading-photo-error" data-er-error hidden></span>
         </div>
