@@ -1,18 +1,26 @@
 {{!--
 	Энергопотребление — шапка обзора: заголовок, период, описание, итоговые цифры за период и пометка.
 	props: title, period, text, note, items [{ label, value, unit, text, tone — green / yellow / red }],
-	action { text, url } — кнопка справа от заголовка («Внести показания»).
+	action { text, url } — кнопка справа от заголовка («Внести показания»), secondary { text, url } —
+	вторая кнопка («Паспорт аптеки»), filter — фильтр периода (sections/energy/EnergyPeriod),
+	live — плитки считает скрипт страницы (обзор): список выводится пустым.
 	Концепт: макета нет, собрано из общих частей ЛК и сайта.
 --}}
 <section class="energy-summary" aria-labelledby="energy-summary-title">
     <div class="energy-summary__head">
         <h1 class="energy-summary__title" id="energy-summary-title">{{props.title}}</h1>
-        {{#if props.period}}<span class="energy-summary__period">{{props.period}}</span>{{/if}}
-        {{#if props.action}}{{> components/SiteButton/SiteButton props=(obj text=props.action.text href=props.action.url variant="general" size="m" class="energy-summary__action") }}{{/if}}
+        {{#if props.period}}<span class="energy-summary__period" data-energy-period-label aria-live="polite">{{props.period}}</span>{{/if}}
+        {{#if (or props.action props.secondary)}}
+            <div class="energy-summary__actions">
+                {{#if props.secondary}}{{> components/SiteButton/SiteButton props=(obj text=props.secondary.text href=props.secondary.url variant="light" size="m" class="energy-summary__action") }}{{/if}}
+                {{#if props.action}}{{> components/SiteButton/SiteButton props=(obj text=props.action.text href=props.action.url variant="general" size="m" class="energy-summary__action") }}{{/if}}
+            </div>
+        {{/if}}
     </div>
     {{#if props.text}}<p class="energy-summary__text">{{props.text}}</p>{{/if}}
-    {{#if props.items.length}}
-        <ul class="energy-summary__items" role="list">
+    {{#if props.filter}}{{> sections/energy/EnergyPeriod/EnergyPeriod props=props.filter }}{{/if}}
+    {{#if (or props.items.length props.live)}}
+        <ul class="energy-summary__items" role="list" {{#if props.live}}data-energy-tiles{{/if}}>
             {{#each props.items}}
                 <li class="energy-summary__item">
                     <span class="energy-summary__label">{{label}}</span>

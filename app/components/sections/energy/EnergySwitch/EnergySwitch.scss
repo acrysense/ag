@@ -1,0 +1,72 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Переключатель-«таблетки» (концепт, без макета) — как вкладки «Визитов»: подложка BG.Main,
+// поля 2, скругление InnerBlock; выбранный вариант — Main Blue с белым текстом и лёгкой тенью.
+// Невыбранный — текст Dark-grey, наведение и фокус с клавиатуры — Blue.TXT. До 768 — во всю
+// ширину, варианты делят её поровну.
+@layer components {
+	.energy-switch {
+		display: flex;
+		gap: 0;
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+		padding: 2px;
+		background: palette("bg-main");
+		border: 0;
+		border-radius: $radius-inner-block;
+
+		@include up(tablet) {
+			width: fit-content;
+		}
+	}
+
+	.energy-switch__item {
+		display: flex;
+		flex: 1 1 0;
+		min-width: 0;
+
+		@include up(tablet) {
+			flex: 0 0 auto;
+		}
+	}
+
+	.energy-switch__text {
+		@include text("s-400");
+
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		justify-content: center;
+		min-height: 36px;
+		padding-inline: 12px;
+		color: palette("dark-grey-txt");
+		white-space: nowrap;
+		cursor: pointer;
+		border-radius: $radius-inner-block;
+		transition: color $transition-default;
+
+		@include up(tablet) {
+			padding-inline: 16px;
+		}
+	}
+
+	.energy-switch__input:not(:checked) + .energy-switch__text:hover,
+	.energy-switch__input:not(:checked):focus-visible + .energy-switch__text {
+		color: palette("blue-txt");
+	}
+
+	.energy-switch__input:checked + .energy-switch__text {
+		color: palette("white");
+		cursor: default;
+		background: palette("main-blue");
+		box-shadow: 0 1px 1px rgb(0 0 0 / 10%);
+	}
+
+	// выбранный вариант с клавиатуры — тонкая рамка внутри, как у текущих пунктов
+	.energy-switch__input:checked:focus-visible + .energy-switch__text {
+		outline: 2px solid palette("white");
+		outline-offset: -4px;
+	}
+}

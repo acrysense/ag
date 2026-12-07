@@ -18,8 +18,9 @@
 							{{> sections/energy/EnergySummary/EnergySummary props=data.summary }}
 							<div class="energy-page__row">
 								{{> sections/energy/EnergyChart/EnergyChart props=data.chart }}
-								{{> sections/energy/EnergyFacts/EnergyFacts props=data.facts }}
+								{{> sections/energy/EnergySeasons/EnergySeasons props=data.seasons }}
 							</div>
+							{{> sections/energy/EnergyFacts/EnergyFacts props=data.facts }}
 
 							<section class="data-panel energy-page__table" data-data-table data-module="DataTable" data-path="components">
 								<div class="data-panel__header">

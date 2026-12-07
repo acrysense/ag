@@ -1,0 +1,40 @@
+{{!--
+	Энергопотребление — аптеки за период: таблица или карта (переключатель в шапке панели).
+	Таблица — components/DataTable (JSON-режим), строка ведёт в карточку аптеки. Карта —
+	OpenStreetMap (Leaflet, загружается только при первом открытии карты): фильтр по городу
+	(по умолчанию Минск), точки по отношению факта к норме — зелёная до 1,3, жёлтая 1,3–1,8,
+	красная больше 1,8; клик или Enter по точке — окно со строкой таблицы и ссылкой на карточку.
+	Строки таблицы и точки выводит скрипт обзора (sections/energy/EnergyOverview) за выбранный
+	период. У каждой аптеки нужны координаты (lat, lng) и город.
+	props: title, exportUrl, cities [{ value, text, selected }].
+--}}
+<section class="data-panel energy-page__table energy-places" aria-labelledby="energy-places-title">
+    <div class="data-panel__header energy-places__header">
+        <h2 class="data-panel__title" id="energy-places-title">{{props.title}}</h2>
+        {{> sections/energy/EnergySwitch/EnergySwitch props=(obj name="view" legend="Вид" class="energy-places__switch" options=(arr (obj value="table" text="Таблица" checked=true) (obj value="map" text="Карта"))) }}
+        <a href="{{default props.exportUrl '/'}}" class="data-panel__export energy-places__export" data-energy-export>
+            <svg class="data-panel__export-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="{{@root.sprite}}#icon-download"></use></svg>
+            <span class="data-panel__export-full">Экспорт в Excel</span>
+            <span class="data-panel__export-short">Excel</span>
+        </a>
+    </div>
+
+    <div class="energy-places__view" data-energy-view="table">
+        {{!-- Таблицу целиком (с данными в script[data-table-data]) подставляет скрипт обзора при каждой смене периода --}}
+        <div class="energy-places__table" data-energy-table></div>
+    </div>
+
+    <div class="energy-places__view energy-places__map-view" data-energy-view="map" hidden>
+        <div class="energy-places__toolbar">
+            {{> components/Select/Select props=(obj label="Город" name="city" id="energy-places-city" sheetTitle="Город" options=props.cities class="energy-places__city") }}
+            <ul class="energy-places__legend" role="list" aria-label="Отношение факта к норме">
+                <li class="energy-places__legend-item"><span class="energy-places__dot energy-places__dot--green" aria-hidden="true"></span>до 1,3 <span data-energy-legend="green"></span></li>
+                <li class="energy-places__legend-item"><span class="energy-places__dot energy-places__dot--yellow" aria-hidden="true"></span>1,3–1,8 <span data-energy-legend="yellow"></span></li>
+                <li class="energy-places__legend-item"><span class="energy-places__dot energy-places__dot--red" aria-hidden="true"></span>больше 1,8 <span data-energy-legend="red"></span></li>
+            </ul>
+        </div>
+        <div class="energy-places__map" data-energy-map>
+            <p class="energy-places__map-status" data-energy-map-status>Загрузка карты…</p>
+        </div>
+    </div>
+</section>

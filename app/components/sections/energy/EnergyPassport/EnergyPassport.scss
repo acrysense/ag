@@ -1,0 +1,467 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Паспорт аптеки (концепт, без макета) — как форма «Снятие показаний»: с 1024 белая карточка,
+// поля 20; группы через 32, название группы M/500, поля в 2 колонки с 768 и в 3 с 1280.
+// Оборудование: до 1280 каждая строка — карточка BG.Soft (поля с подписями, 2 колонки, внизу
+// действия); с 1280 — таблица: шапка S/400 Dark-grey, подписи полей скрыты, черта между строками.
+// Действия строки — текстовые кнопки S/400 Main Blue (наведение Blue.Hover), «Удалить» — Red.
+@layer components {
+	.energy-passport {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		min-width: 0;
+		background: palette("white");
+		border-radius: $radius-content-block;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-passport__head {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.energy-passport__title {
+		@include text("h1-360");
+
+		margin: 0;
+		color: palette("black-txt");
+
+		@include up(desktop) {
+			@include text("h1");
+		}
+	}
+
+	.energy-passport__subtitle {
+		@include text("m-500");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-passport__text,
+	.energy-passport__hint {
+		@include text("m-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-passport__hint {
+		@include text("s-400");
+
+		margin-bottom: 16px;
+	}
+
+	.energy-passport__form {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		min-width: 0;
+	}
+
+	.energy-passport__group {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.energy-passport__legend {
+		@include text("m-500");
+
+		margin-bottom: 12px;
+		padding: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-passport__grid {
+		display: grid;
+		gap: 16px;
+
+		@include up(tablet) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px 20px;
+		}
+
+		@include up(wide) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	// список с подписью внутри поля — в ряду с полями ЛК (подпись сверху 22 + 2) встаёт вровень с ними
+	.energy-passport__cell {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+
+		@include up(tablet) {
+			padding-top: 24px;
+		}
+	}
+
+	.energy-passport__form-error {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("red");
+	}
+
+	.energy-passport__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+
+		@include up(desktop) {
+			flex-direction: row;
+
+			.btn {
+				width: auto;
+			}
+		}
+	}
+
+	// --- оборудование ---
+	.energy-equip {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	.energy-equip__header {
+		display: none;
+
+		@include up(wide) {
+			@include text("s-400");
+
+			display: grid;
+			grid-template-columns: var(--equip-cols);
+			gap: 12px;
+			padding-bottom: 8px;
+			color: palette("dark-grey-txt");
+			border-bottom: 1px solid palette("block-border");
+		}
+	}
+
+	.energy-equip__list,
+	.energy-equip__offs {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&:empty {
+			display: none;
+		}
+
+		@include up(wide) {
+			gap: 0;
+		}
+	}
+
+	// колонки таблицы с 1280: №, название, мощность, кол-во, часы, всего, примечание, действия
+	.energy-equip {
+		--equip-cols: 24px minmax(180px, 2fr) 96px 80px 88px 96px minmax(120px, 1.2fr) 228px;
+	}
+
+	.energy-equip__row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+		padding: 16px;
+		background: palette("bg-soft");
+		border-radius: $radius-inner-block;
+
+		@include up(wide) {
+			grid-template-columns: var(--equip-cols);
+			align-items: center;
+			padding: 8px 0;
+			background: none;
+			border-bottom: 1px solid palette("block-border");
+			border-radius: 0;
+		}
+	}
+
+	.energy-equip__num {
+		@include text("s-400");
+
+		grid-column: 1 / -1;
+		color: palette("dark-grey-txt");
+
+		&::before {
+			content: "№ ";
+		}
+
+		@include up(wide) {
+			grid-column: auto;
+
+			&::before {
+				content: none;
+			}
+		}
+	}
+
+	.energy-equip__field--name,
+	.energy-equip__field--note {
+		grid-column: 1 / -1;
+
+		@include up(wide) {
+			grid-column: auto;
+		}
+	}
+
+	// с 1280 подписи полей — для скринридера, видна шапка таблицы
+	.energy-equip__row .field__label,
+	.energy-equip__total-label {
+		@include up(wide) {
+			@include visually-hidden;
+		}
+	}
+
+	.energy-equip__total {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		justify-content: center;
+		min-width: 0;
+	}
+
+	.energy-equip__total-label {
+		@include text("m-400");
+
+		color: palette("black-h");
+	}
+
+	.energy-equip__total-value {
+		@include text("m-500");
+
+		display: flex;
+		align-items: center;
+		min-height: 46px;
+		color: palette("black-txt");
+
+		@include up(wide) {
+			min-height: 0;
+		}
+	}
+
+	.energy-equip__actions {
+		display: flex;
+		flex-wrap: wrap;
+		grid-column: 1 / -1;
+		gap: 8px 16px;
+		align-items: center;
+
+		@include up(wide) {
+			grid-column: auto;
+			gap: 4px 12px;
+		}
+	}
+
+	.energy-equip__action {
+		@include text("s-400");
+
+		display: inline-flex;
+		gap: 4px;
+		align-items: center;
+		padding: 0;
+		color: palette("main-blue");
+		cursor: pointer;
+		background: none;
+		border: 0;
+		transition: color $transition-default;
+
+		&:hover,
+		&:focus-visible {
+			color: palette("blue-hover");
+		}
+	}
+
+	.energy-equip__action--danger {
+		color: palette("red");
+
+		&:hover,
+		&:focus-visible {
+			color: palette("black-txt");
+		}
+	}
+
+	// число замен рядом с «Заменить»
+	.energy-equip__badge {
+		@include text("xs-500");
+
+		min-width: 18px;
+		padding: 0 5px;
+		color: palette("main-blue");
+		text-align: center;
+		background: palette("blue-soft");
+		border-radius: 9px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-equip__empty {
+		@include text("s-400");
+
+		margin: 0;
+		padding: 16px;
+		color: palette("dark-grey-txt");
+		text-align: center;
+		background: palette("bg-soft");
+		border-radius: $radius-inner-block;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-equip__footer {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+
+		@include up(tablet) {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+
+	.energy-equip__sum {
+		@include text("m-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+
+		b {
+			font-weight: 500;
+			color: palette("black-txt");
+		}
+	}
+
+	// выведенное — строки «название, сведения» и справа «Удалить»; серым, это история
+	.energy-equip__off {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		justify-content: space-between;
+		padding: 12px 16px;
+		background: palette("bg-soft");
+		border-radius: $radius-inner-block;
+
+		@include up(wide) {
+			padding: 10px 0;
+			background: none;
+			border-bottom: 1px solid palette("block-border");
+			border-radius: 0;
+		}
+	}
+
+	.energy-equip__off-main {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.energy-equip__off-name {
+		@include text("m-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-equip__off-meta {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	// --- окна замены и вывода ---
+	.energy-equip-modal {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.energy-equip-modal__name {
+		@include text("m-500");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-equip-modal__grid {
+		display: grid;
+		gap: 16px;
+
+		@include up(tablet) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.energy-equip-modal__note,
+	.energy-equip-modal__empty {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-equip-modal__history {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding-top: 16px;
+		border-top: 1px solid palette("block-border");
+	}
+
+	.energy-equip-modal__subtitle {
+		@include text("m-500");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-equip-modal__list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.energy-equip-modal__item {
+		@include text("s-400");
+
+		display: grid;
+		grid-template-columns: 84px minmax(0, 1fr);
+		gap: 2px 12px;
+		color: palette("black-txt");
+	}
+
+	.energy-equip-modal__date,
+	.energy-equip-modal__comment {
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-equip-modal__comment {
+		grid-column: 2;
+	}
+}

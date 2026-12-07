@@ -1,0 +1,27 @@
+{{!--
+	Паспорт аптеки — строка оборудования в работе. Поля: наименование, мощность (кВт, по паспорту),
+	количество, часов в сутки, примечание; «Всего, кВт·ч в сутки» = мощность × кол-во × часы считается
+	само. История замен — JSON в скрытом поле history [{ date, dateText, name, power, comment }].
+	Действия: «Заменить» (окно замены с историей), «Вывести» (окно с датой — строка уходит
+	в выведенное), «Удалить» — администратор (окно подтверждения) и у только что добавленной строки (сразу).
+	props: id, name, power, qty, hours, note, history [], new — строка добавлена сейчас, admin.
+--}}
+<li class="energy-equip__row" data-equip-row data-equip-id="{{props.id}}" {{#if props.new}}data-equip-new{{/if}}>
+    <input type="hidden" name="equipment[{{props.id}}][id]" value="{{#unless props.new}}{{props.id}}{{/unless}}" />
+    <input type="hidden" name="equipment[{{props.id}}][history]" value="{{json (default props.history (arr))}}" data-equip-history />
+    <span class="energy-equip__num" data-equip-num aria-hidden="true"></span>
+    {{> components/Field/Field props=(obj label="Наименование оборудования" id=(concat "equip-" props.id "-name") name=(concat "equipment[" props.id "][name]") value=props.name autocomplete="off" class="energy-equip__field energy-equip__field--name" attrs=(obj data-equip-field="name")) }}
+    {{> components/Field/Field props=(obj label="Мощность, кВт" id=(concat "equip-" props.id "-power") name=(concat "equipment[" props.id "][power]") value=props.power inputmode="decimal" autocomplete="off" class="energy-equip__field" attrs=(obj data-equip-field="power")) }}
+    {{> components/Field/Field props=(obj label="Кол-во, шт." id=(concat "equip-" props.id "-qty") name=(concat "equipment[" props.id "][qty]") value=props.qty inputmode="numeric" autocomplete="off" class="energy-equip__field" attrs=(obj data-equip-field="qty")) }}
+    {{> components/Field/Field props=(obj label="Часов в сутки" id=(concat "equip-" props.id "-hours") name=(concat "equipment[" props.id "][hours]") value=props.hours inputmode="decimal" autocomplete="off" class="energy-equip__field" attrs=(obj data-equip-field="hours")) }}
+    <div class="energy-equip__total">
+        <span class="energy-equip__total-label" id="equip-{{props.id}}-total-label">Всего, кВт·ч в сутки</span>
+        <output class="energy-equip__total-value" aria-labelledby="equip-{{props.id}}-total-label" data-equip-total>—</output>
+    </div>
+    {{> components/Field/Field props=(obj label="Примечание" id=(concat "equip-" props.id "-note") name=(concat "equipment[" props.id "][note]") value=props.note autocomplete="off" class="energy-equip__field energy-equip__field--note") }}
+    <div class="energy-equip__actions">
+        <button class="energy-equip__action" type="button" data-equip-replace>Заменить<span class="energy-equip__badge" data-equip-count {{#unless props.history.length}}hidden{{/unless}}>{{props.history.length}}</span></button>
+        <button class="energy-equip__action" type="button" data-equip-off>Вывести</button>
+        {{#if (or props.admin props.new)}}<button class="energy-equip__action energy-equip__action--danger" type="button" data-equip-delete>Удалить</button>{{/if}}
+    </div>
+</li>

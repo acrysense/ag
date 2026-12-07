@@ -1,0 +1,14 @@
+{{!--
+	Переключатель из нескольких вариантов — «таблетки» на серой подложке (период, таблица / карта).
+	Основа — радиокнопки: без JS это обычное поле формы (GET), стрелки переключают вариант.
+	props: name, legend (подпись для скринридера), options [{ value, text, checked }], class.
+--}}
+<fieldset class="energy-switch{{#if props.class}} {{props.class}}{{/if}}">
+    <legend class="visually-hidden">{{props.legend}}</legend>
+    {{#each props.options}}
+        <label class="energy-switch__item">
+            <input class="energy-switch__input visually-hidden" type="radio" name="{{../props.name}}" value="{{value}}" {{#if checked}}checked{{/if}} />
+            <span class="energy-switch__text">{{text}}</span>
+        </label>
+    {{/each}}
+</fieldset>

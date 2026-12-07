@@ -1,0 +1,166 @@
+@use "@/assets/styles/site/mixins" as *;
+@use "@/assets/styles/site/vars" as *;
+
+// Списки аптек за период (концепт, без макета): карточки как у графика — с 1024 белые, поля 20;
+// до 1280 друг под другом, с 1280 — три в ряд. Строка: место S/400 Dark-grey, название M/400
+// (ссылка: наведение — Blue.TXT), под ним город и локация S/400 Dark-grey, справа значение
+// M/500; строки через черту Block-border.
+@layer components {
+	.energy-tops {
+		display: grid;
+		gap: 10px;
+		min-width: 0;
+
+		@include up(desktop) {
+			gap: 20px;
+		}
+
+		@include up(wide) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			align-items: start;
+		}
+	}
+
+	.energy-tops__card {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+		padding-block: 16px;
+		background: palette("white");
+		border-radius: $radius-content-block;
+
+		@include up(desktop) {
+			padding: 20px;
+			border: 1px solid palette("block-border");
+			box-shadow: $shadow-content-block;
+		}
+	}
+
+	.energy-tops__head {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.energy-tops__title {
+		@include text("h4");
+
+		margin: 0;
+		color: palette("black-txt");
+	}
+
+	.energy-tops__count {
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-tops__text,
+	.energy-tops__empty {
+		@include text("s-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-tops__empty {
+		padding: 16px;
+		text-align: center;
+		background: palette("bg-soft");
+		border-radius: $radius-inner-block;
+	}
+
+	.energy-tops__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.energy-tops__item {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr) auto;
+		gap: 10px;
+		align-items: baseline;
+		padding-block: 10px;
+		border-top: 1px solid palette("block-border");
+
+		&:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.energy-tops__rank,
+	.energy-tops__meta,
+	.energy-tops__sub {
+		@include text("s-400");
+
+		color: palette("dark-grey-txt");
+	}
+
+	.energy-tops__main {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.energy-tops__name {
+		@include text("m-400");
+
+		color: palette("black-txt");
+		text-decoration: none;
+		transition: color $transition-default;
+
+		&:hover,
+		&:focus-visible {
+			color: palette("blue-txt");
+		}
+	}
+
+	.energy-tops__value {
+		@include text("m-500");
+
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		color: palette("black-txt");
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.energy-tops__value--red {
+		color: palette("red");
+	}
+
+	// «Показать все» — текстовая кнопка Main Blue, наведение — Blue.Hover
+	.energy-tops__more {
+		@include text("m-400");
+
+		align-self: flex-start;
+		padding: 0;
+		color: palette("main-blue");
+		cursor: pointer;
+		background: none;
+		border: 0;
+		transition: color $transition-default;
+
+		&:hover,
+		&:focus-visible {
+			color: palette("blue-hover");
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+}

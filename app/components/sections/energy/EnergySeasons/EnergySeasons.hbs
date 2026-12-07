@@ -1,0 +1,35 @@
+{{!--
+	Энергопотребление — расход летом и зимой (кольцевая диаграмма, components/Chart тип donut).
+	Зима — октябрь – март, лето — апрель – сентябрь: это подписано под кольцом (caption). В центре —
+	всего за период, рядом (в узком блоке — под кольцом) подписи: цвет, сезон, кВт·ч и доля.
+	props: title, text, caption, total { label, value }, items [{ label, value, percent, color — gold / blue }],
+	config — { series [числа], labels, colors, unit, height }.
+--}}
+{{#if props.items.length}}
+<section class="energy-seasons" aria-labelledby="energy-seasons-title">
+    <div class="energy-seasons__head">
+        <h2 class="energy-seasons__title" id="energy-seasons-title">{{props.title}}</h2>
+        {{#if props.text}}<p class="energy-seasons__text">{{props.text}}</p>{{/if}}
+    </div>
+    <div class="energy-seasons__body">
+        <div class="chart energy-seasons__chart" data-module="Chart" data-path="components" data-chart="donut">
+            <div data-chart-canvas aria-hidden="true"></div>
+            <script type="application/json" data-chart-config>{{{json props.config}}}</script>
+            <div class="energy-seasons__center" aria-hidden="true">
+                <span class="energy-seasons__center-label">{{props.total.label}}</span>
+                <span class="energy-seasons__center-value">{{props.total.value}}</span>
+            </div>
+        </div>
+        <ul class="energy-seasons__legend" role="list">
+            {{#each props.items}}
+                <li class="energy-seasons__item">
+                    <span class="energy-seasons__dot energy-seasons__dot--{{color}}" aria-hidden="true"></span>
+                    <span class="energy-seasons__label">{{label}}</span>
+                    <span class="energy-seasons__value">{{value}} <span class="energy-seasons__percent">{{percent}}</span></span>
+                </li>
+            {{/each}}
+        </ul>
+    </div>
+    {{#if props.caption}}<p class="energy-seasons__caption">{{props.caption}}</p>{{/if}}
+</section>
+{{/if}}

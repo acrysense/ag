@@ -793,6 +793,10 @@ export default defineConfig(({ mode }) => {
 					cls(cond: any, token: string) {
 						return cond ? ` ${token}` : ''
 					},
+					// склейка строк для id и name полей в повторяющихся строках: (concat "equip-" id "-name")
+					concat(...args: any[]) {
+						return args.slice(0, -1).join('')
+					},
 					json(v: any) {
 						return JSON.stringify(v)
 					},
