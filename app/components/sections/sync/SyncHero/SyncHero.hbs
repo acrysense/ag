@@ -1,8 +1,13 @@
 {{!--
-	Шапка «Обмена с 1С»: заголовок и описание (описание — с 1024).
-	props: title, text.
+	Шапка «Обмена с 1С»: заголовок и строка про свободное место на диске (на всех ширинах).
+	Без диска — описание (с 1024), как раньше.
+	props: title, text, disk { free, total, low }.
 --}}
 <section class="sync-hero" aria-labelledby="sync-hero-title">
     <h1 class="sync-hero__title" id="sync-hero-title">{{default props.title "Обмен с 1С"}}</h1>
-    {{#if props.text}}<p class="sync-hero__text">{{props.text}}</p>{{/if}}
+    {{#if props.disk}}
+        <p class="sync-hero__disk{{#if props.disk.low}} sync-hero__disk--low{{/if}}">Свободно на диске: <strong class="sync-hero__disk-value">{{props.disk.free}}</strong> из {{props.disk.total}}</p>
+    {{else if props.text}}
+        <p class="sync-hero__text">{{props.text}}</p>
+    {{/if}}
 </section>
