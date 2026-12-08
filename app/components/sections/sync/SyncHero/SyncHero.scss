@@ -1,14 +1,19 @@
 @use "@/assets/styles/site/mixins" as *;
 @use "@/assets/styles/site/vars" as *;
 
-// До 1024: только заголовок H1 360. С 1024: белая карточка, поля 20, заголовок H1, через 20 описание
-// L/400 Dark-grey.
+// До 1024: заголовок H1 360. С 1024: белая карточка, поля 20, заголовок H1, через 20 описание
+// L/400 Dark-grey. Строка про место на диске — тем же шрифтом и на всех ширинах (вместо описания,
+// просьба заказчика); мало места — красным.
 @layer components {
 	.sync-hero {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
 		min-width: 0;
+
+		@include down(desktop) {
+			gap: 8px;
+		}
 
 		@include up(desktop) {
 			padding: 20px;
@@ -39,6 +44,26 @@
 
 		@include down(desktop) {
 			display: none;
+		}
+	}
+
+	.sync-hero__disk {
+		@include text("l-400");
+
+		margin: 0;
+		color: palette("dark-grey-txt");
+
+		&--low {
+			color: palette("red");
+		}
+	}
+
+	.sync-hero__disk-value {
+		font-weight: inherit;
+		color: palette("black-txt");
+
+		.sync-hero__disk--low & {
+			color: inherit;
 		}
 	}
 }

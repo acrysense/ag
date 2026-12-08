@@ -12,7 +12,7 @@
 <div class="wrapper__wide">
   <div class="sync-page">
     <!-- крошки (components/Breadcrumbs) -->
-    <!-- SyncHero: h1 и описание -->
+    <!-- SyncHero: h1 и место на диске -->
     <div class="sync-board">
       <section class="sync-board__group" aria-label="Аптеки"><!-- карточки SyncCard --></section>
       <section class="sync-board__group" aria-label="Сотрудники">…</section>
@@ -24,6 +24,28 @@
 
 Группа — колонка на компьютере; на телефоне все карточки идут одним списком в порядке групп.
 Пустую группу не выводить.
+
+## Место на диске
+
+Под заголовком вместо описания — свободное место на диске сайта, на всех ширинах:
+
+```html
+<p class="sync-hero__disk">Свободно на диске: <strong class="sync-hero__disk-value">91 ГБ</strong> из 312 ГБ</p>
+```
+
+Мало места (меньше 10%) — добавить `sync-hero__disk--low`, строка станет красной. PHP не смог
+узнать размер — строку не выводить (можно вывести прежнее описание `p.sync-hero__text`).
+
+```php
+$root = $_SERVER['DOCUMENT_ROOT'];
+$free = @disk_free_space($root);
+$total = @disk_total_space($root);
+if ($free !== false && $total) {
+    $gb = fn($bytes) => number_format($bytes / 1073741824, 0, ',', ' ') . ' ГБ';
+    $low = $free / $total < 0.1 ? ' sync-hero__disk--low' : '';
+    // <p class="sync-hero__disk<?= $low ?>">Свободно на диске: <strong class="sync-hero__disk-value"><?= $gb($free) ?></strong> из <?= $gb($total) ?></p>
+}
+```
 
 ## Карточка
 
